@@ -4,10 +4,10 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.config import get_settings
-from app.db import Base, configure_engine, get_engine, get_session_factory
-from app.routes import health, lessons, progress
-from app.services.seed import seed_lessons
+from src.config import get_settings
+from src.database import Base, configure_engine, get_engine, get_session_factory
+from src.routes import health, lessons, progress
+from src.services.seed import seed_lessons
 
 
 @asynccontextmanager
