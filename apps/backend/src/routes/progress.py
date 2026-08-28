@@ -4,15 +4,16 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Response
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db import get_db
-from app.models import Lesson, LessonStep, Progress
-from app.schemas import ProgressItem, ProgressResponse, UpsertProgressRequest
+from src.database import get_db
+from src.models import Lesson, LessonStep, Progress
+from src.schemas import ProgressItem, ProgressResponse, UpsertProgressRequest
 
 router = APIRouter(prefix="/api/v1")
 
+# Es super inseguro definir una variable de entorno aqui
 GUEST_HEADER = "x-guest-id"
 
-
+# metodo que debe estar en un script de servicios
 def _parse_guest(raw: str | None) -> UUID | None:
     if not raw:
         return None
@@ -21,7 +22,7 @@ def _parse_guest(raw: str | None) -> UUID | None:
     except ValueError:
         return None
 
-
+# metodo que debe de estar en un script de servicios
 async def _load_items(db: AsyncSession, guest_id: UUID) -> list[ProgressItem]:
     result = await db.execute(
         select(Progress, Lesson.slug)
@@ -40,7 +41,7 @@ async def _load_items(db: AsyncSession, guest_id: UUID) -> list[ProgressItem]:
         )
     return items
 
-
+# metodo que debe de estar en un script de servicios
 def _attach_guest_headers(response: Response, guest_id: UUID, issued: bool) -> None:
     response.headers[GUEST_HEADER] = str(guest_id)
     if issued:
@@ -55,6 +56,7 @@ async def get_progress(
     db: AsyncSession = Depends(get_db),
     x_guest_id: str | None = Header(default=None, alias="X-Guest-Id"),
 ) -> ProgressResponse:
+    
     parsed = _parse_guest(x_guest_id)
     issued = parsed is None
     guest_id = parsed or uuid4()

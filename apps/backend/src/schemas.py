@@ -3,7 +3,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
-
+# used for configurate the language
 Locale = Literal["es", "en"]
 
 
