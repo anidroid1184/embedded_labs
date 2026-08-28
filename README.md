@@ -55,6 +55,24 @@ make api-dev
 cd apps/web && pnpm install && pnpm dev
 ```
 
+
+
+## Run only backend (uv tool)
+
+```bash
+# Create environment
+uv init
+
+# Install dependencies
+uv sync
+
+# Active environment
+source .venv/bin/activate
+
+# Run backend
+uv run uvicorn app.main:app --reload
+```
+
 ## Tests
 
 ```bash
