@@ -1,0 +1,2 @@
+STUDENT_HEADER = "X-Guest-Id"
+DEFAULT_AVATAR = "green"

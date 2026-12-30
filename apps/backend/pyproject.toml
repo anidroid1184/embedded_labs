@@ -1,6 +1,6 @@
 [project]
 name = "embedded-labs-api"
-version = "0.2.0"
+version = "0.3.0"
 description = "Embedded Labs API (FastAPI)"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -11,16 +11,14 @@ dependencies = [
     "asyncpg>=0.30.0",
     "pydantic-settings>=2.7.0",
     "alembic>=1.14.0",
-    "httpx>=0.28.0",
     "sqlmodel>=0.0.39",
-    "pytest>=9.1.1",
-    "tool>=0.8.0",
 ]
 
 [dependency-groups]
 dev = [
     "aiosqlite>=0.22.1",
-    "pytest>=8.3.0",
+    "httpx>=0.28.0",
+    "pytest>=9.1.1",
     "pytest-asyncio>=0.25.0",
 ]
 

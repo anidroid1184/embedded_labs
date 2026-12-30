@@ -1,0 +1,2 @@
+PUBLISHED = "published"
+DRAFT = "draft"
