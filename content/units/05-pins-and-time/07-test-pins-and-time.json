@@ -1,0 +1,188 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000029",
+  "slug": "test-pins-and-time",
+  "kind": "test",
+  "status": "published",
+  "minutes": 4,
+  "title": {
+    "es": "Prueba de la unidad",
+    "en": "Unit test"
+  },
+  "summary": {
+    "es": "Seis retos sobre pines, temporizadores y ADC.",
+    "en": "Six challenges on pins, timers and ADC."
+  },
+  "steps": [
+    {
+      "id": "t-dir",
+      "kind": "challenge",
+      "title": {
+        "es": "Configura los pines",
+        "en": "Configure the pins"
+      },
+      "narration": {
+        "es": "PORT_DIR usa 1 para salida. Haz salida los pines 0 a 3 y entrada los demás.",
+        "en": "PORT_DIR uses 1 for output. Make pins 0 to 3 outputs and the rest inputs."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 15,
+        "hint": {
+          "es": "El nibble bajo completo en 1.",
+          "en": "The whole low nibble at 1."
+        }
+      }
+    },
+    {
+      "id": "t-pullup",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Con pull-up, ¿qué condición detecta el botón presionado en el pin 2?",
+        "en": "With a pull-up, which condition detects a pressed button on pin 2?"
+      },
+      "quiz": {
+        "choices": [
+          "PORT_IN & (1 << 2)",
+          "(PORT_IN & (1 << 2)) == 0",
+          "PORT_IN == 2",
+          "PORT_IN | (1 << 2)"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Con pull-up, presionado se lee como 0.",
+          "en": "With a pull-up, pressed reads as 0."
+        }
+      }
+    },
+    {
+      "id": "t-bounce",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Para qué sirve el antirrebote?",
+        "en": "What is debouncing for?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Para que el LED brille más",
+            "en": "To make the LED brighter"
+          },
+          {
+            "es": "Para ahorrar RAM",
+            "en": "To save RAM"
+          },
+          {
+            "es": "Para medir voltajes",
+            "en": "To measure voltages"
+          },
+          {
+            "es": "Para contar una sola pulsación por cada vez que presionas",
+            "en": "To count one press each time you press"
+          }
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "El contacto mecánico vibra unos milisegundos y genera varios cambios.",
+          "en": "The mechanical contact vibrates for a few milliseconds and produces several changes."
+        }
+      }
+    },
+    {
+      "id": "t-timer",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Quieres un evento por segundo y el temporizador cuenta a 1 kHz. ¿Cuántas cuentas necesitas?",
+        "en": "You want one event per second and the timer counts at 1 kHz. How many counts do you need?"
+      },
+      "quiz": {
+        "choices": [
+          "1000",
+          "100",
+          "60",
+          "1"
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "1 kHz son 1000 cuentas por segundo.",
+          "en": "1 kHz is 1000 counts per second."
+        }
+      }
+    },
+    {
+      "id": "t-pwm",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Un motor recibe PWM con 80 % de ciclo de trabajo. ¿Qué significa?",
+        "en": "A motor gets PWM at 80% duty cycle. What does that mean?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Gira 80 veces por segundo",
+            "en": "It spins 80 times per second"
+          },
+          {
+            "es": "Recibe 80 V",
+            "en": "It gets 80 V"
+          },
+          {
+            "es": "La señal está en alto el 80 % de cada periodo",
+            "en": "The signal is high for 80% of each period"
+          },
+          {
+            "es": "La frecuencia es 80 Hz",
+            "en": "The frequency is 80 Hz"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "El ciclo de trabajo es la fracción del periodo en alto.",
+          "en": "Duty cycle is the fraction of the period spent high."
+        }
+      }
+    },
+    {
+      "id": "t-adc",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "ADC de 12 bits, referencia de 3,3 V, lectura 1024. ¿Qué voltaje es, aproximadamente?",
+        "en": "12-bit ADC, 3.3 V reference, reading 1024. What voltage is that, roughly?"
+      },
+      "quiz": {
+        "choices": [
+          "1,02 V",
+          "0,83 V",
+          "3,3 V",
+          "0,33 V"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "1024 es un cuarto de 4096, y un cuarto de 3,3 V es 0,825 V.",
+          "en": "1024 is a quarter of 4096, and a quarter of 3.3 V is 0.825 V."
+        }
+      }
+    }
+  ]
+}

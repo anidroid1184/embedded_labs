@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "interrupts-and-communication",
+  "title": {
+    "es": "Interrupciones y comunicación",
+    "en": "Interrupts and communication"
+  },
+  "summary": {
+    "es": "Reaccionar al instante y hablar con otros chips.",
+    "en": "React instantly and talk to other chips."
+  }
+}

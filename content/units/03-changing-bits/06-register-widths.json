@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000017",
+  "slug": "register-widths",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Registros de 8, 16 y 32 bits",
+    "en": "8, 16 and 32-bit registers"
+  },
+  "summary": {
+    "es": "Las mismas técnicas con registros más anchos, y qué tipo usar en C.",
+    "en": "The same techniques on wider registers, and which C type to use."
+  },
+  "steps": [
+    {
+      "id": "widths",
+      "kind": "concept",
+      "title": {
+        "es": "El ancho depende del chip",
+        "en": "Width depends on the chip"
+      },
+      "narration": {
+        "es": "Un AVR como el del Arduino Uno trabaja con registros de 8 bits. Un ARM Cortex-M, como los STM32, usa 32. Las operaciones son las mismas: solo hay más posiciones.",
+        "en": "An AVR like the one in the Arduino Uno works with 8-bit registers. An ARM Cortex-M, such as the STM32 family, uses 32. The operations are the same: there are just more positions."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Tipo",
+            "en": "Type"
+          },
+          "Bits",
+          {
+            "es": "Máximo",
+            "en": "Maximum"
+          },
+          {
+            "es": "Dígitos hex",
+            "en": "Hex digits"
+          }
+        ],
+        "rows": [
+          [
+            "uint8_t",
+            "8",
+            "255",
+            "2"
+          ],
+          [
+            "uint16_t",
+            "16",
+            "65 535",
+            "4"
+          ],
+          [
+            "uint32_t",
+            "32",
+            "4 294 967 295",
+            "8"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sixteen",
+      "kind": "bit_op",
+      "title": {
+        "es": "Enciende el bit 9 de un registro de 16",
+        "en": "Set bit 9 of a 16-bit register"
+      },
+      "narration": {
+        "es": "1 << 9 es 0x0200. En 8 bits no existiría: aquí cabe sin problema.",
+        "en": "1 << 9 is 0x0200. In 8 bits it would not exist: here it fits without trouble."
+      },
+      "visual": {
+        "bitWidth": 16,
+        "operator": "OR",
+        "a": 65,
+        "b": 512
+      }
+    },
+    {
+      "id": "truncation",
+      "kind": "concept",
+      "title": {
+        "es": "Cuidado al guardar en algo más pequeño",
+        "en": "Careful when storing in something smaller"
+      },
+      "narration": {
+        "es": "Si guardas un valor de 16 bits en una variable de 8, se pierde la mitad alta sin ningún error. Activa los avisos del compilador, como -Wconversion, para enterarte.",
+        "en": "If you store a 16-bit value in an 8-bit variable, the top half is lost with no error. Turn on compiler warnings such as -Wconversion to find out."
+      },
+      "code": {
+        "language": "c",
+        "source": "uint16_t reading = 0x0241;\nuint8_t  small   = reading;   // 0x41: the 0x02 is gone"
+      }
+    },
+    {
+      "id": "bit-12",
+      "kind": "challenge",
+      "title": {
+        "es": "Trabaja en 16 bits",
+        "en": "Work in 16 bits"
+      },
+      "narration": {
+        "es": "Enciende los bits 12 y 0.",
+        "en": "Set bits 12 and 0."
+      },
+      "challenge": {
+        "bitWidth": 16,
+        "start": 0,
+        "target": 4097,
+        "hint": {
+          "es": "El bit 12 es el primero del dígito hex más alto: 0x1000.",
+          "en": "Bit 12 is the first bit of the highest hex digit: 0x1000."
+        }
+      }
+    },
+    {
+      "id": "width-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué valor queda al guardar 0x1FF en un uint8_t?",
+        "en": "What value is left after storing 0x1FF in a uint8_t?"
+      },
+      "quiz": {
+        "choices": [
+          "0x1F",
+          "0x01",
+          "0x00",
+          "0xFF"
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "Solo caben los 8 bits de abajo: 0xFF.",
+          "en": "Only the low 8 bits fit: 0xFF."
+        }
+      }
+    }
+  ]
+}

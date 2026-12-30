@@ -1,0 +1,117 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000025",
+  "slug": "debounce",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Rebotes de un botón",
+    "en": "Button bounce"
+  },
+  "summary": {
+    "es": "Por qué una pulsación se cuenta tres veces, y cómo filtrarla con bits.",
+    "en": "Why one press counts as three, and how to filter it with bits."
+  },
+  "steps": [
+    {
+      "id": "bounce",
+      "kind": "concept",
+      "title": {
+        "es": "El metal rebota",
+        "en": "Metal bounces"
+      },
+      "narration": {
+        "es": "Al presionar, los contactos chocan y se separan varias veces durante unos milisegundos. El micro es tan rápido que ve cada choque como una pulsación distinta.",
+        "en": "When you press, the contacts hit and separate several times for a few milliseconds. The micro is so fast that it sees each hit as a separate press."
+      }
+    },
+    {
+      "id": "history",
+      "kind": "concept",
+      "title": {
+        "es": "Guarda un historial en un byte",
+        "en": "Keep a history in one byte"
+      },
+      "narration": {
+        "es": "Lee el botón cada 5 ms y empuja la lectura por la derecha de un byte. El byte guarda las últimas 8 lecturas. Si todas son 0, el botón lleva unos 40 ms presionado y estable.",
+        "en": "Read the button every 5 ms and push the reading in from the right of a byte. The byte holds the last 8 readings. If all are 0, the button has been pressed and stable for about 40 ms."
+      },
+      "code": {
+        "language": "c",
+        "source": "// every 5 ms, active-low button\nhistory = (history << 1) | read_pin();\n\nif (history == 0x80) {\n    // just became stable: count one press\n}"
+      }
+    },
+    {
+      "id": "why-80",
+      "kind": "concept",
+      "title": {
+        "es": "Por qué 0x80 y no 0x00",
+        "en": "Why 0x80 and not 0x00"
+      },
+      "narration": {
+        "es": "0x80 es un 1 seguido de siete ceros: hace ocho lecturas estaba suelto y desde entonces siempre presionado. Eso ocurre una sola vez por pulsación. 0x00 se repite mientras mantengas el dedo.",
+        "en": "0x80 is a 1 followed by seven zeros: eight readings ago it was released, and pressed ever since. That happens only once per press. 0x00 repeats as long as you hold your finger down."
+      },
+      "register": {
+        "bitWidth": 8,
+        "value": 128,
+        "fields": [
+          {
+            "name": "1",
+            "high": 7,
+            "low": 7
+          },
+          {
+            "name": "0000000",
+            "high": 6,
+            "low": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "push-reading",
+      "kind": "bit_op",
+      "title": {
+        "es": "Entra una lectura nueva",
+        "en": "A new reading comes in"
+      },
+      "narration": {
+        "es": "El historial 0xC0 se desplaza y entra un 0 por la derecha. Queda 0x80: ¡una pulsación!",
+        "en": "History 0xC0 shifts and a 0 comes in on the right. It becomes 0x80: one press!"
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "SHL",
+        "a": 192,
+        "b": 1
+      }
+    },
+    {
+      "id": "bounce-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué historial indica que el botón todavía está rebotando?",
+        "en": "Which history shows the button is still bouncing?"
+      },
+      "quiz": {
+        "choices": [
+          "0x00",
+          "0b10110100",
+          "0xFF",
+          "0x80"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Mezcla unos y ceros: las lecturas aún cambian.",
+          "en": "It mixes ones and zeros: the readings are still changing."
+        }
+      }
+    }
+  ]
+}

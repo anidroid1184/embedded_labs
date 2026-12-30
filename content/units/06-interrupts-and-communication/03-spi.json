@@ -1,0 +1,191 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000032",
+  "slug": "spi",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "SPI: rápido y con reloj",
+    "en": "SPI: fast and clocked"
+  },
+  "summary": {
+    "es": "Cuatro cables para pantallas, memorias y sensores veloces.",
+    "en": "Four wires for displays, memories and fast sensors."
+  },
+  "steps": [
+    {
+      "id": "four-wires",
+      "kind": "concept",
+      "title": {
+        "es": "Cuatro cables",
+        "en": "Four wires"
+      },
+      "narration": {
+        "es": "El controlador genera el reloj y elige con quién habla bajando la línea CS de ese chip. Con cada pulso sale un bit y entra otro: enviar y recibir ocurren a la vez.",
+        "en": "The controller generates the clock and picks who to talk to by pulling that chip's CS line low. On every pulse one bit goes out and another comes in: sending and receiving happen together."
+      },
+      "tip": {
+        "es": "En documentos nuevos verás COPI y CIPO en lugar de MOSI y MISO.",
+        "en": "Newer documents use COPI and CIPO instead of MOSI and MISO."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Cable",
+            "en": "Wire"
+          },
+          {
+            "es": "Función",
+            "en": "Purpose"
+          }
+        ],
+        "rows": [
+          [
+            "SCLK",
+            {
+              "es": "Reloj",
+              "en": "Clock"
+            }
+          ],
+          [
+            "MOSI",
+            {
+              "es": "Controlador → periférico",
+              "en": "Controller → peripheral"
+            }
+          ],
+          [
+            "MISO",
+            {
+              "es": "Periférico → controlador",
+              "en": "Peripheral → controller"
+            }
+          ],
+          [
+            "CS",
+            {
+              "es": "Elige el chip (activo en bajo)",
+              "en": "Selects the chip (active low)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bitbang",
+      "kind": "concept",
+      "title": {
+        "es": "SPI hecho a mano",
+        "en": "SPI by hand"
+      },
+      "narration": {
+        "es": "Este bucle muestra lo que hace el hardware: saca el bit más alto, da un pulso de reloj y desplaza. Son las mismas operaciones de las primeras unidades.",
+        "en": "This loop shows what the hardware does: output the top bit, pulse the clock and shift. These are the same operations from the first units."
+      },
+      "code": {
+        "language": "c",
+        "source": "for (int i = 0; i < 8; i++) {\n    write_mosi((data & 0x80) != 0);\n    set_clock(1);\n    in = (in << 1) | read_miso();\n    set_clock(0);\n    data <<= 1;\n}"
+      }
+    },
+    {
+      "id": "spi-shift",
+      "kind": "bit_op",
+      "title": {
+        "es": "Un paso del bucle",
+        "en": "One step of the loop"
+      },
+      "narration": {
+        "es": "Ya se envió el bit 7. Al desplazar, el siguiente bit queda listo en la posición más alta.",
+        "en": "Bit 7 has been sent. After the shift, the next bit is ready at the top."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "SHL",
+        "a": 178,
+        "b": 1
+      }
+    },
+    {
+      "id": "modes",
+      "kind": "concept",
+      "title": {
+        "es": "Cuatro modos",
+        "en": "Four modes"
+      },
+      "narration": {
+        "es": "CPOL dice cómo descansa el reloj y CPHA en qué flanco se lee. El manual del chip indica su modo. Si no coincide, recibes datos corridos un bit.",
+        "en": "CPOL says how the clock rests and CPHA on which edge data is read. The chip's manual states its mode. If it does not match, you get data shifted by one bit."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Modo",
+            "en": "Mode"
+          },
+          "CPOL",
+          "CPHA"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "2",
+            "1",
+            "0"
+          ],
+          [
+            "3",
+            "1",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "spi-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Tienes tres sensores SPI en el mismo bus. ¿Cómo eliges con cuál hablar?",
+        "en": "You have three SPI sensors on the same bus. How do you choose which one to talk to?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Con una línea CS para cada uno",
+            "en": "With one CS line for each"
+          },
+          {
+            "es": "Con su dirección de 7 bits",
+            "en": "With its 7-bit address"
+          },
+          {
+            "es": "Cambiando la velocidad del reloj",
+            "en": "By changing the clock speed"
+          },
+          {
+            "es": "No se puede compartir el bus",
+            "en": "The bus cannot be shared"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "Comparten reloj y datos, pero cada uno tiene su CS.",
+          "en": "They share clock and data, but each has its own CS."
+        }
+      }
+    }
+  ]
+}

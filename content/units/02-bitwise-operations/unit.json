@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "bitwise-operations",
+  "title": {
+    "es": "Operaciones bitwise",
+    "en": "Bitwise operations"
+  },
+  "summary": {
+    "es": "AND, OR, XOR, NOT y desplazamientos: las herramientas de todo lo que sigue.",
+    "en": "AND, OR, XOR, NOT and shifts: the tools behind everything that follows."
+  }
+}

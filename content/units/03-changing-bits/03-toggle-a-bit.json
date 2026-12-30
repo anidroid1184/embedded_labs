@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000014",
+  "slug": "toggle-a-bit",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 4,
+  "title": {
+    "es": "Invertir un bit",
+    "en": "Toggle a bit"
+  },
+  "summary": {
+    "es": "XOR cambia el estado de un bit sin preguntar cuál era.",
+    "en": "XOR flips a bit without asking what it was."
+  },
+  "steps": [
+    {
+      "id": "xor-flips",
+      "kind": "bit_op",
+      "title": {
+        "es": "XOR invierte donde hay un 1",
+        "en": "XOR flips where there is a 1"
+      },
+      "narration": {
+        "es": "x ^ 0 deja el bit igual y x ^ 1 lo invierte. El LED del bit 2 estaba encendido y se apaga.",
+        "en": "x ^ 0 leaves a bit alone and x ^ 1 flips it. The LED on bit 2 was on and turns off."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "XOR",
+        "a": 4,
+        "b": 4
+      }
+    },
+    {
+      "id": "xor-again",
+      "kind": "bit_op",
+      "title": {
+        "es": "Otra vez, y vuelve",
+        "en": "Once more, and it is back"
+      },
+      "narration": {
+        "es": "La misma instrucción lo enciende de nuevo. Por eso un LED que parpadea necesita una sola línea.",
+        "en": "The same instruction turns it on again. That is why a blinking LED needs a single line."
+      },
+      "code": {
+        "language": "c",
+        "source": "while (1) {\n    PORT_OUT ^= (1U << 2);   // toggle the LED\n    delay_ms(500);\n}"
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "XOR",
+        "a": 0,
+        "b": 4
+      }
+    },
+    {
+      "id": "toggle-low",
+      "kind": "challenge",
+      "title": {
+        "es": "Invierte el nibble bajo",
+        "en": "Flip the low nibble"
+      },
+      "narration": {
+        "es": "El registro vale 0x5A. Aplica reg ^= 0x0F.",
+        "en": "The register holds 0x5A. Apply reg ^= 0x0F."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 90,
+        "target": 85,
+        "hint": {
+          "es": "Solo cambian los cuatro bits de la derecha: 1010 pasa a 0101.",
+          "en": "Only the four bits on the right change: 1010 becomes 0101."
+        }
+      }
+    },
+    {
+      "id": "toggle-risk",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Quieres asegurarte de que un motor quede apagado. ¿Por qué no usar XOR?",
+        "en": "You want to be sure a motor ends up off. Why not use XOR?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Porque es más lento",
+            "en": "Because it is slower"
+          },
+          {
+            "es": "Porque XOR no funciona con un solo bit",
+            "en": "Because XOR does not work on a single bit"
+          },
+          {
+            "es": "Porque borra los demás bits",
+            "en": "Because it clears the other bits"
+          },
+          {
+            "es": "Porque si ya estaba apagado, lo enciende",
+            "en": "Because if it was already off, it turns it on"
+          }
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "XOR depende del estado anterior. Para un estado seguro usa &= ~mask.",
+          "en": "XOR depends on the previous state. For a known state use &= ~mask."
+        }
+      }
+    }
+  ]
+}

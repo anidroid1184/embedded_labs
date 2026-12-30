@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "bits-and-numbers",
+  "title": {
+    "es": "Bits y números",
+    "en": "Bits and numbers"
+  },
+  "summary": {
+    "es": "Qué guarda un microcontrolador por dentro y cómo se escribe.",
+    "en": "What a microcontroller stores inside, and how we write it down."
+  }
+}

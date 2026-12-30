@@ -1,0 +1,175 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000034",
+  "slug": "test-interrupts-and-communication",
+  "kind": "test",
+  "status": "published",
+  "minutes": 4,
+  "title": {
+    "es": "Prueba de la unidad",
+    "en": "Unit test"
+  },
+  "summary": {
+    "es": "Seis retos finales: interrupciones, UART, SPI e I2C.",
+    "en": "Six final challenges: interrupts, UART, SPI and I2C."
+  },
+  "steps": [
+    {
+      "id": "t-isr",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Una variable que cambia la ISR y lee main debe ser…",
+        "en": "A variable the ISR changes and main reads must be…"
+      },
+      "quiz": {
+        "choices": [
+          "const",
+          "static",
+          "volatile",
+          "signed"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Así el compilador la vuelve a leer cada vez.",
+          "en": "That way the compiler reads it again every time."
+        }
+      }
+    },
+    {
+      "id": "t-w1c",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Un flag se borra escribiendo 1. ¿Cómo borras solo el bit 2 sin afectar otros flags?",
+        "en": "A flag is cleared by writing 1. How do you clear only bit 2 without affecting other flags?"
+      },
+      "quiz": {
+        "choices": [
+          "FLAGS = (1 << 2);",
+          "FLAGS |= (1 << 2);",
+          "FLAGS = 0;",
+          "FLAGS &= ~(1 << 2);"
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "Los ceros que escribes en los demás no hacen nada. |= borraría también los otros pendientes.",
+          "en": "The zeros you write elsewhere do nothing. |= would also clear the other pending ones."
+        }
+      }
+    },
+    {
+      "id": "t-uart",
+      "kind": "challenge",
+      "title": {
+        "es": "Escribe la letra C",
+        "en": "Write the letter C"
+      },
+      "narration": {
+        "es": "Quieres enviar por UART la letra «C», que es 0x43. Escribe el byte.",
+        "en": "You want to send the letter \"C\", 0x43, over UART. Write the byte."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 67,
+        "hint": {
+          "es": "4 = 0100 y 3 = 0011.",
+          "en": "4 = 0100 and 3 = 0011."
+        }
+      }
+    },
+    {
+      "id": "t-spi",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué hace la línea CS en SPI?",
+        "en": "What does the CS line do in SPI?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Lleva el reloj",
+            "en": "Carries the clock"
+          },
+          {
+            "es": "Envía la dirección",
+            "en": "Sends the address"
+          },
+          {
+            "es": "Confirma cada byte",
+            "en": "Acknowledges each byte"
+          },
+          {
+            "es": "Selecciona el chip cuando está en 0",
+            "en": "Selects the chip when it is 0"
+          }
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "Es activa en bajo y hay una por chip.",
+          "en": "It is active low and there is one per chip."
+        }
+      }
+    },
+    {
+      "id": "t-i2c",
+      "kind": "challenge",
+      "title": {
+        "es": "Byte de dirección I2C",
+        "en": "I2C address byte"
+      },
+      "narration": {
+        "es": "Forma el primer byte para leer del chip con dirección 0x29.",
+        "en": "Build the first byte to read from the chip at address 0x29."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 83,
+        "hint": {
+          "es": "0x29 << 1 = 0x52. Luego enciende el bit de lectura.",
+          "en": "0x29 << 1 = 0x52. Then turn on the read bit."
+        }
+      }
+    },
+    {
+      "id": "t-choose",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Necesitas conectar cinco sensores lentos usando la menor cantidad de pines. ¿Qué bus eliges?",
+        "en": "You need to connect five slow sensors using as few pins as possible. Which bus do you choose?"
+      },
+      "quiz": {
+        "choices": [
+          "SPI",
+          "I2C",
+          "UART",
+          {
+            "es": "PWM",
+            "en": "PWM"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Con dos cables atiendes a todos, si sus direcciones son distintas.",
+          "en": "Two wires serve them all, as long as their addresses differ."
+        }
+      }
+    }
+  ]
+}

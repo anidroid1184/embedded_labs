@@ -1,11 +1,14 @@
 {
+  "$schema": "../../schema/lesson.schema.json",
   "id": "00000000-0000-4000-8000-000000000001",
   "slug": "bitwise-basics",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
   "title": {
     "es": "Fundamentos bitwise",
     "en": "Bitwise Basics"
   },
-  "status": "published",
   "summary": {
     "es": "Aprende AND, OR, XOR, NOT y máscaras viendo cada bit transformarse paso a paso.",
     "en": "Learn AND, OR, XOR, NOT, and masks by watching every bit transform step by step."
@@ -119,6 +122,55 @@
         "operator": "SHL",
         "a": 45,
         "b": 2
+      }
+    },
+    {
+      "id": "step-shr",
+      "kind": "bit_op",
+      "title": {
+        "es": "SHR — desplazamiento a la derecha",
+        "en": "SHR — shift right"
+      },
+      "narration": {
+        "es": "SHR mueve cada bit hacia el LSB. Los que salen por la derecha se pierden. Equivale a dividir entre potencias de 2 y descartar el resto.",
+        "en": "SHR moves every bit toward the LSB. Bits that leave on the right are lost. It is the same as dividing by powers of two and dropping the remainder."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "SHR",
+        "a": 180,
+        "b": 2
+      }
+    },
+    {
+      "id": "step-check",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Quieres saber si un flag está encendido sin que los demás bits estorben. ¿Qué operación usas?",
+        "en": "You want to know if a flag is on without the other bits getting in the way. Which operation do you use?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "OR con una máscara",
+            "en": "OR with a mask"
+          },
+          {
+            "es": "AND con una máscara",
+            "en": "AND with a mask"
+          },
+          "NOT",
+          "XOR"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "AND con una máscara deja pasar solo el bit que te interesa y pone el resto en 0.",
+          "en": "AND with a mask lets through only the bit you care about and zeroes the rest."
+        }
       }
     }
   ]

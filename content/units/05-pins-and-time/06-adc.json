@@ -1,0 +1,121 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000028",
+  "slug": "adc",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "ADC: leer voltajes",
+    "en": "ADC: reading voltages"
+  },
+  "summary": {
+    "es": "Convertir la señal de un sensor analógico en un número.",
+    "en": "Turn an analog sensor signal into a number."
+  },
+  "steps": [
+    {
+      "id": "what-adc",
+      "kind": "concept",
+      "title": {
+        "es": "De voltaje a número",
+        "en": "From voltage to number"
+      },
+      "narration": {
+        "es": "El ADC compara el voltaje de entrada con una referencia y lo reparte en escalones. Con 12 bits hay 4096 escalones, del 0 al 4095. Con 3,3 V de referencia, cada uno mide unos 0,8 mV.",
+        "en": "The ADC compares the input voltage with a reference and splits it into steps. With 12 bits there are 4096 steps, from 0 to 4095. With a 3.3 V reference, each one is about 0.8 mV."
+      },
+      "table": {
+        "columns": [
+          "Bits",
+          {
+            "es": "Escalones",
+            "en": "Steps"
+          },
+          {
+            "es": "Tamaño con 3,3 V",
+            "en": "Size at 3.3 V"
+          }
+        ],
+        "rows": [
+          [
+            "8",
+            "256",
+            "12,9 mV"
+          ],
+          [
+            "10",
+            "1024",
+            "3,2 mV"
+          ],
+          [
+            "12",
+            "4096",
+            "0,8 mV"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "adc-convert",
+      "kind": "concept",
+      "title": {
+        "es": "De número a milivoltios",
+        "en": "From number to millivolts"
+      },
+      "narration": {
+        "es": "Multiplica antes de dividir para no perder precisión, y usa 32 bits para que la multiplicación quepa.",
+        "en": "Multiply before dividing so you do not lose precision, and use 32 bits so the product fits."
+      },
+      "code": {
+        "language": "c",
+        "source": "uint32_t mv = ((uint32_t)raw * 3300U) / 4096U;\n// raw = 2048 -> 1650 mV"
+      }
+    },
+    {
+      "id": "average",
+      "kind": "concept",
+      "title": {
+        "es": "Promedia para quitar ruido",
+        "en": "Average to remove noise"
+      },
+      "narration": {
+        "es": "Las lecturas siempre bailan un poco. Suma 16 y divide entre 16. Como 16 es 2⁴, la división es un desplazamiento de 4.",
+        "en": "Readings always jitter a little. Add 16 of them and divide by 16. Since 16 is 2⁴, the division is a shift by 4."
+      },
+      "tip": {
+        "es": "No conectes al ADC un voltaje mayor que el que admite el pin: puedes dañar el chip.",
+        "en": "Never feed the ADC more voltage than the pin allows: you can damage the chip."
+      },
+      "code": {
+        "language": "c",
+        "source": "uint32_t sum = 0;\nfor (int i = 0; i < 16; i++) sum += adc_read();\nuint16_t avg = sum >> 4;"
+      }
+    },
+    {
+      "id": "adc-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "ADC de 10 bits con referencia de 5 V. ¿Qué lectura esperas con 2,5 V?",
+        "en": "10-bit ADC with a 5 V reference. What reading do you expect at 2.5 V?"
+      },
+      "quiz": {
+        "choices": [
+          "250",
+          "2048",
+          "512",
+          "1023"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Es la mitad de la escala: 1024 / 2 = 512.",
+          "en": "It is half scale: 1024 / 2 = 512."
+        }
+      }
+    }
+  ]
+}

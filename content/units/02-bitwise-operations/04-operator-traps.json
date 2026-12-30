@@ -1,0 +1,135 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000010",
+  "slug": "operator-traps",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Trampas con los operadores",
+    "en": "Operator traps"
+  },
+  "summary": {
+    "es": "& no es &&, la precedencia engaña y ~ crece sin avisar.",
+    "en": "& is not &&, precedence is misleading and ~ grows without warning."
+  },
+  "steps": [
+    {
+      "id": "and-vs-and",
+      "kind": "concept",
+      "title": {
+        "es": "& compara bits, && compara verdades",
+        "en": "& works on bits, && on truth"
+      },
+      "narration": {
+        "es": "& opera bit a bit y devuelve un número. && pregunta si ambos lados son distintos de cero y devuelve 0 o 1. Con 4 y 2, & da 0 porque no comparten bits, pero && da 1.",
+        "en": "& works bit by bit and returns a number. && asks whether both sides are non-zero and returns 0 or 1. With 4 and 2, & gives 0 because they share no bits, while && gives 1."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Expresión",
+            "en": "Expression"
+          },
+          {
+            "es": "Resultado",
+            "en": "Result"
+          }
+        ],
+        "rows": [
+          [
+            "4 & 2",
+            "0"
+          ],
+          [
+            "4 && 2",
+            "1"
+          ],
+          [
+            "4 | 2",
+            "6"
+          ],
+          [
+            "4 || 2",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "four-and-two",
+      "kind": "bit_op",
+      "title": {
+        "es": "Míralo en los bits",
+        "en": "See it in the bits"
+      },
+      "narration": {
+        "es": "4 es 0100 y 2 es 0010. Ninguna columna tiene dos unos, así que el resultado es 0.",
+        "en": "4 is 0100 and 2 is 0010. No column has two ones, so the result is 0."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "AND",
+        "a": 4,
+        "b": 2
+      }
+    },
+    {
+      "id": "precedence",
+      "kind": "concept",
+      "title": {
+        "es": "Pon paréntesis siempre",
+        "en": "Always add parentheses"
+      },
+      "narration": {
+        "es": "En C, == se evalúa antes que &. Sin paréntesis, la primera línea compara MASK con 0 y luego hace el AND con ese resultado. Compila, y falla en silencio.",
+        "en": "In C, == is evaluated before &. Without parentheses, the first line compares MASK with 0 and then ANDs with that result. It compiles, and fails silently."
+      },
+      "code": {
+        "language": "c",
+        "source": "if (reg & MASK == 0)    // reg & (MASK == 0)\nif ((reg & MASK) == 0)  // what you meant"
+      }
+    },
+    {
+      "id": "promotion",
+      "kind": "concept",
+      "title": {
+        "es": "~ trabaja con int",
+        "en": "~ works on int"
+      },
+      "narration": {
+        "es": "C convierte los tipos pequeños a int antes de operar. En un micro de 32 bits, ~ sobre un uint8_t produce 32 bits, y la comparación con un byte falla. Convierte el resultado de vuelta.",
+        "en": "C promotes small types to int before operating. On a 32-bit micro, ~ on a uint8_t yields 32 bits, and comparing it with a byte fails. Cast the result back."
+      },
+      "code": {
+        "language": "c",
+        "source": "uint8_t a = 0x0F;\n~a == 0xF0;            // false: ~a is 0xFFFFFFF0\n(uint8_t)~a == 0xF0;   // true"
+      }
+    },
+    {
+      "id": "trap-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "reg vale 0x06. ¿Cuánto da reg & 0x04?",
+        "en": "reg holds 0x06. What does reg & 0x04 give?"
+      },
+      "quiz": {
+        "choices": [
+          "1",
+          "0x06",
+          "0x04",
+          "0"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "El bit 2 está encendido, y & devuelve su peso, 4. No devuelve 1.",
+          "en": "Bit 2 is on, and & returns its weight, 4. It does not return 1."
+        }
+      }
+    }
+  ]
+}

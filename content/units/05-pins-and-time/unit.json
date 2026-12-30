@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "pins-and-time",
+  "title": {
+    "es": "Pines y tiempo",
+    "en": "Pins and time"
+  },
+  "summary": {
+    "es": "Salidas, entradas, temporizadores, PWM y lectura analógica.",
+    "en": "Outputs, inputs, timers, PWM and analog reading."
+  }
+}

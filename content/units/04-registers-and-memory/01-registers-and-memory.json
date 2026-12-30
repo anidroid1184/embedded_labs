@@ -1,0 +1,138 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000002",
+  "slug": "registers-and-memory",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Registros mapeados en memoria",
+    "en": "Memory-mapped registers"
+  },
+  "summary": {
+    "es": "Escribir en una dirección puede encender un LED. Así se controla el hardware.",
+    "en": "Writing to an address can light an LED. That is how hardware is controlled."
+  },
+  "steps": [
+    {
+      "id": "address-space",
+      "kind": "concept",
+      "title": {
+        "es": "La memoria es una calle de casas",
+        "en": "Memory is a street of houses"
+      },
+      "narration": {
+        "es": "Cada byte tiene una dirección. En algunas direcciones hay RAM: guardas algo y ahí se queda. En otras hay hardware: escribir ahí cambia un pin, un temporizador o un puerto serie.",
+        "en": "Every byte has an address. At some addresses there is RAM: you store something and it stays. At others there is hardware: writing there changes a pin, a timer or a serial port."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Zona en un STM32F4",
+            "en": "Region on an STM32F4"
+          },
+          {
+            "es": "Empieza en",
+            "en": "Starts at"
+          }
+        ],
+        "rows": [
+          [
+            "Flash",
+            "0x0800 0000"
+          ],
+          [
+            "RAM",
+            "0x2000 0000"
+          ],
+          [
+            {
+              "es": "Periféricos",
+              "en": "Peripherals"
+            },
+            "0x4000 0000"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "base-offset",
+      "kind": "concept",
+      "title": {
+        "es": "Dirección base + desplazamiento",
+        "en": "Base address + offset"
+      },
+      "narration": {
+        "es": "El manual da una dirección base para cada periférico y un desplazamiento para cada registro. En un STM32F4, el puerto GPIOA empieza en 0x40020000 y su registro de salida ODR está 0x14 más adelante: 0x40020014.",
+        "en": "The manual gives a base address for each peripheral and an offset for each register. On an STM32F4, port GPIOA starts at 0x40020000 and its output register ODR sits 0x14 further on: 0x40020014."
+      }
+    },
+    {
+      "id": "pointer",
+      "kind": "concept",
+      "title": {
+        "es": "Un puntero llega al registro",
+        "en": "A pointer reaches the register"
+      },
+      "narration": {
+        "es": "En C conviertes esa dirección en un puntero y escribes a través de él. Es lo que hay debajo de cualquier librería.",
+        "en": "In C you turn that address into a pointer and write through it. This is what sits underneath every library."
+      },
+      "tip": {
+        "es": "Los fabricantes ya traen estos nombres en sus archivos de cabecera. No tienes que escribir las direcciones a mano.",
+        "en": "Vendors already ship these names in their header files. You do not have to type addresses by hand."
+      },
+      "code": {
+        "language": "c",
+        "source": "#define GPIOA_ODR (*(volatile uint32_t *)0x40020014U)\n\nGPIOA_ODR |= (1U << 5);   // pin PA5 goes high"
+      }
+    },
+    {
+      "id": "write-pin",
+      "kind": "challenge",
+      "title": {
+        "es": "Enciende el pin 5",
+        "en": "Turn on pin 5"
+      },
+      "narration": {
+        "es": "Este registro controla ocho pines, y cada uno tiene un LED. Enciende el pin 5 y deja encendido el 0.",
+        "en": "This register controls eight pins, each with an LED. Turn on pin 5 and leave pin 0 on."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 1,
+        "target": 33,
+        "hint": {
+          "es": "1 << 5 es 0x20.",
+          "en": "1 << 5 is 0x20."
+        },
+        "leds": true
+      }
+    },
+    {
+      "id": "offset-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Un periférico empieza en 0x40011000 y su registro de datos tiene desplazamiento 0x04. ¿Cuál es la dirección?",
+        "en": "A peripheral starts at 0x40011000 and its data register has offset 0x04. What is the address?"
+      },
+      "quiz": {
+        "choices": [
+          "0x40011400",
+          "0x44011000",
+          "0x40011004",
+          "0x40010996"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Se suman: 0x40011000 + 0x04.",
+          "en": "You add them: 0x40011000 + 0x04."
+        }
+      }
+    }
+  ]
+}

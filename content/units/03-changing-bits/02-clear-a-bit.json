@@ -1,0 +1,128 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000013",
+  "slug": "clear-a-bit",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 4,
+  "title": {
+    "es": "Apagar un bit",
+    "en": "Clear a bit"
+  },
+  "summary": {
+    "es": "AND con la máscara invertida para poner un solo bit en 0.",
+    "en": "AND with the inverted mask to bring a single bit to 0."
+  },
+  "steps": [
+    {
+      "id": "inverted-mask",
+      "kind": "concept",
+      "title": {
+        "es": "Necesitas la máscara al revés",
+        "en": "You need the mask inside out"
+      },
+      "narration": {
+        "es": "AND con 0 apaga y AND con 1 respeta. Para apagar solo el bit 6 hace falta un 0 en el bit 6 y unos en todo lo demás. Eso es justo lo que da ~(1 << 6).",
+        "en": "AND with 0 turns off and AND with 1 respects. To clear only bit 6 you need a 0 at bit 6 and ones everywhere else. That is exactly what ~(1 << 6) gives you."
+      },
+      "code": {
+        "language": "c",
+        "source": "reg &= ~(1U << 6);   // clear bit 6"
+      }
+    },
+    {
+      "id": "invert-mask",
+      "kind": "bit_op",
+      "title": {
+        "es": "Primero, invierte la máscara",
+        "en": "First, invert the mask"
+      },
+      "narration": {
+        "es": "1 << 6 es 0x40. Al invertirlo queda 0xBF: todo en 1 menos el bit 6.",
+        "en": "1 << 6 is 0x40. Inverted it becomes 0xBF: all ones except bit 6."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "NOT",
+        "a": 64,
+        "b": 0
+      }
+    },
+    {
+      "id": "and-clears",
+      "kind": "bit_op",
+      "title": {
+        "es": "Luego, AND",
+        "en": "Then, AND"
+      },
+      "narration": {
+        "es": "El motor (bit 6) se apaga. El LED y el sensor siguen como estaban.",
+        "en": "The motor (bit 6) turns off. The LED and the sensor stay as they were."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "AND",
+        "a": 69,
+        "b": 191
+      }
+    },
+    {
+      "id": "clear-bit-3",
+      "kind": "challenge",
+      "title": {
+        "es": "Apaga el bit 3",
+        "en": "Clear bit 3"
+      },
+      "narration": {
+        "es": "El registro vale 0x7F. Apaga solo el bit 3.",
+        "en": "The register holds 0x7F. Clear only bit 3."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 127,
+        "target": 119,
+        "hint": {
+          "es": "El bit 3 es el más alto del nibble bajo.",
+          "en": "Bit 3 is the highest one in the low nibble."
+        }
+      }
+    },
+    {
+      "id": "clear-wrong",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué hace reg &= (1 << 6), sin el ~?",
+        "en": "What does reg &= (1 << 6) do, without the ~?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Apaga solo el bit 6",
+            "en": "Clears only bit 6"
+          },
+          {
+            "es": "Enciende el bit 6",
+            "en": "Sets bit 6"
+          },
+          {
+            "es": "Apaga todos los bits menos el 6",
+            "en": "Clears every bit except 6"
+          },
+          {
+            "es": "No hace nada",
+            "en": "Does nothing"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "La máscara 0x40 solo deja pasar el bit 6. Olvidar el ~ borra todo lo demás.",
+          "en": "Mask 0x40 only lets bit 6 through. Forgetting the ~ wipes everything else."
+        }
+      }
+    }
+  ]
+}

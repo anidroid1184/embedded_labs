@@ -1,0 +1,167 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000004",
+  "slug": "number-bases",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Decimal, binario, octal y hexadecimal",
+    "en": "Decimal, binary, octal and hexadecimal"
+  },
+  "summary": {
+    "es": "El mismo número escrito de cuatro formas, y cuándo conviene cada una.",
+    "en": "The same number written four ways, and when each one helps."
+  },
+  "steps": [
+    {
+      "id": "same-number",
+      "kind": "concept",
+      "title": {
+        "es": "Una cantidad, cuatro escrituras",
+        "en": "One quantity, four spellings"
+      },
+      "narration": {
+        "es": "La base solo cambia cómo se escribe el número, no la cantidad. El chip siempre guarda bits: las otras bases son para que tú los leas más cómodo.",
+        "en": "The base only changes how a number is written, not the quantity. The chip always stores bits: the other bases exist so you can read them comfortably."
+      },
+      "table": {
+        "columns": [
+          "Decimal",
+          {
+            "es": "Binario",
+            "en": "Binary"
+          },
+          "Octal",
+          "Hex"
+        ],
+        "rows": [
+          [
+            "5",
+            "0101",
+            "5",
+            "5"
+          ],
+          [
+            "10",
+            "1010",
+            "12",
+            "A"
+          ],
+          [
+            "15",
+            "1111",
+            "17",
+            "F"
+          ],
+          [
+            "16",
+            "1 0000",
+            "20",
+            "10"
+          ],
+          [
+            "255",
+            "1111 1111",
+            "377",
+            "FF"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "why-hex",
+      "kind": "concept",
+      "title": {
+        "es": "Por qué los datasheets usan hex",
+        "en": "Why datasheets use hex"
+      },
+      "narration": {
+        "es": "Un dígito hexadecimal representa exactamente 4 bits. Por eso un byte son siempre dos dígitos hex, y puedes pasar de hex a bits de un vistazo, sin hacer cuentas.",
+        "en": "One hexadecimal digit stands for exactly 4 bits. So a byte is always two hex digits, and you can go from hex to bits at a glance, with no arithmetic."
+      },
+      "register": {
+        "bitWidth": 8,
+        "value": 165,
+        "fields": [
+          {
+            "name": "A",
+            "high": 7,
+            "low": 4
+          },
+          {
+            "name": "5",
+            "high": 3,
+            "low": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "c-prefixes",
+      "kind": "concept",
+      "title": {
+        "es": "Cómo se escribe en C",
+        "en": "How to write it in C"
+      },
+      "narration": {
+        "es": "El prefijo le dice al compilador qué base usas. 0x es hexadecimal y 0b es binario. 0b es estándar desde C23, y GCC y Clang ya lo aceptaban antes.",
+        "en": "The prefix tells the compiler which base you are using. 0x is hexadecimal and 0b is binary. 0b is standard since C23, and GCC and Clang accepted it earlier."
+      },
+      "tip": {
+        "es": "Cuidado con el cero a la izquierda: en C, 010 es octal y vale 8, no 10.",
+        "en": "Watch the leading zero: in C, 010 is octal and equals 8, not 10."
+      },
+      "code": {
+        "language": "c",
+        "source": "uint8_t a = 165;         // decimal\nuint8_t b = 0xA5;        // hex\nuint8_t c = 0b10100101;  // binary\n// a == b && b == c"
+      }
+    },
+    {
+      "id": "write-a5",
+      "kind": "challenge",
+      "title": {
+        "es": "Escribe 0xA5",
+        "en": "Write 0xA5"
+      },
+      "narration": {
+        "es": "Forma 0xA5 en el registro. Trabaja cada dígito por separado.",
+        "en": "Build 0xA5 in the register. Work on each digit separately."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 165,
+        "hint": {
+          "es": "A = 1010 va en la mitad izquierda y 5 = 0101 en la derecha.",
+          "en": "A = 1010 goes in the left half and 5 = 0101 in the right half."
+        }
+      }
+    },
+    {
+      "id": "octal-trap",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "En C, ¿cuánto vale la constante 010?",
+        "en": "In C, what is the value of the constant 010?"
+      },
+      "quiz": {
+        "choices": [
+          "10",
+          "2",
+          "16",
+          "8"
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "El cero inicial la hace octal: 1×8 + 0 = 8. Es un error clásico al alinear números con ceros.",
+          "en": "The leading zero makes it octal: 1×8 + 0 = 8. It is a classic bug when people pad numbers with zeros."
+        }
+      }
+    }
+  ]
+}

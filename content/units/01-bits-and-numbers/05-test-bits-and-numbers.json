@@ -1,0 +1,135 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000007",
+  "slug": "test-bits-and-numbers",
+  "kind": "test",
+  "status": "published",
+  "minutes": 4,
+  "title": {
+    "es": "Prueba de la unidad",
+    "en": "Unit test"
+  },
+  "summary": {
+    "es": "Cinco retos sobre bits, bases y números negativos.",
+    "en": "Five challenges on bits, bases and negative numbers."
+  },
+  "steps": [
+    {
+      "id": "t-lsb",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué peso tiene el bit 4?",
+        "en": "What is the weight of bit 4?"
+      },
+      "quiz": {
+        "choices": [
+          "4",
+          "8",
+          "16",
+          "32"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Los pesos son 2 elevado al número del bit: 2⁴ = 16.",
+          "en": "Weights are 2 to the power of the bit number: 2⁴ = 16."
+        }
+      }
+    },
+    {
+      "id": "t-77",
+      "kind": "challenge",
+      "title": {
+        "es": "Escribe 77",
+        "en": "Write 77"
+      },
+      "narration": {
+        "es": "Deja el registro en 77.",
+        "en": "Make the register hold 77."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 77,
+        "hint": {
+          "es": "77 = 64 + 8 + 4 + 1.",
+          "en": "77 = 64 + 8 + 4 + 1."
+        }
+      }
+    },
+    {
+      "id": "t-hex",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué valor hexadecimal es 1101 0110?",
+        "en": "Which hex value is 1101 0110?"
+      },
+      "quiz": {
+        "choices": [
+          "0xC6",
+          "0xD6",
+          "0x6D",
+          "0xE6"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "1101 es D y 0110 es 6.",
+          "en": "1101 is D and 0110 is 6."
+        }
+      }
+    },
+    {
+      "id": "t-kib",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Un micro tiene 32 KiB de Flash. ¿Cuántos bytes son?",
+        "en": "A micro has 32 KiB of Flash. How many bytes is that?"
+      },
+      "quiz": {
+        "choices": [
+          "32 000",
+          "16 384",
+          "65 536",
+          "32 768"
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "32 × 1024 = 32 768.",
+          "en": "32 × 1024 = 32,768."
+        }
+      }
+    },
+    {
+      "id": "t-minus-two",
+      "kind": "challenge",
+      "title": {
+        "es": "Escribe −2",
+        "en": "Write −2"
+      },
+      "narration": {
+        "es": "Deja el registro en −2, en complemento a dos de 8 bits.",
+        "en": "Make the register hold −2, in 8-bit two's complement."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 254,
+        "hint": {
+          "es": "Invierte 0000 0010 y suma 1.",
+          "en": "Flip 0000 0010 and add 1."
+        }
+      }
+    }
+  ]
+}

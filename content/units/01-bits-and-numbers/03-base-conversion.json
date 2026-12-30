@@ -1,0 +1,188 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000005",
+  "slug": "base-conversion",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Convertir entre bases",
+    "en": "Converting between bases"
+  },
+  "summary": {
+    "es": "Métodos cortos para pasar de binario a decimal, hexadecimal y octal.",
+    "en": "Short methods to go from binary to decimal, hexadecimal and octal."
+  },
+  "steps": [
+    {
+      "id": "bin-to-dec",
+      "kind": "concept",
+      "title": {
+        "es": "De binario a decimal: suma pesos",
+        "en": "Binary to decimal: add weights"
+      },
+      "narration": {
+        "es": "Recorre el número y suma solo los pesos que tienen un 1. Aquí hay unos en los bits 5, 3 y 1: 32 + 8 + 2 = 42.",
+        "en": "Walk through the number and add only the weights holding a 1. Here the ones are in bits 5, 3 and 1: 32 + 8 + 2 = 42."
+      },
+      "register": {
+        "bitWidth": 8,
+        "value": 42
+      }
+    },
+    {
+      "id": "dec-to-bin",
+      "kind": "concept",
+      "title": {
+        "es": "De decimal a binario: resta pesos",
+        "en": "Decimal to binary: subtract weights"
+      },
+      "narration": {
+        "es": "Empieza por el peso más grande que quepa y réstalo. Repite con lo que queda. Con 13: cabe 8 y quedan 5, cabe 4 y queda 1, cabe 1. El resultado es 1101.",
+        "en": "Start with the largest weight that fits and subtract it. Repeat with what is left. For 13: 8 fits and leaves 5, 4 fits and leaves 1, 1 fits. The result is 1101."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Queda",
+            "en": "Left"
+          },
+          {
+            "es": "Peso",
+            "en": "Weight"
+          },
+          "Bit"
+        ],
+        "rows": [
+          [
+            "13",
+            "8",
+            "1"
+          ],
+          [
+            "5",
+            "4",
+            "1"
+          ],
+          [
+            "1",
+            "2",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bin-to-hex",
+      "kind": "concept",
+      "title": {
+        "es": "De binario a hex: grupos de 4",
+        "en": "Binary to hex: groups of 4"
+      },
+      "narration": {
+        "es": "Separa los bits de cuatro en cuatro desde la derecha y traduce cada grupo. 0010 es 2 y 1111 es F, así que 0010 1111 es 0x2F.",
+        "en": "Split the bits into fours from the right and translate each group. 0010 is 2 and 1111 is F, so 0010 1111 is 0x2F."
+      },
+      "register": {
+        "bitWidth": 8,
+        "value": 47,
+        "fields": [
+          {
+            "name": "2",
+            "high": 7,
+            "low": 4
+          },
+          {
+            "name": "F",
+            "high": 3,
+            "low": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "bin-to-oct",
+      "kind": "concept",
+      "title": {
+        "es": "De binario a octal: grupos de 3",
+        "en": "Binary to octal: groups of 3"
+      },
+      "narration": {
+        "es": "Es la misma idea con grupos de tres, porque un dígito octal son 3 bits. 00 101 111 se lee 0, 5, 7: en octal es 57. Lo verás en los permisos de Linux, como chmod 755.",
+        "en": "Same idea with groups of three, because one octal digit is 3 bits. 00 101 111 reads 0, 5, 7: octal 57. You will meet it in Linux permissions, such as chmod 755."
+      },
+      "register": {
+        "bitWidth": 8,
+        "value": 47,
+        "fields": [
+          {
+            "name": "0",
+            "high": 7,
+            "low": 6
+          },
+          {
+            "name": "5",
+            "high": 5,
+            "low": 3
+          },
+          {
+            "name": "7",
+            "high": 2,
+            "low": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "write-100",
+      "kind": "challenge",
+      "title": {
+        "es": "Escribe 100 en binario",
+        "en": "Write 100 in binary"
+      },
+      "narration": {
+        "es": "Usa el método de restar pesos.",
+        "en": "Use the subtract-the-weights method."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 100,
+        "hint": {
+          "es": "Cabe 64 y quedan 36. Cabe 32 y quedan 4.",
+          "en": "64 fits and leaves 36. 32 fits and leaves 4."
+        }
+      }
+    },
+    {
+      "id": "hex-3c",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Cuánto es 0x3C en decimal?",
+        "en": "What is 0x3C in decimal?"
+      },
+      "quiz": {
+        "choices": [
+          "60",
+          "312",
+          "48",
+          "63"
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "3×16 + 12 = 60. La C vale 12.",
+          "en": "3×16 + 12 = 60. C is worth 12."
+        }
+      }
+    }
+  ]
+}

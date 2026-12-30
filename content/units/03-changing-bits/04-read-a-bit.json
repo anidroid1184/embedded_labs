@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000015",
+  "slug": "read-a-bit",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 4,
+  "title": {
+    "es": "Leer un bit",
+    "en": "Read a bit"
+  },
+  "summary": {
+    "es": "Preguntar por un flag y esperar a que cambie.",
+    "en": "Ask about a flag and wait for it to change."
+  },
+  "steps": [
+    {
+      "id": "isolate",
+      "kind": "mask",
+      "title": {
+        "es": "Aísla el bit",
+        "en": "Isolate the bit"
+      },
+      "narration": {
+        "es": "AND con 1 << 4 deja pasar solo el bit 4. Si el resultado es distinto de cero, estaba encendido.",
+        "en": "AND with 1 << 4 lets only bit 4 through. If the result is not zero, it was on."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "AND",
+        "a": 0,
+        "b": 0,
+        "value": 148,
+        "mask": 16
+      }
+    },
+    {
+      "id": "test-in-c",
+      "kind": "concept",
+      "title": {
+        "es": "Dos formas de preguntar",
+        "en": "Two ways to ask"
+      },
+      "narration": {
+        "es": "La primera da cero o distinto de cero, y basta para un if. La segunda baja el bit a la posición 0 y siempre da 0 o 1, útil para guardar o imprimir.",
+        "en": "The first gives zero or non-zero, which is enough for an if. The second brings the bit down to position 0 and always gives 0 or 1, handy to store or print."
+      },
+      "code": {
+        "language": "c",
+        "source": "if (reg & (1U << 4)) { /* on */ }\n\nuint8_t bit = (reg >> 4) & 1U;   // 0 or 1"
+      }
+    },
+    {
+      "id": "wait-flag",
+      "kind": "concept",
+      "title": {
+        "es": "Esperar un flag",
+        "en": "Waiting for a flag"
+      },
+      "narration": {
+        "es": "Los periféricos avisan con un bit de estado. Este bucle no hace nada hasta que el bit READY se encienda. En código real agrega un límite de tiempo: si el hardware falla, el bucle nunca termina.",
+        "en": "Peripherals report through a status bit. This loop does nothing until the READY bit turns on. In real code add a timeout: if the hardware fails, the loop never ends."
+      },
+      "code": {
+        "language": "c",
+        "source": "while (!(STATUS & READY)) {\n    // waiting\n}"
+      }
+    },
+    {
+      "id": "read-compare",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "reg vale 0x10. ¿Cuál condición es verdadera?",
+        "en": "reg holds 0x10. Which condition is true?"
+      },
+      "quiz": {
+        "choices": [
+          "(reg & 0x10) == 1",
+          "(reg & 0x01) != 0",
+          "(reg & 0x10) != 0",
+          "(reg >> 4) == 0"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "reg & 0x10 da 16. Es distinto de cero, pero no es igual a 1.",
+          "en": "reg & 0x10 gives 16. It is not zero, but it is not equal to 1."
+        }
+      }
+    }
+  ]
+}

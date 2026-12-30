@@ -1,0 +1,387 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lesson",
+  "type": "object",
+  "required": [
+    "id",
+    "slug",
+    "kind",
+    "status",
+    "minutes",
+    "title",
+    "summary",
+    "steps"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Never change it: student progress points here."
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Used in the URL and in saved progress. Do not change it once published."
+    },
+    "kind": {
+      "enum": [
+        "lesson",
+        "test"
+      ]
+    },
+    "status": {
+      "enum": [
+        "published",
+        "draft"
+      ]
+    },
+    "minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60
+    },
+    "title": {
+      "$ref": "#/$defs/localized"
+    },
+    "summary": {
+      "$ref": "#/$defs/localized"
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    }
+  },
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "description": "Text in both languages. Both are required.",
+      "required": [
+        "es",
+        "en"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "es": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "text": {
+      "description": "Plain string when it reads the same in both languages (numbers, code), localized otherwise.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/localized"
+        }
+      ]
+    },
+    "step": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "narration"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Unique inside the lesson. Do not change it once published."
+        },
+        "kind": {
+          "enum": [
+            "concept",
+            "bit_op",
+            "mask",
+            "quiz",
+            "challenge"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/localized"
+        },
+        "narration": {
+          "$ref": "#/$defs/localized"
+        },
+        "tip": {
+          "$ref": "#/$defs/localized"
+        },
+        "code": {
+          "type": "object",
+          "required": [
+            "language",
+            "source"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "language": {
+              "const": "c"
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "table": {
+          "type": "object",
+          "required": [
+            "columns",
+            "rows"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "columns": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "rows": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/text"
+                }
+              }
+            }
+          }
+        },
+        "register": {
+          "type": "object",
+          "required": [
+            "bitWidth",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "bitWidth": {
+              "enum": [
+                8,
+                16
+              ]
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "high",
+                  "low"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "high": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 15
+                  },
+                  "low": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 15
+                  }
+                }
+              }
+            }
+          }
+        },
+        "visual": {
+          "type": "object",
+          "required": [
+            "bitWidth",
+            "operator",
+            "a",
+            "b"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "bitWidth": {
+              "enum": [
+                8,
+                16
+              ]
+            },
+            "operator": {
+              "enum": [
+                "AND",
+                "OR",
+                "XOR",
+                "NOT",
+                "SHL",
+                "SHR"
+              ]
+            },
+            "a": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "b": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "mask": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          }
+        },
+        "quiz": {
+          "type": "object",
+          "required": [
+            "choices",
+            "answer",
+            "explanation"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "choices": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 6,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "answer": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Index of the right choice, from 0."
+            },
+            "explanation": {
+              "$ref": "#/$defs/localized"
+            }
+          }
+        },
+        "challenge": {
+          "type": "object",
+          "required": [
+            "bitWidth",
+            "start",
+            "target",
+            "hint"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "bitWidth": {
+              "enum": [
+                8,
+                16
+              ]
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "target": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "hint": {
+              "$ref": "#/$defs/localized"
+            },
+            "leds": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "bit_op"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "visual"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "mask"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "visual"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "quiz"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "quiz"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "challenge"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "challenge"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

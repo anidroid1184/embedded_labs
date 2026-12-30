@@ -1,0 +1,167 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000006",
+  "slug": "signed-numbers",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Números negativos",
+    "en": "Negative numbers"
+  },
+  "summary": {
+    "es": "Complemento a dos: cómo un registro sin signo menos guarda un −1.",
+    "en": "Two's complement: how a register with no minus sign stores −1."
+  },
+  "steps": [
+    {
+      "id": "no-minus",
+      "kind": "concept",
+      "title": {
+        "es": "No existe el signo menos",
+        "en": "There is no minus sign"
+      },
+      "narration": {
+        "es": "Un registro solo tiene bits, así que el signo es un acuerdo. En complemento a dos, el bit más alto pesa en negativo: en 8 bits vale −128 en vez de +128. Los demás pesan como siempre.",
+        "en": "A register only has bits, so the sign is an agreement. In two's complement the top bit has a negative weight: in 8 bits it is worth −128 instead of +128. The rest weigh the same as always."
+      },
+      "tip": {
+        "es": "Este ejemplo vale −128 + 1 = −127.",
+        "en": "This example is worth −128 + 1 = −127."
+      },
+      "register": {
+        "bitWidth": 8,
+        "value": 129,
+        "fields": [
+          {
+            "name": "−128",
+            "high": 7,
+            "low": 7
+          },
+          {
+            "name": "+1",
+            "high": 0,
+            "low": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "invert",
+      "kind": "bit_op",
+      "title": {
+        "es": "Cambiar de signo, paso 1: invertir",
+        "en": "Changing sign, step 1: invert"
+      },
+      "narration": {
+        "es": "Para obtener −5, empieza por invertir todos los bits de 5. Queda 1111 1010, que es 0xFA.",
+        "en": "To get −5, start by flipping every bit of 5. You get 1111 1010, which is 0xFA."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "NOT",
+        "a": 5,
+        "b": 0
+      }
+    },
+    {
+      "id": "plus-one",
+      "kind": "challenge",
+      "title": {
+        "es": "Cambiar de signo, paso 2: sumar 1",
+        "en": "Changing sign, step 2: add 1"
+      },
+      "narration": {
+        "es": "Súmale 1 a 0xFA. El resultado es −5 en complemento a dos.",
+        "en": "Add 1 to 0xFA. The result is −5 in two's complement."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 250,
+        "target": 251,
+        "hint": {
+          "es": "El bit 0 está en 0: sumar 1 solo lo enciende.",
+          "en": "Bit 0 is 0: adding 1 just turns it on."
+        }
+      }
+    },
+    {
+      "id": "same-bits",
+      "kind": "concept",
+      "title": {
+        "es": "Los mismos bits, dos lecturas",
+        "en": "Same bits, two readings"
+      },
+      "narration": {
+        "es": "El tipo de la variable decide cómo se interpretan los bits. 0xFF es 255 si la variable no tiene signo y −1 si lo tiene. Por eso para registros se usan tipos sin signo, como uint8_t.",
+        "en": "The variable type decides how the bits are interpreted. 0xFF is 255 when the variable is unsigned and −1 when it is signed. That is why registers use unsigned types such as uint8_t."
+      },
+      "table": {
+        "columns": [
+          "Hex",
+          "uint8_t",
+          "int8_t"
+        ],
+        "rows": [
+          [
+            "0x7F",
+            "127",
+            "127"
+          ],
+          [
+            "0x80",
+            "128",
+            "−128"
+          ],
+          [
+            "0xFB",
+            "251",
+            "−5"
+          ],
+          [
+            "0xFF",
+            "255",
+            "−1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "int8-range",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué rango cabe en un int8_t?",
+        "en": "Which range fits in an int8_t?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "De −127 a 128",
+            "en": "−127 to 128"
+          },
+          {
+            "es": "De 0 a 255",
+            "en": "0 to 255"
+          },
+          {
+            "es": "De −128 a 127",
+            "en": "−128 to 127"
+          },
+          {
+            "es": "De −255 a 255",
+            "en": "−255 to 255"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "El bit de signo aporta −128 y los otros siete suman hasta 127.",
+          "en": "The sign bit contributes −128 and the other seven add up to 127."
+        }
+      }
+    }
+  ]
+}

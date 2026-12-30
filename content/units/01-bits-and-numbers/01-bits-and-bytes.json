@@ -1,0 +1,184 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000003",
+  "slug": "bits-and-bytes",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Del bit al byte",
+    "en": "From bit to byte"
+  },
+  "summary": {
+    "es": "Qué es un bit, cómo se agrupan y cuánto vale cada posición.",
+    "en": "What a bit is, how bits are grouped and what each position is worth."
+  },
+  "steps": [
+    {
+      "id": "what-is-a-bit",
+      "kind": "concept",
+      "title": {
+        "es": "Un bit es un interruptor",
+        "en": "A bit is a switch"
+      },
+      "narration": {
+        "es": "Un bit solo puede valer 0 o 1. Dentro del chip es un voltaje: bajo se lee como 0 y alto como 1. Todo lo que hace un microcontrolador, desde encender un LED hasta enviar un mensaje, termina siendo una lista de bits.",
+        "en": "A bit can only be 0 or 1. Inside the chip it is a voltage: low reads as 0, high reads as 1. Everything a microcontroller does, from lighting an LED to sending a message, ends up as a list of bits."
+      }
+    },
+    {
+      "id": "byte-anatomy",
+      "kind": "concept",
+      "title": {
+        "es": "Ocho bits forman un byte",
+        "en": "Eight bits make a byte"
+      },
+      "narration": {
+        "es": "Los bits se numeran de derecha a izquierda empezando en 0. El bit 0 es el menos significativo (LSB) y el bit 7 el más significativo (MSB). Cuando una hoja de datos dice «bit 3», cuenta desde el cero.",
+        "en": "Bits are numbered right to left, starting at 0. Bit 0 is the least significant bit (LSB) and bit 7 the most significant bit (MSB). When a datasheet says \"bit 3\", it counts from zero."
+      },
+      "tip": {
+        "es": "Medio byte, 4 bits, se llama nibble. Lo usarás mucho con hexadecimal.",
+        "en": "Half a byte, 4 bits, is called a nibble. You will use it a lot with hexadecimal."
+      },
+      "register": {
+        "bitWidth": 8,
+        "value": 129,
+        "fields": [
+          {
+            "name": "MSB",
+            "high": 7,
+            "low": 7
+          },
+          {
+            "name": "LSB",
+            "high": 0,
+            "low": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "bit-weights",
+      "kind": "concept",
+      "title": {
+        "es": "Cada posición tiene un peso",
+        "en": "Every position has a weight"
+      },
+      "narration": {
+        "es": "Cada bit vale el doble que el de su derecha. Para saber qué número guarda un byte, suma los pesos de las posiciones que están en 1. Con 8 bits puedes escribir 256 valores distintos, del 0 al 255.",
+        "en": "Each bit is worth twice the one to its right. To read the number in a byte, add the weights of the positions holding a 1. With 8 bits you can write 256 different values, from 0 to 255."
+      },
+      "table": {
+        "columns": [
+          "Bit",
+          "7",
+          "6",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1",
+          "0"
+        ],
+        "rows": [
+          [
+            {
+              "es": "Peso",
+              "en": "Weight"
+            },
+            "128",
+            "64",
+            "32",
+            "16",
+            "8",
+            "4",
+            "2",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "write-five",
+      "kind": "challenge",
+      "title": {
+        "es": "Escribe el número 5",
+        "en": "Write the number 5"
+      },
+      "narration": {
+        "es": "Toca los bits hasta que el registro valga 5.",
+        "en": "Tap the bits until the register holds 5."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 5,
+        "hint": {
+          "es": "5 = 4 + 1. Busca las posiciones que pesan 4 y 1.",
+          "en": "5 = 4 + 1. Find the positions that weigh 4 and 1."
+        }
+      }
+    },
+    {
+      "id": "memory-units",
+      "kind": "concept",
+      "title": {
+        "es": "KB no siempre son 1000",
+        "en": "KB is not always 1000"
+      },
+      "narration": {
+        "es": "En la memoria de los chips se cuenta en potencias de 2: 1 KiB son 1024 bytes y 1 MiB son 1024 KiB. Muchas hojas de datos escriben «KB» cuando quieren decir 1024 bytes. Un micro con «64 KB de Flash» suele tener 65 536 bytes.",
+        "en": "Chip memory is counted in powers of two: 1 KiB is 1024 bytes and 1 MiB is 1024 KiB. Many datasheets write \"KB\" when they mean 1024 bytes. A micro with \"64 KB of Flash\" usually has 65,536 bytes."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Unidad",
+            "en": "Unit"
+          },
+          "Bytes"
+        ],
+        "rows": [
+          [
+            "1 byte",
+            "1"
+          ],
+          [
+            "1 KiB",
+            "1 024"
+          ],
+          [
+            "1 MiB",
+            "1 048 576"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "max-byte",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Cuál es el número más grande que cabe en un byte sin signo?",
+        "en": "What is the largest number that fits in an unsigned byte?"
+      },
+      "quiz": {
+        "choices": [
+          "128",
+          "256",
+          "255",
+          "512"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Hay 256 valores posibles, pero el primero es el 0. El último es 255.",
+          "en": "There are 256 possible values, but the first one is 0. The last one is 255."
+        }
+      }
+    }
+  ]
+}

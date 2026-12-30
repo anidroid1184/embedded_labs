@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000026",
+  "slug": "timers",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Temporizadores",
+    "en": "Timers"
+  },
+  "summary": {
+    "es": "Contar tiempo sin bloquear el programa.",
+    "en": "Keep time without blocking the program."
+  },
+  "steps": [
+    {
+      "id": "delay-problem",
+      "kind": "concept",
+      "title": {
+        "es": "delay() detiene todo",
+        "en": "delay() stops everything"
+      },
+      "narration": {
+        "es": "Mientras esperas con delay(500), el micro no lee botones ni atiende nada más. Un temporizador cuenta solo, en paralelo, y te avisa al terminar.",
+        "en": "While you wait with delay(500), the micro reads no buttons and handles nothing else. A timer counts on its own, in parallel, and tells you when it is done."
+      }
+    },
+    {
+      "id": "prescaler",
+      "kind": "concept",
+      "title": {
+        "es": "El preescaler frena el reloj",
+        "en": "The prescaler slows the clock"
+      },
+      "narration": {
+        "es": "El contador sube con cada pulso del reloj. A 16 MHz, un contador de 16 bits se llena en unos 4 ms. El preescaler divide el reloj antes de contar, para medir tiempos más largos.",
+        "en": "The counter goes up on every clock pulse. At 16 MHz, a 16-bit counter fills up in about 4 ms. The prescaler divides the clock before counting, so you can measure longer times."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Dividido por",
+            "en": "Divided by"
+          },
+          {
+            "es": "Cuenta cada",
+            "en": "Counts every"
+          },
+          {
+            "es": "Se llena en",
+            "en": "Fills up in"
+          }
+        ],
+        "rows": [
+          [
+            "1",
+            "62,5 ns",
+            "4,1 ms"
+          ],
+          [
+            "16",
+            "1 µs",
+            "65,5 ms"
+          ],
+          [
+            "16 000",
+            "1 ms",
+            "65,5 s"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "timer-formula",
+      "kind": "concept",
+      "title": {
+        "es": "Calcula un evento cada 500 ms",
+        "en": "Work out an event every 500 ms"
+      },
+      "narration": {
+        "es": "Con un reloj de 16 MHz, divide entre 16 000 para contar milisegundos y cuenta 500. En un STM32 los registros cuentan desde cero, así que se escribe uno menos en cada uno.",
+        "en": "With a 16 MHz clock, divide by 16,000 to count milliseconds, then count 500. On an STM32 the registers count from zero, so you write one less in each."
+      },
+      "code": {
+        "language": "c",
+        "source": "// f = clock / ((PSC + 1) * (ARR + 1))\nTIM2->PSC = 16000 - 1;   // 1 kHz: one tick per ms\nTIM2->ARR = 500 - 1;     // event every 500 ms"
+      }
+    },
+    {
+      "id": "non-blocking",
+      "kind": "concept",
+      "title": {
+        "es": "Varias tareas a la vez",
+        "en": "Several tasks at once"
+      },
+      "narration": {
+        "es": "Con un contador de milisegundos, cada tarea pregunta si ya le toca. La resta sin signo sigue funcionando incluso cuando el contador se desborda y vuelve a cero.",
+        "en": "With a millisecond counter, each task asks whether it is due. The unsigned subtraction keeps working even when the counter overflows and returns to zero."
+      },
+      "code": {
+        "language": "c",
+        "source": "if (millis() - last_blink >= 500) {\n    last_blink = millis();\n    PORT_OUT ^= LED;\n}\n// other tasks keep running here"
+      }
+    },
+    {
+      "id": "timer-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Reloj de 8 MHz, preescaler que divide entre 8 000. ¿Cuánto dura cada cuenta?",
+        "en": "8 MHz clock, prescaler dividing by 8,000. How long is each count?"
+      },
+      "quiz": {
+        "choices": [
+          "1 µs",
+          "8 ms",
+          "0,1 ms",
+          "1 ms"
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "8 000 000 / 8 000 = 1 000 cuentas por segundo: una cada milisegundo.",
+          "en": "8,000,000 / 8,000 = 1,000 counts per second: one per millisecond."
+        }
+      }
+    }
+  ]
+}

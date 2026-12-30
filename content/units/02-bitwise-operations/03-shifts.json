@@ -1,0 +1,145 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000009",
+  "slug": "shifts",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Desplazamientos a fondo",
+    "en": "Shifts in depth"
+  },
+  "summary": {
+    "es": "El patrón 1 << n, dividir y multiplicar, y dos trampas de C.",
+    "en": "The 1 << n pattern, dividing and multiplying, and two traps in C."
+  },
+  "steps": [
+    {
+      "id": "one-shift-n",
+      "kind": "bit_op",
+      "title": {
+        "es": "1 << n apunta a un bit",
+        "en": "1 << n points at a bit"
+      },
+      "narration": {
+        "es": "Toma un 1 en el bit 0 y desplázalo n posiciones: obtienes una máscara con solo el bit n encendido. 1 << 5 es 0x20. Es el patrón más usado de la programación embebida.",
+        "en": "Take a 1 at bit 0 and shift it n places: you get a mask with only bit n on. 1 << 5 is 0x20. It is the most used pattern in embedded programming."
+      },
+      "code": {
+        "language": "c",
+        "source": "#define BIT(n) (1U << (n))\n\nuint8_t led = BIT(5);  // 0x20"
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "SHL",
+        "a": 1,
+        "b": 5
+      }
+    },
+    {
+      "id": "mul-div",
+      "kind": "concept",
+      "title": {
+        "es": "Multiplicar y dividir entre 2",
+        "en": "Multiply and divide by 2"
+      },
+      "narration": {
+        "es": "Cada paso a la izquierda duplica y cada paso a la derecha divide entre 2. El compilador ya hace este cambio por ti: escribe * o / si lo que quieres es aritmética y deja los desplazamientos para mover bits.",
+        "en": "Each step left doubles and each step right halves. The compiler already does this swap for you: write * or / when you mean arithmetic, and keep shifts for moving bits."
+      },
+      "tip": {
+        "es": "50 >> 2 da 12, no 12,5: los bits que salen se pierden.",
+        "en": "50 >> 2 gives 12, not 12.5: the bits that fall off are lost."
+      },
+      "table": {
+        "columns": [
+          "x",
+          {
+            "es": "Expresión",
+            "en": "Expression"
+          },
+          {
+            "es": "Resultado",
+            "en": "Result"
+          }
+        ],
+        "rows": [
+          [
+            "6",
+            "6 << 1",
+            "12"
+          ],
+          [
+            "6",
+            "6 << 3",
+            "48"
+          ],
+          [
+            "50",
+            "50 >> 2",
+            "12"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "overflow",
+      "kind": "bit_op",
+      "title": {
+        "es": "Los bits que se salen",
+        "en": "Bits that fall off"
+      },
+      "narration": {
+        "es": "El registro tiene un ancho fijo. Al desplazar 0xC1 a la izquierda en 8 bits, el bit 7 se pierde y queda 0x82.",
+        "en": "The register has a fixed width. Shifting 0xC1 left in 8 bits loses bit 7 and leaves 0x82."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "SHL",
+        "a": 193,
+        "b": 1
+      }
+    },
+    {
+      "id": "shift-traps",
+      "kind": "concept",
+      "title": {
+        "es": "Dos trampas de C",
+        "en": "Two traps in C"
+      },
+      "narration": {
+        "es": "Desplazar tantas posiciones como bits tiene el tipo, o más, es comportamiento indefinido. Y al desplazar a la derecha un número negativo, el resultado depende del compilador: casi todos copian el bit de signo. Usa tipos sin signo y te ahorras ambos problemas.",
+        "en": "Shifting by as many places as the type has bits, or more, is undefined behaviour. And right-shifting a negative number depends on the compiler: almost all of them copy the sign bit. Use unsigned types and you avoid both problems."
+      },
+      "code": {
+        "language": "c",
+        "source": "uint32_t x = 1U << 31;  // ok\nuint32_t y = 1U << 32;  // undefined with 32-bit int"
+      }
+    },
+    {
+      "id": "shift-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué máscara produce 1 << 3?",
+        "en": "Which mask does 1 << 3 produce?"
+      },
+      "quiz": {
+        "choices": [
+          "0x03",
+          "0x08",
+          "0x80",
+          "0x04"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "El 1 llega al bit 3, que pesa 8.",
+          "en": "The 1 lands on bit 3, which weighs 8."
+        }
+      }
+    }
+  ]
+}

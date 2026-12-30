@@ -1,0 +1,138 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000031",
+  "slug": "uart",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "UART: el puerto serie",
+    "en": "UART: the serial port"
+  },
+  "summary": {
+    "es": "Dos cables y un acuerdo de velocidad para enviar bytes.",
+    "en": "Two wires and an agreed speed to send bytes."
+  },
+  "steps": [
+    {
+      "id": "wires",
+      "kind": "concept",
+      "title": {
+        "es": "TX con RX",
+        "en": "TX to RX"
+      },
+      "narration": {
+        "es": "Cada lado transmite por TX y recibe por RX, así que se cruzan: el TX de uno va al RX del otro. También hay que unir las tierras. No hay cable de reloj: ambos deben usar la misma velocidad.",
+        "en": "Each side transmits on TX and receives on RX, so they cross: one side's TX goes to the other's RX. The grounds must be joined too. There is no clock wire: both sides must use the same speed."
+      }
+    },
+    {
+      "id": "frame",
+      "kind": "concept",
+      "title": {
+        "es": "Qué viaja por el cable",
+        "en": "What travels on the wire"
+      },
+      "narration": {
+        "es": "La línea descansa en 1. Un bit de inicio en 0 avisa que viene un byte, luego van 8 bits de datos empezando por el menos significativo y un bit de parada en 1. Son 10 bits por cada byte.",
+        "en": "The line rests at 1. A start bit at 0 announces a byte, then come 8 data bits starting with the least significant one, and a stop bit at 1. That is 10 bits per byte."
+      },
+      "tip": {
+        "es": "La tabla muestra la letra «A», 0x41, con D0 primero.",
+        "en": "The table shows the letter \"A\", 0x41, with D0 first."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Inicio",
+            "en": "Start"
+          },
+          "D0",
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6",
+          "D7",
+          {
+            "es": "Parada",
+            "en": "Stop"
+          }
+        ],
+        "rows": [
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "baud",
+      "kind": "concept",
+      "title": {
+        "es": "Cuántos bytes por segundo",
+        "en": "How many bytes per second"
+      },
+      "narration": {
+        "es": "A 115 200 baudios salen 115 200 bits por segundo. Con 10 bits por byte son 11 520 bytes por segundo. Si ves caracteres sin sentido, lo primero es revisar que los dos lados usen la misma velocidad.",
+        "en": "At 115,200 baud, 115,200 bits leave per second. With 10 bits per byte that is 11,520 bytes per second. If you see garbage characters, first check that both sides use the same speed."
+      }
+    },
+    {
+      "id": "letter-a",
+      "kind": "challenge",
+      "title": {
+        "es": "Escribe la letra A",
+        "en": "Write the letter A"
+      },
+      "narration": {
+        "es": "Deja en el registro el código ASCII de «A», que es 65.",
+        "en": "Put the ASCII code for \"A\" in the register. It is 65."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 65,
+        "hint": {
+          "es": "65 = 64 + 1.",
+          "en": "65 = 64 + 1."
+        }
+      }
+    },
+    {
+      "id": "uart-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "A 9600 baudios, con 10 bits por byte, ¿cuántos bytes envías por segundo?",
+        "en": "At 9600 baud, with 10 bits per byte, how many bytes do you send per second?"
+      },
+      "quiz": {
+        "choices": [
+          "9600",
+          "1200",
+          "96",
+          "960"
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "9600 / 10 = 960.",
+          "en": "9600 / 10 = 960."
+        }
+      }
+    }
+  ]
+}

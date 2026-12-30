@@ -1,0 +1,153 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000016",
+  "slug": "bit-fields",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Escribir un campo de varios bits",
+    "en": "Write a multi-bit field"
+  },
+  "summary": {
+    "es": "Limpiar primero, escribir después: cómo cambiar 2 o 3 bits juntos.",
+    "en": "Clear first, write second: how to change 2 or 3 bits together."
+  },
+  "steps": [
+    {
+      "id": "what-field",
+      "kind": "concept",
+      "title": {
+        "es": "Bits que trabajan en grupo",
+        "en": "Bits that work as a group"
+      },
+      "narration": {
+        "es": "Algunos ajustes no caben en un bit. Aquí MODE ocupa los bits 5 y 4, y puede valer de 0 a 3. Se lee y se escribe como un número pequeño dentro del registro.",
+        "en": "Some settings do not fit in one bit. Here MODE takes bits 5 and 4, and can hold 0 to 3. You read and write it as a small number inside the register."
+      },
+      "register": {
+        "bitWidth": 8,
+        "value": 105,
+        "fields": [
+          {
+            "name": "EN",
+            "high": 6,
+            "low": 6
+          },
+          {
+            "name": "MODE",
+            "high": 5,
+            "low": 4
+          },
+          {
+            "name": "SPEED",
+            "high": 3,
+            "low": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "or-not-enough",
+      "kind": "concept",
+      "title": {
+        "es": "OR solo no alcanza",
+        "en": "OR alone is not enough"
+      },
+      "narration": {
+        "es": "Si MODE vale 10 y le aplicas OR con 01, queda 11: el 1 viejo sigue ahí. OR nunca apaga nada. Por eso primero se limpia el campo y luego se escribe.",
+        "en": "If MODE holds 10 and you OR in 01, you get 11: the old 1 is still there. OR never turns anything off. So first clear the field, then write it."
+      },
+      "code": {
+        "language": "c",
+        "source": "reg &= ~(0x3U << 4);   // 1. clear MODE\nreg |=  (0x1U << 4);   // 2. write 01"
+      }
+    },
+    {
+      "id": "clear-field",
+      "kind": "bit_op",
+      "title": {
+        "es": "Paso 1: limpiar el campo",
+        "en": "Step 1: clear the field"
+      },
+      "narration": {
+        "es": "La máscara ~(3 << 4) es 0xCF. Los bits 5 y 4 quedan en 0 y el resto no cambia.",
+        "en": "The mask ~(3 << 4) is 0xCF. Bits 5 and 4 become 0 and the rest stays the same."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "AND",
+        "a": 105,
+        "b": 207
+      }
+    },
+    {
+      "id": "write-field",
+      "kind": "bit_op",
+      "title": {
+        "es": "Paso 2: escribir el valor",
+        "en": "Step 2: write the value"
+      },
+      "narration": {
+        "es": "1 << 4 pone el 01 en su sitio. EN y SPEED no se enteraron.",
+        "en": "1 << 4 puts the 01 in place. EN and SPEED never noticed."
+      },
+      "tip": {
+        "es": "Si puedes, calcula el valor nuevo en una variable y escríbelo de una vez, para que el hardware no vea el estado intermedio.",
+        "en": "When you can, compute the new value in a variable and write it once, so the hardware never sees the in-between state."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "OR",
+        "a": 73,
+        "b": 16
+      }
+    },
+    {
+      "id": "speed-field",
+      "kind": "challenge",
+      "title": {
+        "es": "Cambia SPEED a 5",
+        "en": "Change SPEED to 5"
+      },
+      "narration": {
+        "es": "SPEED son los bits 3 a 0. El registro vale 0x69. Pon SPEED en 5 sin tocar EN ni MODE.",
+        "en": "SPEED is bits 3 to 0. The register holds 0x69. Set SPEED to 5 without touching EN or MODE."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 105,
+        "target": 101,
+        "hint": {
+          "es": "5 es 0101. Solo cambia el nibble bajo.",
+          "en": "5 is 0101. Only the low nibble changes."
+        }
+      }
+    },
+    {
+      "id": "field-mask",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Un campo ocupa los bits 6, 5 y 4. ¿Qué máscara lo selecciona?",
+        "en": "A field takes bits 6, 5 and 4. Which mask selects it?"
+      },
+      "quiz": {
+        "choices": [
+          "0x30",
+          "0x70",
+          "0x07",
+          "0xE0"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Tres unos (0x7) desplazados 4 posiciones: 0x70.",
+          "en": "Three ones (0x7) shifted 4 places: 0x70."
+        }
+      }
+    }
+  ]
+}

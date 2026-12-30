@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000024",
+  "slug": "digital-input",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Entradas digitales",
+    "en": "Digital inputs"
+  },
+  "summary": {
+    "es": "Leer un botón sin que el pin quede flotando.",
+    "en": "Read a button without leaving the pin floating."
+  },
+  "steps": [
+    {
+      "id": "floating",
+      "kind": "concept",
+      "title": {
+        "es": "Un pin suelto lee cualquier cosa",
+        "en": "A loose pin reads anything"
+      },
+      "narration": {
+        "es": "Si el botón está abierto y no hay nada más conectado, el pin queda flotando. Capta ruido y salta entre 0 y 1. Hace falta algo que le dé un nivel fijo.",
+        "en": "If the button is open and nothing else is connected, the pin floats. It picks up noise and jumps between 0 and 1. Something must give it a fixed level."
+      }
+    },
+    {
+      "id": "pull-up",
+      "kind": "concept",
+      "title": {
+        "es": "La resistencia pull-up",
+        "en": "The pull-up resistor"
+      },
+      "narration": {
+        "es": "Una resistencia hacia el positivo mantiene el pin en 1. Al presionar, el botón lo une a tierra y se lee 0. Casi todos los micros traen esta resistencia por dentro y se activa con un bit.",
+        "en": "A resistor to the positive supply holds the pin at 1. When pressed, the button ties it to ground and it reads 0. Almost every micro has this resistor built in, enabled with a bit."
+      },
+      "tip": {
+        "es": "Se le llama activo en bajo: el 0 significa «presionado».",
+        "en": "This is called active low: 0 means \"pressed\"."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Botón",
+            "en": "Button"
+          },
+          {
+            "es": "Pin con pull-up",
+            "en": "Pin with pull-up"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "es": "Suelto",
+              "en": "Released"
+            },
+            "1"
+          ],
+          [
+            {
+              "es": "Presionado",
+              "en": "Pressed"
+            },
+            "0"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "read-button",
+      "kind": "concept",
+      "title": {
+        "es": "Leer un botón activo en bajo",
+        "en": "Reading an active-low button"
+      },
+      "narration": {
+        "es": "Se aísla el bit y se pregunta si es cero.",
+        "en": "Isolate the bit and ask whether it is zero."
+      },
+      "code": {
+        "language": "c",
+        "source": "if ((PORT_IN & (1U << 4)) == 0) {\n    // button pressed\n}"
+      }
+    },
+    {
+      "id": "see-button",
+      "kind": "mask",
+      "title": {
+        "es": "Botón presionado en el pin 4",
+        "en": "Button pressed on pin 4"
+      },
+      "narration": {
+        "es": "Todos los pines leen 1 por sus pull-ups, menos el 4. El AND da 0: el botón está presionado.",
+        "en": "Every pin reads 1 thanks to its pull-up, except pin 4. The AND gives 0: the button is pressed."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "AND",
+        "a": 0,
+        "b": 0,
+        "value": 239,
+        "mask": 16
+      }
+    },
+    {
+      "id": "input-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Un botón con pull-up lee 1. ¿En qué estado está?",
+        "en": "A button with a pull-up reads 1. What state is it in?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Presionado",
+            "en": "Pressed"
+          },
+          {
+            "es": "Dañado",
+            "en": "Broken"
+          },
+          {
+            "es": "Suelto",
+            "en": "Released"
+          },
+          {
+            "es": "No se puede saber",
+            "en": "There is no way to know"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "El pull-up mantiene el 1 mientras nadie conecte el pin a tierra.",
+          "en": "The pull-up holds the 1 as long as nobody ties the pin to ground."
+        }
+      }
+    }
+  ]
+}

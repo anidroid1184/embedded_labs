@@ -1,0 +1,144 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000019",
+  "slug": "volatile",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "volatile: avísale al compilador",
+    "en": "volatile: warn the compiler"
+  },
+  "summary": {
+    "es": "Por qué un bucle que espera un flag puede quedarse colgado para siempre.",
+    "en": "Why a loop that waits for a flag can hang forever."
+  },
+  "steps": [
+    {
+      "id": "optimizer",
+      "kind": "concept",
+      "title": {
+        "es": "El compilador supone que nadie más escribe",
+        "en": "The compiler assumes nobody else writes"
+      },
+      "narration": {
+        "es": "Si tu código no cambia una variable, el optimizador puede leerla una sola vez y reutilizar ese valor. Con RAM normal es una mejora. Con un registro que cambia el hardware, es un error.",
+        "en": "If your code does not change a variable, the optimizer may read it once and reuse that value. For ordinary RAM this is an improvement. For a register the hardware changes, it is a bug."
+      },
+      "code": {
+        "language": "c",
+        "source": "uint32_t *status = (uint32_t *)0x40011000;\nwhile ((*status & 1U) == 0) { }\n// optimized: reads once, may loop forever"
+      }
+    },
+    {
+      "id": "volatile-fix",
+      "kind": "concept",
+      "title": {
+        "es": "volatile obliga a leer de verdad",
+        "en": "volatile forces a real read"
+      },
+      "narration": {
+        "es": "Con volatile, cada lectura y cada escritura del código ocurre de verdad y en orden. Úsalo en registros de hardware y en variables que cambia una interrupción.",
+        "en": "With volatile, every read and write in the code really happens, in order. Use it for hardware registers and for variables an interrupt changes."
+      },
+      "code": {
+        "language": "c",
+        "source": "volatile uint32_t *status =\n    (volatile uint32_t *)0x40011000;\nwhile ((*status & 1U) == 0) { }   // reads every time"
+      }
+    },
+    {
+      "id": "not-atomic",
+      "kind": "concept",
+      "title": {
+        "es": "Lo que volatile no hace",
+        "en": "What volatile does not do"
+      },
+      "narration": {
+        "es": "No hace atómica una operación. reg |= 1 sigue siendo leer, modificar y escribir. Si una interrupción cambia el registro en medio, su cambio se pierde.",
+        "en": "It does not make an operation atomic. reg |= 1 is still read, modify, write. If an interrupt changes the register in between, its change is lost."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Paso",
+            "en": "Step"
+          },
+          {
+            "es": "Programa",
+            "en": "Program"
+          },
+          {
+            "es": "Interrupción",
+            "en": "Interrupt"
+          }
+        ],
+        "rows": [
+          [
+            "1",
+            {
+              "es": "lee 0x01",
+              "en": "reads 0x01"
+            },
+            "—"
+          ],
+          [
+            "2",
+            "—",
+            {
+              "es": "escribe 0x81",
+              "en": "writes 0x81"
+            }
+          ],
+          [
+            "3",
+            {
+              "es": "escribe 0x03",
+              "en": "writes 0x03"
+            },
+            {
+              "es": "su bit 7 se perdió",
+              "en": "its bit 7 is lost"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "volatile-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Cuál de estas variables necesita volatile?",
+        "en": "Which of these variables needs volatile?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Un contador local de un for",
+            "en": "A local for-loop counter"
+          },
+          {
+            "es": "Un flag que enciende una interrupción y lee el programa principal",
+            "en": "A flag an interrupt sets and the main program reads"
+          },
+          {
+            "es": "Una constante",
+            "en": "A constant"
+          },
+          {
+            "es": "Un parámetro de una función",
+            "en": "A function parameter"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "La interrupción la cambia sin que el compilador lo vea en el flujo del programa.",
+          "en": "The interrupt changes it without the compiler seeing it in the program flow."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000020",
+  "slug": "endianness",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Endianness: el orden de los bytes",
+    "en": "Endianness: byte order"
+  },
+  "summary": {
+    "es": "Un número de 32 bits ocupa 4 bytes. ¿Cuál va primero?",
+    "en": "A 32-bit number takes 4 bytes. Which one comes first?"
+  },
+  "steps": [
+    {
+      "id": "two-orders",
+      "kind": "concept",
+      "title": {
+        "es": "Dos formas de guardarlo",
+        "en": "Two ways to store it"
+      },
+      "narration": {
+        "es": "Little-endian guarda primero el byte menos significativo y big-endian el más significativo. Los ARM Cortex-M que usarás normalmente son little-endian. Muchos protocolos de red envían en big-endian.",
+        "en": "Little-endian stores the least significant byte first; big-endian stores the most significant one first. The ARM Cortex-M chips you will normally use are little-endian. Many network protocols send big-endian."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "0x12345678 en…",
+            "en": "0x12345678 at…"
+          },
+          "+0",
+          "+1",
+          "+2",
+          "+3"
+        ],
+        "rows": [
+          [
+            "Little-endian",
+            "78",
+            "56",
+            "34",
+            "12"
+          ],
+          [
+            "Big-endian",
+            "12",
+            "34",
+            "56",
+            "78"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "when-matters",
+      "kind": "concept",
+      "title": {
+        "es": "Cuándo te importa",
+        "en": "When it matters"
+      },
+      "narration": {
+        "es": "Dentro del mismo chip no lo notas. Aparece cuando envías bytes por un cable, lees un sensor que responde en dos partes o miras la memoria con el depurador.",
+        "en": "Inside one chip you never notice. It shows up when you send bytes over a wire, read a sensor that answers in two parts or look at memory with a debugger."
+      }
+    },
+    {
+      "id": "join-bytes",
+      "kind": "bit_op",
+      "title": {
+        "es": "Une dos bytes, paso 1",
+        "en": "Join two bytes, step 1"
+      },
+      "narration": {
+        "es": "Un sensor envía 0x12 y luego 0x34, con el byte alto primero. Sube el primero 8 posiciones.",
+        "en": "A sensor sends 0x12 and then 0x34, high byte first. Move the first one up 8 places."
+      },
+      "visual": {
+        "bitWidth": 16,
+        "operator": "SHL",
+        "a": 18,
+        "b": 8
+      }
+    },
+    {
+      "id": "join-bytes-or",
+      "kind": "bit_op",
+      "title": {
+        "es": "Une dos bytes, paso 2",
+        "en": "Join two bytes, step 2"
+      },
+      "narration": {
+        "es": "OR agrega el byte bajo. Escrito así funciona igual en cualquier chip, sin importar su orden.",
+        "en": "OR adds the low byte. Written this way it works the same on any chip, whatever its byte order."
+      },
+      "code": {
+        "language": "c",
+        "source": "uint16_t value = ((uint16_t)high << 8) | low;"
+      },
+      "visual": {
+        "bitWidth": 16,
+        "operator": "OR",
+        "a": 4608,
+        "b": 52
+      }
+    },
+    {
+      "id": "endian-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "En un chip little-endian guardas 0xABCD en la dirección 0x100. ¿Qué byte hay en 0x100?",
+        "en": "On a little-endian chip you store 0xABCD at address 0x100. Which byte is at 0x100?"
+      },
+      "quiz": {
+        "choices": [
+          "0xAB",
+          "0xDC",
+          "0xBA",
+          "0xCD"
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "Little-endian pone primero el byte bajo: 0xCD. El orden dentro de cada byte no cambia.",
+          "en": "Little-endian puts the low byte first: 0xCD. The order inside each byte does not change."
+        }
+      }
+    }
+  ]
+}

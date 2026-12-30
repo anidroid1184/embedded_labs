@@ -1,0 +1,163 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000022",
+  "slug": "test-registers-and-memory",
+  "kind": "test",
+  "status": "published",
+  "minutes": 4,
+  "title": {
+    "es": "Prueba de la unidad",
+    "en": "Unit test"
+  },
+  "summary": {
+    "es": "Cinco retos sobre direcciones, volatile y bytes.",
+    "en": "Five challenges on addresses, volatile and bytes."
+  },
+  "steps": [
+    {
+      "id": "t-mapped",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué significa que un registro esté mapeado en memoria?",
+        "en": "What does it mean for a register to be memory-mapped?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Que se guarda en la Flash",
+            "en": "It is stored in Flash"
+          },
+          {
+            "es": "Que se controla leyendo y escribiendo una dirección",
+            "en": "It is controlled by reading and writing an address"
+          },
+          {
+            "es": "Que ocupa RAM del programa",
+            "en": "It uses the program's RAM"
+          },
+          {
+            "es": "Que solo se puede leer",
+            "en": "It can only be read"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "El hardware responde en esa dirección como si fuera memoria.",
+          "en": "The hardware answers at that address as if it were memory."
+        }
+      }
+    },
+    {
+      "id": "t-pins",
+      "kind": "challenge",
+      "title": {
+        "es": "Controla los pines",
+        "en": "Drive the pins"
+      },
+      "narration": {
+        "es": "Apaga el pin 7 y enciende el 1. Los demás se quedan igual.",
+        "en": "Turn pin 7 off and pin 1 on. The others stay the same."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 144,
+        "target": 18,
+        "hint": {
+          "es": "Son dos cambios: &= ~0x80 y |= 0x02.",
+          "en": "Two changes: &= ~0x80 and |= 0x02."
+        },
+        "leds": true
+      }
+    },
+    {
+      "id": "t-volatile",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué garantiza volatile?",
+        "en": "What does volatile guarantee?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Que la operación es atómica",
+            "en": "The operation is atomic"
+          },
+          {
+            "es": "Que la variable vive en Flash",
+            "en": "The variable lives in Flash"
+          },
+          {
+            "es": "Que cada lectura y escritura ocurre de verdad",
+            "en": "Every read and write really happens"
+          },
+          {
+            "es": "Que el código corre más rápido",
+            "en": "The code runs faster"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Solo eso. Para atomicidad hacen falta otras herramientas.",
+          "en": "Only that. Atomicity needs other tools."
+        }
+      }
+    },
+    {
+      "id": "t-join",
+      "kind": "challenge",
+      "title": {
+        "es": "Une dos bytes",
+        "en": "Join two bytes"
+      },
+      "narration": {
+        "es": "high = 0x0A y low = 0x5C. Deja en el registro (high << 8) | low.",
+        "en": "high = 0x0A and low = 0x5C. Make the register hold (high << 8) | low."
+      },
+      "challenge": {
+        "bitWidth": 16,
+        "start": 0,
+        "target": 2652,
+        "hint": {
+          "es": "El resultado se lee 0x0A5C: escribe cada dígito hex por separado.",
+          "en": "The result reads 0x0A5C: write each hex digit separately."
+        }
+      }
+    },
+    {
+      "id": "t-bss",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Una variable global sin valor inicial, como int c;, ¿dónde vive?",
+        "en": "Where does a global variable with no initial value, such as int c;, live?"
+      },
+      "quiz": {
+        "choices": [
+          "Flash (.rodata)",
+          {
+            "es": "Pila",
+            "en": "Stack"
+          },
+          "Flash (.text)",
+          "RAM (.bss)"
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "Va en .bss, que el arranque pone en cero.",
+          "en": "It goes in .bss, which start-up code sets to zero."
+        }
+      }
+    }
+  ]
+}

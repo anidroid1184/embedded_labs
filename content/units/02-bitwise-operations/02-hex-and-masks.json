@@ -1,0 +1,177 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000008",
+  "slug": "hex-and-masks",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Leer máscaras en hexadecimal",
+    "en": "Reading masks in hexadecimal"
+  },
+  "summary": {
+    "es": "La relación entre un dígito hex y lo que una operación bitwise deja pasar.",
+    "en": "How a hex digit relates to what a bitwise operation lets through."
+  },
+  "steps": [
+    {
+      "id": "digit-meaning",
+      "kind": "concept",
+      "title": {
+        "es": "F deja pasar, 0 bloquea",
+        "en": "F lets through, 0 blocks"
+      },
+      "narration": {
+        "es": "Con AND, un dígito F de la máscara conserva los 4 bits de esa posición y un dígito 0 los borra. Así, 0xF0 conserva el nibble alto y 0x0F el bajo, sin pensar en binario.",
+        "en": "With AND, an F digit in the mask keeps the 4 bits at that spot and a 0 digit clears them. So 0xF0 keeps the high nibble and 0x0F the low one, with no binary in your head."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Máscara",
+            "en": "Mask"
+          },
+          "0xB7 & …"
+        ],
+        "rows": [
+          [
+            "0xFF",
+            "0xB7"
+          ],
+          [
+            "0xF0",
+            "0xB0"
+          ],
+          [
+            "0x0F",
+            "0x07"
+          ],
+          [
+            "0x00",
+            "0x00"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "low-nibble",
+      "kind": "mask",
+      "title": {
+        "es": "Quédate con el nibble bajo",
+        "en": "Keep the low nibble"
+      },
+      "narration": {
+        "es": "0xB7 & 0x0F = 0x07. La B desaparece y el 7 pasa intacto.",
+        "en": "0xB7 & 0x0F = 0x07. The B goes away and the 7 passes untouched."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "AND",
+        "a": 0,
+        "b": 0,
+        "value": 183,
+        "mask": 15
+      }
+    },
+    {
+      "id": "high-nibble",
+      "kind": "bit_op",
+      "title": {
+        "es": "Baja el nibble alto",
+        "en": "Bring the high nibble down"
+      },
+      "narration": {
+        "es": "Para usar el nibble alto como número, desplázalo 4 posiciones: un dígito hex completo. 0xB7 >> 4 = 0x0B.",
+        "en": "To use the high nibble as a number, shift it 4 places: one whole hex digit. 0xB7 >> 4 = 0x0B."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "SHR",
+        "a": 183,
+        "b": 4
+      }
+    },
+    {
+      "id": "single-bits",
+      "kind": "concept",
+      "title": {
+        "es": "Las cuatro máscaras de un solo bit",
+        "en": "The four single-bit masks"
+      },
+      "narration": {
+        "es": "Dentro de un dígito, los bits sueltos valen 1, 2, 4 y 8. Cuando veas 0x20 en un datasheet, el 2 es el segundo bit del nibble alto: el bit 5.",
+        "en": "Inside a digit, single bits are worth 1, 2, 4 and 8. When you see 0x20 in a datasheet, the 2 is the second bit of the high nibble: bit 5."
+      },
+      "table": {
+        "columns": [
+          "Hex",
+          "Bit"
+        ],
+        "rows": [
+          [
+            "0x01 / 0x10",
+            "0 / 4"
+          ],
+          [
+            "0x02 / 0x20",
+            "1 / 5"
+          ],
+          [
+            "0x04 / 0x40",
+            "2 / 6"
+          ],
+          [
+            "0x08 / 0x80",
+            "3 / 7"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "build-mask",
+      "kind": "challenge",
+      "title": {
+        "es": "Construye una máscara",
+        "en": "Build a mask"
+      },
+      "narration": {
+        "es": "Haz la máscara que conserva solo los bits 7 y 0.",
+        "en": "Build the mask that keeps only bits 7 and 0."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 129,
+        "hint": {
+          "es": "Pon 1 donde quieras conservar: bit 7 (0x80) y bit 0 (0x01).",
+          "en": "Put a 1 where you want to keep: bit 7 (0x80) and bit 0 (0x01)."
+        }
+      }
+    },
+    {
+      "id": "mask-result",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Cuánto es 0x9E & 0xF0?",
+        "en": "What is 0x9E & 0xF0?"
+      },
+      "quiz": {
+        "choices": [
+          "0x9E",
+          "0x0E",
+          "0xFE",
+          "0x90"
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "La F conserva el 9 y el 0 borra la E.",
+          "en": "The F keeps the 9 and the 0 clears the E."
+        }
+      }
+    }
+  ]
+}

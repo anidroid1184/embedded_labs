@@ -1,0 +1,135 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000011",
+  "slug": "test-bitwise-operations",
+  "kind": "test",
+  "status": "published",
+  "minutes": 4,
+  "title": {
+    "es": "Prueba de la unidad",
+    "en": "Unit test"
+  },
+  "summary": {
+    "es": "Cinco retos sobre operadores, máscaras y desplazamientos.",
+    "en": "Five challenges on operators, masks and shifts."
+  },
+  "steps": [
+    {
+      "id": "t-or",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Cuánto es 0x50 | 0x05?",
+        "en": "What is 0x50 | 0x05?"
+      },
+      "quiz": {
+        "choices": [
+          "0x55",
+          "0x00",
+          "0x5A",
+          "0x0F"
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "No comparten bits, así que OR los junta.",
+          "en": "They share no bits, so OR just joins them."
+        }
+      }
+    },
+    {
+      "id": "t-xor",
+      "kind": "challenge",
+      "title": {
+        "es": "Calcula el XOR",
+        "en": "Work out the XOR"
+      },
+      "narration": {
+        "es": "Deja el registro en el resultado de 0xFF ^ 0x0F.",
+        "en": "Make the register hold the result of 0xFF ^ 0x0F."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 240,
+        "hint": {
+          "es": "XOR da 1 solo donde los bits son distintos.",
+          "en": "XOR gives 1 only where the bits differ."
+        }
+      }
+    },
+    {
+      "id": "t-shl",
+      "kind": "challenge",
+      "title": {
+        "es": "Calcula el desplazamiento",
+        "en": "Work out the shift"
+      },
+      "narration": {
+        "es": "Deja el registro en 0x13 << 2.",
+        "en": "Make the register hold 0x13 << 2."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 76,
+        "hint": {
+          "es": "0001 0011 movido dos lugares a la izquierda.",
+          "en": "0001 0011 moved two places to the left."
+        }
+      }
+    },
+    {
+      "id": "t-extract",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Cómo extraes el nibble alto de un byte x como número de 0 a 15?",
+        "en": "How do you extract the high nibble of a byte x as a number from 0 to 15?"
+      },
+      "quiz": {
+        "choices": [
+          "x & 0x0F",
+          "x << 4",
+          "x & 0xF0",
+          "(x >> 4) & 0x0F"
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "Primero lo bajas 4 posiciones y luego descartas el resto. x & 0xF0 lo aísla, pero sigue en su sitio.",
+          "en": "First bring it down 4 places, then drop the rest. x & 0xF0 isolates it but leaves it in place."
+        }
+      }
+    },
+    {
+      "id": "t-prec",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Cuál comprueba bien que el bit de MASK está apagado?",
+        "en": "Which one correctly checks that the MASK bit is off?"
+      },
+      "quiz": {
+        "choices": [
+          "reg & MASK == 0",
+          "(reg & MASK) == 0",
+          "reg && MASK == 0",
+          "!reg & MASK"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Sin paréntesis, == se evalúa primero.",
+          "en": "Without parentheses, == is evaluated first."
+        }
+      }
+    }
+  ]
+}

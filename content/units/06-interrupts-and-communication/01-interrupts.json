@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000030",
+  "slug": "interrupts",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Interrupciones",
+    "en": "Interrupts"
+  },
+  "summary": {
+    "es": "Que el hardware te llame, en vez de preguntarle todo el tiempo.",
+    "en": "Let the hardware call you instead of asking it all the time."
+  },
+  "steps": [
+    {
+      "id": "polling-vs-irq",
+      "kind": "concept",
+      "title": {
+        "es": "Preguntar o que te avisen",
+        "en": "Asking or being told"
+      },
+      "narration": {
+        "es": "Preguntar en un bucle es como abrir la puerta cada minuto por si llegó alguien. Una interrupción es el timbre: el procesador guarda lo que hacía, corre una función corta (la ISR) y sigue donde iba.",
+        "en": "Asking in a loop is like opening the door every minute in case someone arrived. An interrupt is the doorbell: the processor saves what it was doing, runs a short function (the ISR) and carries on."
+      }
+    },
+    {
+      "id": "short-isr",
+      "kind": "concept",
+      "title": {
+        "es": "La ISR debe ser corta",
+        "en": "Keep the ISR short"
+      },
+      "narration": {
+        "es": "Mientras corre, otras interrupciones de igual o menor prioridad esperan. Haz lo mínimo: levanta un flag y sal. El trabajo pesado va en el programa principal.",
+        "en": "While it runs, other interrupts of equal or lower priority wait. Do the minimum: raise a flag and leave. The heavy work belongs in the main program."
+      },
+      "code": {
+        "language": "c",
+        "source": "volatile uint8_t pressed = 0;\n\nvoid button_isr(void) {\n    pressed = 1;\n    IRQ_FLAGS = BUTTON;   // acknowledge\n}\n\nint main(void) {\n    while (1) {\n        if (pressed) { pressed = 0; handle_press(); }\n    }\n}"
+      }
+    },
+    {
+      "id": "w1c",
+      "kind": "concept",
+      "title": {
+        "es": "Borrar un flag escribiendo 1",
+        "en": "Clearing a flag by writing 1"
+      },
+      "narration": {
+        "es": "En muchos chips el flag de interrupción se borra escribiendo un 1. Ahí |= es un error: lee todos los flags pendientes, los vuelve a escribir y los borra todos. Escribe solo el bit que atendiste.",
+        "en": "On many chips an interrupt flag is cleared by writing a 1. There |= is a bug: it reads every pending flag, writes them all back and clears them all. Write only the bit you handled."
+      },
+      "tip": {
+        "es": "Confirma en el manual cómo se borra cada flag. En otros se escribe un 0 o basta con leer un registro.",
+        "en": "Check the manual for how each flag is cleared. Others need a 0, or are cleared by reading a register."
+      },
+      "code": {
+        "language": "c",
+        "source": "IRQ_FLAGS |= BUTTON;   // wrong: clears every pending flag\nIRQ_FLAGS  = BUTTON;   // right: clears only yours"
+      }
+    },
+    {
+      "id": "critical",
+      "kind": "concept",
+      "title": {
+        "es": "Proteger datos compartidos",
+        "en": "Protecting shared data"
+      },
+      "narration": {
+        "es": "Si la ISR y el programa cambian la misma variable, apaga las interrupciones durante el cambio. Que sea por muy poco tiempo.",
+        "en": "If the ISR and the program change the same variable, turn interrupts off during the change. Keep it very brief."
+      },
+      "code": {
+        "language": "c",
+        "source": "uint32_t saved = irq_save();   // disable, remember state\nshared_count -= 10;\nirq_restore(saved);"
+      }
+    },
+    {
+      "id": "isr-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué NO debería estar dentro de una ISR?",
+        "en": "What should NOT be inside an ISR?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Levantar un flag",
+            "en": "Raising a flag"
+          },
+          {
+            "es": "Borrar el flag de la interrupción",
+            "en": "Clearing the interrupt flag"
+          },
+          {
+            "es": "Un delay de 100 ms",
+            "en": "A 100 ms delay"
+          },
+          {
+            "es": "Guardar un byte recibido",
+            "en": "Storing a received byte"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Bloquearía el programa y otras interrupciones durante una eternidad.",
+          "en": "It would block the program and other interrupts for ages."
+        }
+      }
+    }
+  ]
+}

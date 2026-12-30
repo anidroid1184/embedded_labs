@@ -1,0 +1,162 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000021",
+  "slug": "flash-ram-stack",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Flash, RAM y pila",
+    "en": "Flash, RAM and stack"
+  },
+  "summary": {
+    "es": "Dónde vive cada parte de tu programa y qué pasa cuando no cabe.",
+    "en": "Where each part of your program lives, and what happens when it does not fit."
+  },
+  "steps": [
+    {
+      "id": "flash-vs-ram",
+      "kind": "concept",
+      "title": {
+        "es": "Flash guarda, RAM trabaja",
+        "en": "Flash keeps, RAM works"
+      },
+      "narration": {
+        "es": "La Flash conserva el programa sin energía. La RAM es rápida, pero se borra al apagar. Un micro típico tiene mucha más Flash que RAM.",
+        "en": "Flash keeps the program without power. RAM is fast but is wiped when you power off. A typical micro has far more Flash than RAM."
+      },
+      "table": {
+        "columns": [
+          "Chip",
+          "Flash",
+          "RAM"
+        ],
+        "rows": [
+          [
+            "ATmega328P (Arduino Uno)",
+            "32 KiB",
+            "2 KiB"
+          ],
+          [
+            "STM32F103C8",
+            "64 KiB",
+            "20 KiB"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sections",
+      "kind": "concept",
+      "title": {
+        "es": "Dónde cae cada variable",
+        "en": "Where each variable lands"
+      },
+      "narration": {
+        "es": "El enlazador reparte tu código en secciones. Las variables con valor inicial ocupan RAM y también Flash, porque ese valor se copia al arrancar.",
+        "en": "The linker splits your code into sections. Variables with an initial value take RAM and also Flash, because that value is copied at start-up."
+      },
+      "tip": {
+        "es": "Esto vale para variables globales en un ARM. En un AVR, const por sí solo no saca los datos de la RAM.",
+        "en": "This holds for global variables on an ARM. On an AVR, const alone does not keep data out of RAM."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Código",
+            "en": "Code"
+          },
+          {
+            "es": "Sección",
+            "en": "Section"
+          },
+          {
+            "es": "Vive en",
+            "en": "Lives in"
+          }
+        ],
+        "rows": [
+          [
+            "const int a = 5;",
+            ".rodata",
+            "Flash"
+          ],
+          [
+            "int b = 5;",
+            ".data",
+            "RAM + Flash"
+          ],
+          [
+            "int c;",
+            ".bss",
+            "RAM"
+          ],
+          [
+            {
+              "es": "variables locales",
+              "en": "local variables"
+            },
+            {
+              "es": "pila",
+              "en": "stack"
+            },
+            "RAM"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stack-overflow",
+      "kind": "concept",
+      "title": {
+        "es": "La pila puede chocar",
+        "en": "The stack can collide"
+      },
+      "narration": {
+        "es": "Cada llamada a función usa pila para sus variables locales. Un arreglo local grande o una recursión sin fin puede invadir otras variables. El micro no avisa: se comporta raro o se reinicia.",
+        "en": "Each function call uses stack for its local variables. A big local array or endless recursion can run over other variables. The micro gives no warning: it misbehaves or resets."
+      },
+      "code": {
+        "language": "c",
+        "source": "void log_line(void) {\n    char buffer[1024];   // half the RAM of an ATmega328P\n    ...\n}"
+      }
+    },
+    {
+      "id": "ram-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Tienes una tabla global de 4 KiB que nunca cambia, en un ARM. ¿Cómo evitas gastar RAM?",
+        "en": "You have a 4 KiB global table that never changes, on an ARM. How do you avoid using RAM?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Declarándola const",
+            "en": "Declaring it const"
+          },
+          {
+            "es": "Declarándola volatile",
+            "en": "Declaring it volatile"
+          },
+          {
+            "es": "Haciéndola variable local",
+            "en": "Making it a local variable"
+          },
+          {
+            "es": "No se puede evitar",
+            "en": "It cannot be avoided"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "const permite que el enlazador la deje en Flash.",
+          "en": "const lets the linker leave it in Flash."
+        }
+      }
+    }
+  ]
+}

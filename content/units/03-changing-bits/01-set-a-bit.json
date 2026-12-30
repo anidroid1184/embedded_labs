@@ -1,0 +1,143 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000012",
+  "slug": "set-a-bit",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 4,
+  "title": {
+    "es": "Encender un bit",
+    "en": "Set a bit"
+  },
+  "summary": {
+    "es": "reg |= 1 << n: el gesto que más vas a repetir.",
+    "en": "reg |= 1 << n: the move you will repeat the most."
+  },
+  "steps": [
+    {
+      "id": "why-care",
+      "kind": "concept",
+      "title": {
+        "es": "Un registro, ocho dueños",
+        "en": "One register, eight owners"
+      },
+      "narration": {
+        "es": "En un registro real cada bit controla algo distinto: un LED, un motor, un sensor. Si escribes el registro completo para encender un LED, puedes apagar el motor sin querer. Hay que cambiar un bit y dejar los demás como estaban.",
+        "en": "In a real register each bit controls something different: an LED, a motor, a sensor. If you write the whole register to light an LED, you may switch the motor off by accident. You need to change one bit and leave the rest as they were."
+      },
+      "register": {
+        "bitWidth": 8,
+        "value": 65,
+        "fields": [
+          {
+            "name": "MOTOR",
+            "high": 6,
+            "low": 6
+          },
+          {
+            "name": "LED",
+            "high": 2,
+            "low": 2
+          },
+          {
+            "name": "SENSOR",
+            "high": 0,
+            "low": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "or-sets",
+      "kind": "bit_op",
+      "title": {
+        "es": "OR enciende y respeta",
+        "en": "OR turns on and respects"
+      },
+      "narration": {
+        "es": "x | 0 deja el bit igual y x | 1 lo pone en 1. Con una máscara que solo tiene el bit 2, OR enciende el LED y el motor sigue girando.",
+        "en": "x | 0 leaves a bit alone and x | 1 makes it 1. With a mask holding only bit 2, OR lights the LED and the motor keeps running."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "OR",
+        "a": 65,
+        "b": 4
+      }
+    },
+    {
+      "id": "set-in-c",
+      "kind": "concept",
+      "title": {
+        "es": "En C",
+        "en": "In C"
+      },
+      "narration": {
+        "es": "La forma corta |= lee el registro, hace el OR y escribe el resultado. Son tres pasos: recuérdalo cuando lleguemos a las interrupciones.",
+        "en": "The short form |= reads the register, does the OR and writes the result back. Those are three steps: remember that when we get to interrupts."
+      },
+      "code": {
+        "language": "c",
+        "source": "reg |= (1U << 2);               // set bit 2\nreg |= (1U << 2) | (1U << 5);   // set bits 2 and 5"
+      }
+    },
+    {
+      "id": "set-bit-5",
+      "kind": "challenge",
+      "title": {
+        "es": "Enciende el bit 5",
+        "en": "Set bit 5"
+      },
+      "narration": {
+        "es": "El registro empieza en 0x81. Enciende el bit 5 sin cambiar los demás.",
+        "en": "The register starts at 0x81. Set bit 5 without changing the others."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 129,
+        "target": 161,
+        "hint": {
+          "es": "El bit 5 es el tercero desde la izquierda.",
+          "en": "Bit 5 is the third from the left."
+        }
+      }
+    },
+    {
+      "id": "set-twice",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "El bit 2 ya está en 1 y ejecutas reg |= (1 << 2). ¿Qué pasa?",
+        "en": "Bit 2 is already 1 and you run reg |= (1 << 2). What happens?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Se apaga",
+            "en": "It turns off"
+          },
+          {
+            "es": "Nada: sigue en 1",
+            "en": "Nothing: it stays at 1"
+          },
+          {
+            "es": "Se enciende el bit 3",
+            "en": "Bit 3 turns on"
+          },
+          {
+            "es": "El registro se borra",
+            "en": "The register is cleared"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "1 | 1 = 1. Encender un bit dos veces da lo mismo que hacerlo una vez.",
+          "en": "1 | 1 = 1. Setting a bit twice is the same as setting it once."
+        }
+      }
+    }
+  ]
+}
