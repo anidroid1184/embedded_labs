@@ -1,0 +1,116 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import Ajv from 'ajv/dist/2020.js'
+import addFormats from 'ajv-formats'
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+export const CONTENT_DIR = path.resolve(here, '../../../content')
+
+const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'))
+
+/** Rules a JSON Schema cannot express. */
+function checkSteps(lesson, report) {
+  const seen = new Set()
+  for (const step of lesson.steps) {
+    const fail = (message) => report(`step "${step.id}": ${message}`)
+    if (seen.has(step.id)) fail('repeated step id')
+    seen.add(step.id)
+
+    if (step.quiz && step.quiz.answer >= step.quiz.choices.length) {
+      fail('quiz.answer points past the last choice')
+    }
+    if (step.table?.rows.some((row) => row.length !== step.table.columns.length)) {
+      fail('a table row does not match the number of columns')
+    }
+    if (step.challenge && step.challenge.start === step.challenge.target) {
+      fail('challenge starts already solved')
+    }
+    if (step.kind === 'mask' && (step.visual?.mask === undefined || step.visual.value === undefined)) {
+      fail('mask steps need visual.value and visual.mask')
+    }
+    for (const part of [step.challenge, step.register, step.visual]) {
+      if (!part) continue
+      const limit = 2 ** part.bitWidth
+      const values = [part.start, part.target, part.value, part.mask, part.a, part.b]
+      if (values.some((value) => value !== undefined && value >= limit)) {
+        fail(`a value does not fit in ${part.bitWidth} bits`)
+      }
+    }
+    for (const field of step.register?.fields ?? []) {
+      if (field.high < field.low || field.high >= step.register.bitWidth) {
+        fail(`field "${field.name}" is out of range`)
+      }
+    }
+  }
+  if (lesson.kind === 'test' && lesson.steps.some((step) => !step.quiz && !step.challenge)) {
+    report('a test can only contain quiz and challenge steps')
+  }
+}
+
+/** Reads every unit in order. Throws one error listing all the problems found. */
+export function loadCourse(contentDir = CONTENT_DIR) {
+  const ajv = new Ajv({ allErrors: true })
+  addFormats(ajv)
+  const schemaDir = path.join(contentDir, 'schema')
+  const validators = {
+    unit: ajv.compile(readJson(path.join(schemaDir, 'unit.schema.json'))),
+    lesson: ajv.compile(readJson(path.join(schemaDir, 'lesson.schema.json'))),
+  }
+
+  const problems = []
+  const owners = new Map()
+  const unitsDir = path.join(contentDir, 'units')
+
+  function load(kind, file) {
+    const name = path.relative(contentDir, file)
+    const report = (message) => problems.push(`${name}: ${message}`)
+    const { $schema: _schema, ...data } = readJson(file)
+    if (!validators[kind](data)) {
+      for (const error of validators[kind].errors) {
+        report(`${error.instancePath || '/'} ${error.message}`)
+      }
+      return null
+    }
+    for (const key of [`${kind} slug ${data.slug}`, data.id && `id ${data.id}`].filter(Boolean)) {
+      if (owners.has(key)) report(`${key} is already used in ${owners.get(key)}`)
+      owners.set(key, name)
+    }
+    if (kind === 'lesson') checkSteps(data, report)
+    return data
+  }
+
+  const units = readdirSync(unitsDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort()
+    .map((folder) => {
+      const dir = path.join(unitsDir, folder)
+      const unit = load('unit', path.join(dir, 'unit.json'))
+      const lessons = readdirSync(dir)
+        .filter((name) => name.endsWith('.json') && name !== 'unit.json')
+        .sort()
+        .map((name) => load('lesson', path.join(dir, name)))
+        .filter(Boolean)
+      return { ...unit, lessons }
+    })
+
+  if (problems.length > 0) {
+    throw new Error(`Invalid content:\n  - ${problems.join('\n  - ')}`)
+  }
+  return units
+}
+
+/** What the learning path needs, without the full steps. */
+export function toManifest(units) {
+  return units.map(({ lessons, ...unit }) => ({
+    ...unit,
+    lessons: lessons
+      .filter((lesson) => lesson.status === 'published')
+      .map(({ steps, ...lesson }) => ({
+        ...lesson,
+        stepIds: steps.map((step) => step.id),
+      })),
+  }))
+}

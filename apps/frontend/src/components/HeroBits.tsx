@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { useLocale } from '../i18n'
-import { toBitArray } from '../lib/bit-engine'
+import { formatHex, toBitArray } from '../lib/bit-engine'
 
 const PATTERN = 0b10110100
 
@@ -33,7 +33,7 @@ export function HeroBits() {
     >
       <div className="hero-bits__label">
         <span>{t('hero.live')}</span>
-        <span>0x{value.toString(16).toUpperCase().padStart(2, '0')}</span>
+        <span>{formatHex(value, 8)}</span>
       </div>
       <div className="hero-bits__row">
         {bits.map((bit, index) => (

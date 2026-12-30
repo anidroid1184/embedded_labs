@@ -1,4 +1,4 @@
-export { applyOperator, clampBits, maskForWidth, toBitArray } from './ops'
+export { applyOperator, clampBits, formatHex, maskForWidth, toBitArray } from './ops'
 export { buildAnimation } from './animate'
 export type { FrameLabelFn } from './animate'
 export type {

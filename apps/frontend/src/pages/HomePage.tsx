@@ -1,74 +1,58 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { HeroBits } from '../components/HeroBits'
-import { LanguageToggle } from '../components/LanguageToggle'
+import { LearningPath } from '../components/path/LearningPath'
 import { useLocale } from '../i18n'
-import { listLessons, type LessonSummary } from '../lib/api'
+import { useCourse } from '../lib/course/useCourse'
+import { courseStats } from '../lib/student/stats'
+import { useStudent } from '../student/context'
 
 export function HomePage() {
-  const { locale, t } = useLocale()
-  const [lessons, setLessons] = useState<LessonSummary[]>([])
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    listLessons(locale)
-      .then(setLessons)
-      .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : t('home.loadingError'))
-      })
-  }, [locale, t])
+  const { t } = useLocale()
+  const { units, failed } = useCourse()
+  const { progress, ready } = useStudent()
+  const { next, steps, lessonsDone, lessonsTotal } = courseStats(units, progress)
 
   return (
-    <div className="home">
-      <div className="top-bar">
-        <LanguageToggle />
-      </div>
+    <main className="home">
       <section className="home__hero">
         <div className="home__hero-copy">
-          <p className="brand">{t('brand.name')}</p>
           <h1>{t('home.headline')}</h1>
           <p className="lede">{t('home.lede')}</p>
           <div className="home__actions">
-            <Link className="btn btn--primary" to="/lessons/bitwise-basics">
-              {t('home.cta.lesson1')}
-            </Link>
-            <Link className="btn btn--ghost" to="/lessons/registers-and-memory">
-              {t('home.cta.lesson2')}
-            </Link>
-            <Link className="btn btn--ghost" to="/lessons/test">
-              {t('home.cta.lesson3')}
-            </Link>
+            {next && ready ? (
+              <Link className="btn btn--primary" to={`/lessons/${next.slug}`} data-testid="cta">
+                {steps === 0 ? t('home.cta.start') : t('home.cta.continue', { title: next.title })}
+              </Link>
+            ) : null}
+            <a
+              className="btn btn--ghost"
+              href="#path"
+              onClick={(event) => {
+                event.preventDefault()
+                document.getElementById('path')?.scrollIntoView()
+              }}
+            >
+              {next ? t('home.cta.path') : t('home.cta.done')}
+            </a>
           </div>
         </div>
         <HeroBits />
       </section>
 
-      <section className="home__catalog">
-        <div className="home__catalog-head">
-          <h2>{t('home.catalog')}</h2>
-          <p>{t('home.catalog.sub')}</p>
-        </div>
-        {error ? <p className="error">{error}</p> : null}
-        <ul className="lesson-grid">
-          {lessons.map((lesson) => (
-            <li key={lesson.id}>
-              <Link to={`/lessons/${lesson.slug}`} className="lesson-card-link">
-                <article>
-                  <p className="eyebrow">
-                    {lesson.status === 'draft'
-                      ? t('status.draft')
-                      : t('status.published')}
-                  </p>
-                  <h3>{lesson.title}</h3>
-                  <p>{lesson.summary}</p>
-                  <span className="lesson-card-link__cta">{t('lesson.open')}</span>
-                </article>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <section id="path" className="home__path">
+        <h2>{t('path.title')}</h2>
+        {failed ? (
+          <p className="error" role="alert">
+            {t('home.loadingError')}
+          </p>
+        ) : (
+          <p className="home__path-sub">
+            {t('path.sub', { done: lessonsDone, total: lessonsTotal })}
+          </p>
+        )}
+        <LearningPath units={units} progress={progress} nextSlug={ready ? next?.slug : undefined} />
       </section>
-    </div>
+    </main>
   )
 }

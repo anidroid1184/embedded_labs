@@ -1,0 +1,31 @@
+import type { Locale } from '../../i18n'
+import { getBackend, requestJson } from '../backend'
+import { localize } from './localize'
+import type { LessonDetail, Unit } from './types'
+
+const contentUrl = (file: string) => `${import.meta.env.BASE_URL}content/${file}`
+
+/** The files hold both languages; the API answers in the one requested. */
+async function load<T>(apiPath: string, file: string, locale: Locale): Promise<T> {
+  if ((await getBackend()) === 'api') {
+    return requestJson<T>(`/api/v1/${apiPath}?locale=${locale}`)
+  }
+  return localize(await requestJson(contentUrl(file)), locale) as T
+}
+
+const courses = new Map<Locale, Promise<Unit[]>>()
+
+/** Several screens need the course: it is requested once per language. */
+export function loadCourse(locale: Locale): Promise<Unit[]> {
+  const saved = courses.get(locale)
+  if (saved) return saved
+  const course = load<Unit[]>('course', 'course.json', locale)
+  courses.set(locale, course)
+  course.catch(() => courses.delete(locale))
+  return course
+}
+
+export const loadLesson = (slug: string, locale: Locale) => {
+  const name = encodeURIComponent(slug)
+  return load<LessonDetail>(`lessons/${name}`, `lessons/${name}.json`, locale)
+}

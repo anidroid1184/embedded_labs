@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { normalizeLocale, pickI18n } from './locales'
+import { localize } from '../lib/course/localize'
+import { normalizeLocale } from './locales'
 
 describe('i18n helpers', () => {
   it('normalizes locale codes', () => {
@@ -9,10 +10,16 @@ describe('i18n helpers', () => {
     expect(normalizeLocale(null)).toBe('en')
   })
 
-  it('picks bilingual lesson fields by locale', () => {
-    const title = { es: 'Fundamentos bitwise', en: 'Bitwise Basics' }
-    expect(pickI18n(title, 'es')).toBe('Fundamentos bitwise')
-    expect(pickI18n(title, 'en')).toBe('Bitwise Basics')
-    expect(pickI18n('plain', 'en')).toBe('plain')
+  it('picks one language at any depth and keeps everything else', () => {
+    const step = {
+      title: { es: 'Peso', en: 'Weight' },
+      table: { rows: [[{ es: 'Sí', en: 'Yes' }, '128']] },
+      challenge: { target: 5 },
+    }
+    expect(localize(step, 'es')).toEqual({
+      title: 'Peso',
+      table: { rows: [['Sí', '128']] },
+      challenge: { target: 5 },
+    })
   })
 })

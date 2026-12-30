@@ -2,6 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -45,6 +46,10 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     storeLocale(normalized)
     setLocaleState(normalized)
   }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = locale
+  }, [locale])
 
   const t = useCallback(
     (key: MessageKey, vars?: Record<string, string | number>) => {

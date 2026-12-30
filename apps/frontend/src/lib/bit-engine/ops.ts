@@ -49,3 +49,7 @@ export function toBitArray(value: number, bitWidth: number): number[] {
   }
   return bits
 }
+
+export function formatHex(value: number, bitWidth: number): string {
+  return `0x${value.toString(16).toUpperCase().padStart(Math.ceil(bitWidth / 4), '0')}`
+}

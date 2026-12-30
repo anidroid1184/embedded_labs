@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-import { toBitArray } from '../lib/bit-engine'
+import { formatHex, toBitArray } from '../lib/bit-engine'
 import type { BitCellRole, BitFrameMotion } from '../lib/bit-engine/types'
 
 type BitRowProps = {
@@ -52,14 +52,12 @@ export function BitRow({
     >
       <div className="bit-row__meta">
         <span className="bit-row__name">{name}</span>
-        <span className="bit-row__hex">
-          0x{value.toString(16).toUpperCase().padStart(Math.ceil(bitWidth / 4), '0')}
-        </span>
+        <span className="bit-row__hex">{formatHex(value, bitWidth)}</span>
       </div>
       <div
         className="bit-row__bits"
         aria-label={`${name} bits`}
-        style={{ '--bit-start-x': `${startOffset}px` } as CSSProperties}
+        style={{ '--bits': bitWidth, '--bit-start-x': `${startOffset}px` } as CSSProperties}
       >
         {bits.map((bit, index) => {
           const prev = prevBits[index] ?? 0

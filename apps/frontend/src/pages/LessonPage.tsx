@@ -1,67 +1,57 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
-import { LanguageToggle } from '../components/LanguageToggle'
-import { LessonPlayer } from '../components/LessonPlayer'
+import { LessonPlayer } from '../components/lesson/LessonPlayer'
 import { useLocale } from '../i18n'
-import { getLesson, type LessonDetail } from '../lib/api'
+import { loadLesson } from '../lib/course/source'
+import type { LessonDetail } from '../lib/course/types'
+import { useStudent } from '../student/context'
 
 export function LessonPage() {
   const { slug = '' } = useParams()
   const { locale, t } = useLocale()
+  const { ready } = useStudent()
   const [lesson, setLesson] = useState<LessonDetail | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [failedSlug, setFailedSlug] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
-    setLesson(null)
-    setError(null)
-    getLesson(slug, locale)
-      .then((data) => {
-        if (!cancelled) setLesson(data)
-      })
-      .catch((err: unknown) => {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : t('lesson.loadError'))
-        }
-      })
+    loadLesson(slug, locale).then(
+      (data) => {
+        if (cancelled) return
+        setLesson(data)
+        setFailedSlug(null)
+      },
+      () => {
+        if (!cancelled) setFailedSlug(slug)
+      },
+    )
     return () => {
       cancelled = true
     }
-  }, [slug, locale, t])
+  }, [slug, locale])
 
-  if (error) {
-    return (
-      <div className="page-shell">
-        <div className="top-bar">
-          <LanguageToggle />
-        </div>
-        <p className="error">{error}</p>
-        <Link to="/">{t('lesson.back')}</Link>
-      </div>
-    )
-  }
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [slug])
 
-  if (!lesson) {
-    return (
-      <div className="page-shell">
-        <div className="top-bar">
-          <LanguageToggle />
-        </div>
-        <p>{t('lesson.loading')}</p>
-      </div>
-    )
-  }
+  // While a new lesson loads, the previous one is still in state
+  const current = lesson?.slug === slug ? lesson : null
 
   return (
-    <div className="page-shell page-shell--wide">
-      <div className="top-bar top-bar--spread">
-        <Link className="back-link" to="/">
-          {t('lesson.back')}
-        </Link>
-        <LanguageToggle />
-      </div>
-      <LessonPlayer lesson={lesson} />
+    <div className="page-shell">
+      <Link className="back-link" to="/">
+        {t('lesson.back')}
+      </Link>
+      {failedSlug === slug ? (
+        <p className="error" role="alert">
+          {t('lesson.loadError')}
+        </p>
+      ) : current && ready ? (
+        <LessonPlayer key={slug} lesson={current} />
+      ) : (
+        <p>{t('lesson.loading')}</p>
+      )}
     </div>
   )
 }

@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { useLocale } from '../i18n'
 import type { BitFrame } from '../lib/bit-engine'
@@ -34,7 +36,11 @@ export function BitCanvas({
           {t('canvas.frame')} {frameIndex + 1}/{frameCount}
         </p>
       </header>
-      <div className="bit-canvas__track" aria-hidden="true">
+      <div
+        className="bit-canvas__track"
+        style={{ '--bits': bitWidth } as CSSProperties}
+        aria-hidden="true"
+      >
         {Array.from({ length: bitWidth }, (_, i) => (
           <span key={i} className="bit-canvas__tick">
             {bitWidth - 1 - i}
