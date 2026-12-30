@@ -6,22 +6,23 @@
 
 ## What it is
 
-A highly visual web app where you **watch bits transform** step by step (AND/OR/XOR/NOT, masks, SHL), featuring:
+A visual course where you **watch bits transform** and flip them yourself:
 
-- Graphic lesson player + bit-shift animations
-- **ES/EN i18n** with an interactive language toggle (persisted)
-- Lessons & progress API (FastAPI)
-- Docker Compose for a full local stack
-- Lesson 1 complete as a template; Lesson 2 stub for you to fill in
+- A learning path of 6 units and 34 lessons, from the first bit to UART, SPI and I2C
+- Animations, quizzes and challenges on a live register
+- A profile with XP, streaks and backup
+- Spanish and English
 
-## Stack (v0.2)
+## Stack (v0.3)
 
 | Layer | Tech |
 |------|------|
-| Frontend | Vite + React + TypeScript (`apps/web`) |
-| Backend | Python — FastAPI + SQLAlchemy (`apps/api`) |
+| Frontend | Vite + React + TypeScript (`apps/frontend`) |
+| Backend | FastAPI + SQLModel + Alembic (`apps/backend`) |
 | DB | Postgres |
-| Infra | Docker Compose |
+| Content | JSON checked with JSON Schema (`content`) |
+
+How it fits together: [docs/project-architecture.md](docs/project-architecture.md).
 
 ## Live demo
 
@@ -45,48 +46,24 @@ docker compose up --build
 ## Local development
 
 ```bash
-# Terminal 1 — DB
-docker compose up -d postgres
-
-# Terminal 2 — API
-make api-dev
-
-# Terminal 3 — Web
-cd apps/web && pnpm install && pnpm dev
+docker compose up -d postgres   # 1. database
+make api-dev                    # 2. API: applies migrations and starts
+make web-dev                    # 3. web (first time: cd apps/frontend && pnpm install)
 ```
 
-
-
-## Run only backend (uv tool)
-
-```bash
-# Create environment
-uv init
-
-# Install dependencies
-uv sync
-
-# Active environment
-source .venv/bin/activate
-
-# Run backend
-uv run uvicorn app.main:app --reload
-```
+The web app also works alone: without the API it saves your progress in the browser.
 
 ## Tests
 
 ```bash
-make test-api          # pytest (C01–C08, locale C04–C05)
-cd apps/web && pnpm test
-cd apps/web && pnpm exec playwright install chromium && pnpm e2e
+make test             # API and web
+make check-content    # lessons
+cd apps/frontend && pnpm exec playwright install chromium && pnpm e2e
 ```
 
 ## Add a lesson
 
-1. Copy `content/lessons/lesson-02-stub.json` → `lesson-03-....json`
-2. Change `id` (UUID), `slug`, bilingual `title`/`summary`/`narration` (`{ "es": "...", "en": "..." }`), `status`, `steps`
-3. Restart the API (seed syncs JSON → DB on boot)
-4. Supported kinds: `bit_op` · `mask` · `quiz` · `placeholder`
+See [content/README.md](content/README.md).
 
 ## Security / credentials
 
@@ -98,10 +75,10 @@ cd apps/web && pnpm exec playwright install chromium && pnpm e2e
 
 If you ever push a real secret by mistake: rotate it immediately and scrub git history.
 
-## Out of scope (v0.2)
+## Out of scope (v0.3)
 
 - Docker sandbox for asm/kernel
-- User authentication
+- Sign-in with a password (the code is ready for it)
 - WASM
 
 ## License

@@ -28,8 +28,8 @@ secrets.json
 playwright-report/
 test-results/
 coverage/
-apps/web/playwright/.cache/
-apps/web/public/lessons/
+apps/frontend/playwright/.cache/
+apps/frontend/public/content/
 
 # Logs
 logs
@@ -55,4 +55,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.vite/
 

@@ -20,19 +20,17 @@ services:
   api:
     build:
       context: .
-      dockerfile: apps/api/Dockerfile
+      dockerfile: apps/backend/Dockerfile
     env_file:
       - .env
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
-      API_HOST: 0.0.0.0
-      API_PORT: 8080
-      CONTENT_DIR: /content/lessons
+      CONTENT_DIR: /content
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
     ports:
       - "8080:8080"
     volumes:
-      - ./content/lessons:/content/lessons:ro
+      - ./content:/content:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -45,7 +43,7 @@ services:
   web:
     build:
       context: .
-      dockerfile: apps/web/Dockerfile
+      dockerfile: apps/frontend/Dockerfile
     environment:
       VITE_API_PROXY_TARGET: http://api:8080
     ports:

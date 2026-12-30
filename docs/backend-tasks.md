@@ -33,3 +33,13 @@ We are using the v1 version.
   - Las cookies por seguridad tambien deberian estar en un archivo de servicios.
   - Archivo demasiado largo
   - Los endpoints deberian de tener sercvicios especificos.
+
+## Status
+
+Everything above is done in v0.3, except these, which were solved in another way:
+
+- `slug` stays in `/lessons/{slug}`: it is what the web app puts in its own URLs. `id` is a different field.
+- Cookies were removed: nothing read them.
+- Typing hints use `str | None`, the current form of `Optional[str]`.
+
+Next: real sign-in. See `docs/project-architecture.md`.

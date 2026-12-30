@@ -8,32 +8,17 @@ This space its made it for plan what lessons we have to implement on the future.
 This order lessons are bassed on "EWSkills" excersises.
 So are the rigths are for them.
 
-## Lessons completed
-- Lesson 1(Bitwise Basics):
-  - AND
-  - OR
-  - XOR
-  - NOT
-  - MASK
-  - SHL
+## Units completed
 
+The lessons planned here are now in `content/units/`. Their texts are original.
 
-## Lessons for implement
-- Lesson 1(Bitwise Basics):
-  - Lesson test
+1. Bits and numbers: bits and bytes, number bases, conversions, negative numbers, test
+2. Bitwise operations: the operators, hex masks, shifts, operator traps, test
+3. Changing bits: set, clear, toggle, read, multi-bit fields, register widths, test
+4. Registers and memory: memory-mapped registers, volatile, endianness, Flash and RAM, test
+5. Pins and time: outputs, inputs, debounce, timers, PWM, ADC, test
+6. Interrupts and communication: interrupts, UART, SPI, I2C, test
 
-- Lesson 2(Bit Operations):
-  - Binary format(bit, byte, kiloByte, MegaByte)
-  - Binaries, Octals, Hexadecimals
-  - Binarie to (Decimal, Octal, Hexadecimal)
-  - How to relate a Hexadecimal number with Bitwase operations
-  - Lesson test
+## Pending
 
-- Lesson 3(Specific bit change):
-  - How only one bit its changed
-  - How to toggle one bit
-  - How to set one bit
-  - How to clear one bit
-  - Bit operators
-  - Working with differents lenghts of registers
-  - Lesson Test
+- Have someone with embedded experience review the content.
