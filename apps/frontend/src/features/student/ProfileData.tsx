@@ -8,13 +8,13 @@ import { useStudent } from './context'
 /** Backup, restore and delete. */
 export function ProfileData() {
   const { t } = useLocale()
-  const { profile, progress, backend, restore, remove } = useStudent()
+  const { profile, progress, rounds, backend, restore, remove } = useStudent()
   const [pasted, setPasted] = useState('')
   const [showBackup, setShowBackup] = useState(false)
   const [asking, setAsking] = useState(false)
   const [message, setMessage] = useState<MessageKey | null>(null)
   const id = useId()
-  const backup = toBackup({ profile, progress })
+  const backup = toBackup({ profile, progress, rounds })
 
   async function copy() {
     try {

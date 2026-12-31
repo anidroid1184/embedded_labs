@@ -1,4 +1,11 @@
-import { emptyStudent, mergeProgress, parseProfile, parseProgress } from './data'
+import {
+  emptyStudent,
+  mergeProgress,
+  mergeRounds,
+  parseProfile,
+  parseProgress,
+  parseStudent,
+} from './data'
 import type { StudentData, StudentRepository } from './types'
 
 const STUDENT_KEY = 'embedded_labs_student'
@@ -19,8 +26,7 @@ export function readBrowserData(): StudentData {
   try {
     const saved = localStorage.getItem(STUDENT_KEY)
     if (saved === null) return readV02()
-    const raw = JSON.parse(saved) as { profile?: unknown; progress?: unknown }
-    return { profile: parseProfile(raw.profile), progress: parseProgress(raw.progress) }
+    return parseStudent(JSON.parse(saved) as Record<string, unknown>)
   } catch {
     return emptyStudent()
   }
@@ -50,6 +56,9 @@ export const browserRepository: StudentRepository = {
   },
   async importProgress(items) {
     return update((data) => ({ ...data, progress: mergeProgress(data.progress, items) })).progress
+  },
+  async addRounds(items) {
+    return update((data) => ({ ...data, rounds: mergeRounds(data.rounds, items) })).rounds
   },
   async remove() {
     clearBrowserData()

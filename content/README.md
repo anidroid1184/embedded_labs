@@ -9,7 +9,7 @@ content/
 │   └── lesson.schema.json
 └── units/
     └── 03-changing-bits/       # the number sets the order of the unit
-        ├── unit.json           # title and summary
+        ├── unit.json           # title, summary and boss
         ├── 01-set-a-bit.json   # the number sets the order of the lesson
         └── 07-test-changing-bits.json
 ```
@@ -33,6 +33,11 @@ Set `"status": "draft"` to keep a lesson out of the learning path.
 | `mask` | Watches a mask filter a value | `visual` with `value` and `mask` |
 | `quiz` | Picks an answer | `quiz` (`answer` counts from 0) |
 | `challenge` | Flips bits until they match the target | `challenge` |
+| `match` | Joins each text with its pair | `match` with 3 to 6 `pairs` |
+| `order` | Taps the lines from first to last | `order` with 3 to 7 `lines`, already in the right order |
+
+The last four have a right answer: they give extra XP on the first try, and they are the only ones
+allowed in a unit test. There, each one takes a point of health from the unit's `boss`.
 
 Any step can also carry `tip`, `code`, `table` and `register`.
 

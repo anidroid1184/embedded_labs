@@ -3,12 +3,13 @@ import { useState, type CSSProperties } from 'react'
 import { useLocale } from '@/shared/i18n'
 import { formatHex, toBitArray } from '@/shared/bit-engine'
 import type { Challenge } from '@/features/course/types'
+import type { AnswerProps } from './answer'
 
-type ChallengeStepProps = { challenge: Challenge; onSolved: (attempts: number) => void }
+type ChallengeStepProps = AnswerProps & { challenge: Challenge }
 
 type Result = 'none' | 'wrong' | 'right'
 
-export function ChallengeStep({ challenge, onSolved }: ChallengeStepProps) {
+export function ChallengeStep({ challenge, onSolved, onMiss }: ChallengeStepProps) {
   const { t } = useLocale()
   const { bitWidth, start, target, hint, leds } = challenge
   const [value, setValue] = useState(start)
@@ -27,6 +28,7 @@ export function ChallengeStep({ challenge, onSolved }: ChallengeStepProps) {
     setAttempts(attempts + 1)
     setResult(different === 0 ? 'right' : 'wrong')
     if (different === 0) onSolved(attempts + 1)
+    else onMiss()
   }
 
   return (

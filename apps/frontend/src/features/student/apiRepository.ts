@@ -1,7 +1,7 @@
 import { ApiError, requestJson } from '@/shared/api'
 import { clearBrowserData, readBrowserData } from './browserRepository'
 import { emptyStudent, parseProfile } from './data'
-import type { CompletedStep, Profile, StudentRepository } from './types'
+import type { CompletedStep, Profile, Round, StudentRepository } from './types'
 
 const STUDENT_ID_KEY = 'embedded_labs_guest_id'
 
@@ -17,13 +17,15 @@ function request<T>(method: string, path: string, body?: unknown): Promise<T> {
 }
 
 type ProgressResponse = { items: CompletedStep[] }
+type RoundsResponse = { items: Round[] }
 
 /** Sends what was saved in this browser before the server was available. */
 async function uploadBrowserData(): Promise<void> {
-  const { progress } = readBrowserData()
+  const { progress, rounds } = readBrowserData()
   if (progress.length > 0) {
     await request('POST', '/progress/import', { items: progress })
   }
+  if (rounds.length > 0) await request('POST', '/arcade/rounds', { items: rounds })
   clearBrowserData()
 }
 
@@ -48,14 +50,17 @@ export const apiRepository: StudentRepository = {
   async load() {
     if (!localStorage.getItem(STUDENT_ID_KEY)) {
       const saved = readBrowserData()
-      if (saved.progress.length === 0) return saved
+      if (saved.progress.length + saved.rounds.length === 0) return saved
       await ensureStudent()
     }
     try {
       const profile = parseProfile(await request('GET', '/students/me'))
       await uploadBrowserData()
-      const { items } = await request<ProgressResponse>('GET', '/progress')
-      return { profile, progress: items }
+      const [progress, rounds] = await Promise.all([
+        request<ProgressResponse>('GET', '/progress'),
+        request<RoundsResponse>('GET', '/arcade/rounds'),
+      ])
+      return { profile, progress: progress.items, rounds: rounds.items }
     } catch (error) {
       if (!(error instanceof ApiError && error.status === 401)) throw error
       localStorage.removeItem(STUDENT_ID_KEY) // the server no longer knows this student
@@ -73,6 +78,10 @@ export const apiRepository: StudentRepository = {
   async importProgress(items) {
     await ensureStudent()
     return (await request<ProgressResponse>('POST', '/progress/import', { items })).items
+  },
+  async addRounds(items) {
+    await ensureStudent()
+    return (await request<RoundsResponse>('POST', '/arcade/rounds', { items })).items
   },
   async remove() {
     if (localStorage.getItem(STUDENT_ID_KEY)) await request('DELETE', '/students/me')

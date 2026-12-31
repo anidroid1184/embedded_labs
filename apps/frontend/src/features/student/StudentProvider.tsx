@@ -17,6 +17,7 @@ export function StudentProvider({ children }: { children: ReactNode }) {
   const [backend, setBackend] = useState<Backend>('browser')
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [earnings, setEarnings] = useState(0)
 
   const run = useCallback(async (action: (repository: StudentRepository) => Promise<void>) => {
     try {
@@ -41,6 +42,7 @@ export function StudentProvider({ children }: { children: ReactNode }) {
       ready,
       backend,
       failed,
+      earnings,
       saveProfile: (profile) =>
         run(async (repository) => {
           const saved = await repository.saveProfile(profile)
@@ -50,12 +52,22 @@ export function StudentProvider({ children }: { children: ReactNode }) {
         run(async (repository) => {
           const progress = await repository.completeStep(step)
           setData((current) => ({ ...current, progress }))
+          setEarnings((count) => count + 1)
+        }),
+      addRound: (round) =>
+        run(async (repository) => {
+          const rounds = await repository.addRounds([
+            { ...round, playedAt: new Date().toISOString() },
+          ])
+          setData((current) => ({ ...current, rounds }))
+          setEarnings((count) => count + 1)
         }),
       restore: (backup) =>
         run(async (repository) => {
           const profile = await repository.saveProfile(backup.profile)
           const progress = await repository.importProgress(backup.progress)
-          setData({ profile, progress })
+          const rounds = await repository.addRounds(backup.rounds)
+          setData({ profile, progress, rounds })
         }),
       remove: () =>
         run(async (repository) => {
@@ -63,7 +75,7 @@ export function StudentProvider({ children }: { children: ReactNode }) {
           setData(emptyStudent())
         }),
     }),
-    [data, ready, backend, failed, run],
+    [data, ready, backend, failed, earnings, run],
   )
 
   return <StudentContext.Provider value={value}>{children}</StudentContext.Provider>

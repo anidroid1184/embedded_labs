@@ -4,14 +4,16 @@ import { HeroBits } from './HeroBits'
 import { LearningPath } from './LearningPath'
 import { useLocale } from '@/shared/i18n'
 import { useCourse } from './useCourse'
-import { courseStats } from '@/features/game/progress'
+import { PlayerCard } from '@/features/game/PlayerCard'
+import { useGame } from '@/features/game/useGame'
 import { useStudent } from '@/features/student/context'
 
 export function HomePage() {
   const { t } = useLocale()
-  const { units, failed } = useCourse()
+  const { failed } = useCourse()
   const { progress, ready } = useStudent()
-  const { next, steps, lessonsDone, lessonsTotal } = courseStats(units, progress)
+  const { units, stats } = useGame()
+  const { next, steps, lessonsDone, lessonsTotal } = stats
 
   return (
     <main className="home">
@@ -37,7 +39,7 @@ export function HomePage() {
             </a>
           </div>
         </div>
-        <HeroBits />
+        {steps > 0 ? <PlayerCard /> : <HeroBits />}
       </section>
 
       <section id="path" className="home__path">

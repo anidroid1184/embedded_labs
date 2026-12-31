@@ -24,6 +24,7 @@ Each module in `apps/backend/src/` has its own `router`, `schemas`, `models` and
 | `lessons` | Units, lessons and steps |
 | `students` | The profile, and who is making the request |
 | `progress` | The steps each student has completed |
+| `arcade` | The arcade rounds each student has played |
 | `health` | Is the service alive, can it reach the database |
 
 Alembic owns the tables: after changing a model, run
@@ -37,14 +38,41 @@ Alembic owns the tables: after changing a model, run
 | `GET`, `PUT`, `DELETE /students/me` | Reads, edits or deletes the profile |
 | `GET`, `PUT /progress` | Reads progress, completes a step |
 | `POST /progress/import` | Adds progress that was saved in the browser |
+| `GET`, `POST /arcade/rounds` | Reads and adds arcade rounds |
+
+## Web app
+
+`apps/frontend/src/` is grouped by feature. A feature holds its screens, logic and tests.
+
+| Folder | Holds |
+|---|---|
+| `app` | Routes and header |
+| `features/course` | Home, learning path, loading of the course |
+| `features/lesson` | The lesson player. Each kind of step is one component in `steps/` |
+| `features/game` | XP, levels, missions, badges, mascot. No storage of its own |
+| `features/arcade` | The one-minute games. `questions.ts` makes the questions |
+| `features/student` | Profile, and where the data is saved |
+| `shared` | Bit engine, languages, sound, API client |
+
+Imports use `@/`, which is `src/`.
 
 ## Student data
 
-Only completed steps are stored, with their date and number of attempts. XP, streaks and finished
-lessons are calculated from them.
+Only facts are stored: the completed steps, with their first date and best number of attempts, and
+the arcade rounds. Everything in the game is calculated from them in `features/game`, so rules can
+change without a migration.
+
+| Rule | Where |
+|---|---|
+| 10 XP per step, 5 more if right on the first try, 20 per lesson, 15 per mission | `progress.ts` |
+| Arcade: the best round of each game counts once a day | `progress.ts` |
+| Signal, 1 to 3: how many exercises were right on the first try | `progress.ts` |
+| Levels, each at twice the XP of the one before | `levels.ts` |
+| Three missions a day, chosen by the date | `missions.ts` |
+| Badges, and the bugs of each unit, drawn as 8 bytes | `badges.ts`, `sprites.ts` |
 
 In the web app every screen uses one interface, `StudentRepository`
-(`apps/frontend/src/lib/student/types.ts`), with two implementations:
+(`apps/frontend/src/features/student/types.ts`), with two implementations:
 
 - `browserRepository` saves in `localStorage`. It is what GitHub Pages uses.
 - `apiRepository` saves in the API. The first time, it uploads what was in the browser.
@@ -54,12 +82,12 @@ In the web app every screen uses one interface, `StudentRepository`
 Today a student is identified only by the id in the `X-Guest-Id` header, kept in their browser.
 Whoever has that id can read and change that profile, so this is not ready for a public server.
 
-1. Fill in `src/auth` with the chosen method.
+1. Create `src/auth` with the chosen method.
 2. Check the token in `get_current_student` (`src/students/dependencies.py`). Every private route
    already goes through it.
-3. Send the token in `request` (`apps/frontend/src/lib/student/apiRepository.ts`).
+3. Send the token in `request` (`apps/frontend/src/features/student/apiRepository.ts`).
 
 ## Interface texts
 
-Buttons and labels are in `apps/frontend/src/i18n/messages/`, one file per language. TypeScript
+Buttons and labels are in `apps/frontend/src/shared/i18n/messages/`, one file per language. TypeScript
 fails if a text is missing in one of them.

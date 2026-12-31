@@ -1,4 +1,17 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { expect, test, type Page } from '@playwright/test'
+
+const UNITS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../content/units')
+
+/** The path is checked against the content, so a new lesson does not break the tests. */
+const units = readdirSync(UNITS)
+const lessonCount = units.flatMap((unit) => readdirSync(path.join(UNITS, unit))).length - units.length
+
+function readLesson(file: string) {
+  return JSON.parse(readFileSync(path.join(UNITS, file), 'utf8'))
+}
 
 const FIRST_LESSON = '/lessons/bits-and-bytes'
 
@@ -27,10 +40,12 @@ async function finishFirstLesson(page: Page) {
   await expect(page.getByTestId('lesson-done')).toBeVisible()
 }
 
+const xp = async (page: Page) => Number.parseInt((await page.getByTestId('xp').textContent()) ?? '')
+
 test('the path shows all the units and suggests the first lesson', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.path-unit')).toHaveCount(6)
-  await expect(page.locator('.path-node')).toHaveCount(34)
+  await expect(page.locator('.path-unit')).toHaveCount(units.length)
+  await expect(page.locator('.path-node')).toHaveCount(lessonCount)
   await expect(page.getByTestId('node-bits-and-bytes')).toContainText('Next')
   await page.getByTestId('cta').click()
   await expect(page).toHaveURL(FIRST_LESSON)
@@ -38,7 +53,8 @@ test('the path shows all the units and suggests the first lesson', async ({ page
 
 test('finishing a lesson turns on its bit and survives a reload', async ({ page }) => {
   await finishFirstLesson(page)
-  await expect(page.getByTestId('xp')).toHaveText('80 XP')
+  // 6 steps and the lesson. Today's missions can add more
+  await expect.poll(() => xp(page)).toBeGreaterThanOrEqual(80)
   await page.getByTestId('next-lesson').click()
   await expect(page).toHaveURL('/lessons/number-bases')
 
@@ -80,6 +96,7 @@ test('language changes everything and is remembered', async ({ page }) => {
 test('profile is saved, backed up, deleted and restored', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await finishFirstLesson(page)
+  const earned = await xp(page)
   await page.getByTestId('nav-profile').click()
   await page.getByTestId('profile-name').fill('Ada')
   await page.getByRole('radio', { name: 'Cyan' }).check()
@@ -99,6 +116,66 @@ test('profile is saved, backed up, deleted and restored', async ({ page, context
   await expect(page.getByText('That is not an Embedded Labs backup.')).toBeVisible()
   await page.getByTestId('backup-input').fill(backup)
   await page.getByTestId('btn-restore').click()
-  await expect(page.getByTestId('xp')).toHaveText('80 XP')
+  await expect(page.getByTestId('xp')).toHaveText(`${earned} XP`)
   await expect(page.getByTestId('nav-profile')).toContainText('Ada')
+})
+
+test('a unit boss loses health with every right answer', async ({ page }) => {
+  const lesson = readLesson('07-firmware-structure/05-test-firmware-structure.json')
+  await page.goto(`/lessons/${lesson.slug}`)
+  const boss = page.getByTestId('boss')
+  await expect(boss).toContainText('Spaghetti Knot')
+  await expect(boss).toContainText('5/5')
+  const next = page.getByTestId('btn-next')
+
+  for (const [index, step] of lesson.steps.entries()) {
+    if (step.kind === 'match') {
+      if (index === 0) {
+        // A wrong pair costs the first try, not the step
+        await page.getByTestId('left-0').click()
+        await page.getByTestId('right-1').click()
+        await expect(page.getByText('Those two do not go together.')).toBeVisible()
+      }
+      for (const pair of step.match.pairs.keys()) {
+        await page.getByTestId(`left-${pair}`).click()
+        await page.getByTestId(`right-${pair}`).click()
+      }
+    }
+    if (step.kind === 'order') {
+      await page.getByTestId('line-1').click()
+      await expect(page.getByText('That is not number 1.')).toBeVisible()
+      for (const line of step.order.lines.keys()) await page.getByTestId(`line-${line}`).click()
+    }
+    if (step.kind === 'quiz') await page.getByTestId(`choice-${step.quiz.answer}`).click()
+    if (step.kind === 'challenge') {
+      const { start, target, bitWidth } = step.challenge
+      for (let bit = 0; bit < bitWidth; bit += 1) {
+        if (((start ^ target) >> bit) & 1) await page.getByTestId(`bit-${bit}`).click()
+      }
+      await page.getByTestId('btn-check').click()
+    }
+    await expect(boss).toContainText(`${4 - index}/5`)
+    await next.click()
+  }
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('You debugged Spaghetti Knot')
+  await expect(page.getByRole('img', { name: 'Signal: 2 of 3' })).toBeVisible()
+  await expect(page.getByTestId('toast').first()).toBeVisible()
+})
+
+test('an arcade round is scored and its record is kept', async ({ page }) => {
+  await finishFirstLesson(page)
+  await page.clock.install()
+  await page.getByRole('link', { name: 'Arcade' }).click()
+  await page.getByTestId('play-bits').click()
+  for (let solved = 0; solved < 3; solved += 1) {
+    const target = Number(await page.getByTestId('arcade-prompt').textContent())
+    for (let bit = 0; bit < 8; bit += 1) {
+      if ((target >> bit) & 1) await page.getByTestId(`bit-${bit}`).click()
+    }
+    await expect(page.getByTestId('arcade-score')).toHaveText(`${solved + 1} points`)
+  }
+  await page.clock.fastForward(61_000)
+  await expect(page.getByTestId('arcade-result')).toContainText('New record!')
+  await page.reload()
+  await expect(page.getByText('Your record: 3')).toBeVisible()
 })

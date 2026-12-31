@@ -5,6 +5,10 @@ import { useLocale } from '@/shared/i18n'
 import type { Unit } from './types'
 import { completedKeys, lessonState, type LessonState } from '@/features/game/progress'
 import type { CompletedStep } from '@/features/student/types'
+import { Mascot } from '@/features/game/Mascot'
+import { PixelArt } from '@/features/game/PixelArt'
+import { Signal } from '@/features/game/Signal'
+import { bossSprite } from '@/features/game/sprites'
 import { UnitRegister } from './UnitRegister'
 
 type LearningPathProps = { units: Unit[]; progress: CompletedStep[]; nextSlug?: string }
@@ -33,7 +37,9 @@ function Trace({ from, to, on }: { from: number; to: number; on: boolean }) {
   )
 }
 
-function LessonNode({ state, isNext }: { state: LessonState; isNext: boolean }) {
+type LessonNodeProps = { state: LessonState; isNext: boolean; unit: Unit; unitIndex: number }
+
+function LessonNode({ state, isNext, unit, unitIndex }: LessonNodeProps) {
   const { t } = useLocale()
   const { lesson, done, total, complete } = state
 
@@ -53,19 +59,21 @@ function LessonNode({ state, isNext }: { state: LessonState; isNext: boolean }) 
   return (
     <Link to={`/lessons/${lesson.slug}`} className={className} data-testid={`node-${lesson.slug}`}>
       <span className="path-node__bit" aria-hidden="true">
-        {complete ? 1 : 0}
+        {lesson.kind === 'test' ? <PixelArt sprite={bossSprite(unitIndex)} /> : complete ? 1 : 0}
         <span
           className="path-node__fill"
           style={{ '--fill': `${(done / total) * 100}%` } as CSSProperties}
         />
       </span>
       <span className="path-node__text">
-        <strong>{lesson.title}</strong>
+        <strong>{lesson.kind === 'test' ? t('boss.node', { name: unit.boss }) : lesson.title}</strong>
         <span>
           {isNext ? <em>{t('path.state.next')}</em> : null}
           {status}
+          {complete ? <Signal level={state.signal} /> : null}
         </span>
       </span>
+      {isNext ? <Mascot /> : null}
     </Link>
   )
 }
@@ -96,7 +104,12 @@ export function LearningPath({ units, progress, nextSlug }: LearningPathProps) {
               {states.map((state, index) => (
                 <li key={state.lesson.slug}>
                   <div style={{ marginLeft: offsetAt(index) }}>
-                    <LessonNode state={state} isNext={state.lesson.slug === nextSlug} />
+                    <LessonNode
+                      state={state}
+                      isNext={state.lesson.slug === nextSlug}
+                      unit={unit}
+                      unitIndex={unitIndex}
+                    />
                   </div>
                   {index < states.length - 1 ? (
                     <Trace from={offsetAt(index)} to={offsetAt(index + 1)} on={state.complete} />

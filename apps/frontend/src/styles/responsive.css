@@ -132,7 +132,35 @@
   }
 }
 
+@media (max-width: 640px) {
+  .player-card__top .mascot {
+    width: 4rem;
+  }
+
+  .path-node > .mascot {
+    width: 2.75rem;
+  }
+
+  .match {
+    gap: 0.6rem;
+  }
+
+  .match button {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.95rem;
+  }
+
+  .toasts {
+    left: 1rem;
+    right: 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {

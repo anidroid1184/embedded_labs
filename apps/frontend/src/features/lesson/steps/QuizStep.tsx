@@ -2,10 +2,11 @@ import { useState } from 'react'
 
 import { useLocale } from '@/shared/i18n'
 import type { Quiz } from '@/features/course/types'
+import type { AnswerProps } from './answer'
 
-type QuizStepProps = { quiz: Quiz; onSolved: (attempts: number) => void }
+type QuizStepProps = AnswerProps & { quiz: Quiz }
 
-export function QuizStep({ quiz, onSolved }: QuizStepProps) {
+export function QuizStep({ quiz, onSolved, onMiss }: QuizStepProps) {
   const { t } = useLocale()
   const [tried, setTried] = useState<number[]>([])
   const solved = tried.includes(quiz.answer)
@@ -14,6 +15,7 @@ export function QuizStep({ quiz, onSolved }: QuizStepProps) {
     if (solved || tried.includes(index)) return
     setTried([...tried, index])
     if (index === quiz.answer) onSolved(tried.length + 1)
+    else onMiss()
   }
 
   return (

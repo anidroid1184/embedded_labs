@@ -11,12 +11,16 @@ export type LessonSummary = {
   title: string
   summary: string
   stepIds: string[]
+  /** The steps with a right answer. */
+  gradedIds: string[]
 }
 
 export type Unit = {
   slug: string
   title: string
   summary: string
+  /** The bug that guards the unit test. */
+  boss: string
   lessons: LessonSummary[]
 }
 
@@ -38,6 +42,11 @@ export type Challenge = {
   leds?: boolean
 }
 
+export type Match = { pairs: Array<{ left: string; right: string }> }
+
+/** The lines come in the right order. */
+export type Order = { lines: string[]; explanation: string }
+
 type StepBase = {
   id: string
   title: string
@@ -54,6 +63,8 @@ export type LessonStep = StepBase &
     | { kind: 'bit_op' | 'mask'; visual: BitVisual }
     | { kind: 'quiz'; quiz: Quiz }
     | { kind: 'challenge'; challenge: Challenge }
+    | { kind: 'match'; match: Match }
+    | { kind: 'order'; order: Order }
   )
 
-export type LessonDetail = Omit<LessonSummary, 'stepIds'> & { steps: LessonStep[] }
+export type LessonDetail = Omit<LessonSummary, 'stepIds' | 'gradedIds'> & { steps: LessonStep[] }

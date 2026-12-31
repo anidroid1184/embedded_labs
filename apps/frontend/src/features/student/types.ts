@@ -21,7 +21,17 @@ export type CompletedStep = {
   completedAt: string
 }
 
-export type StudentData = { profile: Profile; progress: CompletedStep[] }
+export const ARCADE_GAMES = ['bits', 'hex', 'ops'] as const
+export type ArcadeGame = (typeof ARCADE_GAMES)[number]
+
+export type Round = {
+  game: ArcadeGame
+  score: number
+  /** ISO date. It also identifies the round. */
+  playedAt: string
+}
+
+export type StudentData = { profile: Profile; progress: CompletedStep[]; rounds: Round[] }
 
 /**
  * Where a student's data lives. The app only talks to this interface, so a new
@@ -33,6 +43,8 @@ export type StudentRepository = {
   completeStep(step: Omit<CompletedStep, 'completedAt'>): Promise<CompletedStep[]>
   /** Adds saved progress to the current one. */
   importProgress(items: CompletedStep[]): Promise<CompletedStep[]>
-  /** Erases the profile and all the progress. */
+  /** Adds arcade rounds, skipping the ones already saved. */
+  addRounds(items: Round[]): Promise<Round[]>
+  /** Erases everything. */
   remove(): Promise<void>
 }

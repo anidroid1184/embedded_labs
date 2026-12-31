@@ -1,17 +1,16 @@
 import { Link, NavLink } from 'react-router-dom'
 
 import { useLocale } from '@/shared/i18n'
-import { useCourse } from '@/features/course/useCourse'
-import { courseStats, streak } from '@/features/game/progress'
+import { useGame } from '@/features/game/useGame'
 import { useStudent } from '@/features/student/context'
 import { Avatar } from '@/features/student/Avatar'
 import { LanguageToggle } from '@/shared/i18n/LanguageToggle'
+import { SoundToggle } from './SoundToggle'
 
 export function AppHeader() {
   const { t } = useLocale()
-  const { profile, progress } = useStudent()
-  const { units } = useCourse()
-  const days = streak(progress)
+  const { profile } = useStudent()
+  const { stats, level, streak } = useGame()
 
   return (
     <header className="app-header">
@@ -23,15 +22,18 @@ export function AppHeader() {
           <NavLink to="/" end>
             {t('nav.path')}
           </NavLink>
+          <NavLink to="/arcade">{t('nav.arcade')}</NavLink>
           <NavLink to="/profile" className="app-header__profile" data-testid="nav-profile">
             <Avatar profile={profile} />
             <span>{profile.displayName || t('nav.profile')}</span>
           </NavLink>
         </nav>
         <p className="app-header__stats">
-          <span data-testid="xp">{t('nav.xp', { n: courseStats(units, progress).xp })}</span>
-          {days > 1 ? <span>{t('nav.streak', { n: days })}</span> : null}
+          <span data-testid="xp">{t('nav.xp', { n: stats.xp })}</span>
+          <span>{level.name}</span>
+          {streak > 1 ? <span>{t('nav.streak', { n: streak })}</span> : null}
         </p>
+        <SoundToggle />
         <LanguageToggle />
       </div>
     </header>

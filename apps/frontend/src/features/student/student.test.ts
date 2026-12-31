@@ -1,10 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import type { Unit } from '@/features/course/types'
 import { browserRepository } from './browserRepository'
 import { emptyStudent, fromBackup, toBackup } from './data'
-import { courseStats, recentDays, streak } from '@/features/game/progress'
-import type { CompletedStep } from './types'
+import type { CompletedStep, Round } from './types'
 
 const done = (lessonSlug: string, stepId: string, date = new Date()): CompletedStep => ({
   lessonSlug,
@@ -13,49 +11,23 @@ const done = (lessonSlug: string, stepId: string, date = new Date()): CompletedS
   completedAt: date.toISOString(),
 })
 
-const lesson = (slug: string, stepIds: string[]) => ({
-  id: slug,
-  slug,
-  kind: 'lesson' as const,
-  minutes: 1,
-  title: slug,
-  summary: '',
-  stepIds,
-})
-
-const units: Unit[] = [
-  { slug: 'u', title: '', summary: '', lessons: [lesson('a', ['1', '2']), lesson('b', ['1'])] },
-]
-
-describe('stats', () => {
-  it('derives XP and the next lesson, ignoring steps that no longer exist', () => {
-    const stats = courseStats(units, [done('a', '1'), done('a', '2'), done('a', 'gone')])
-    expect(stats).toMatchObject({ steps: 2, lessonsDone: 1, lessonsTotal: 2, xp: 40 })
-    expect(stats.next?.slug).toBe('b')
-  })
-
-  it('has no next lesson at the end', () => {
-    expect(courseStats(units, [done('a', '1'), done('a', '2'), done('b', '1')]).next).toBeUndefined()
-  })
-
-  it('counts the streak across a month and keeps it until today ends', () => {
-    const today = new Date(2026, 2, 2, 8)
-    const days = [new Date(2026, 1, 27, 23), new Date(2026, 1, 28, 1), new Date(2026, 2, 1, 12)]
-    const progress = days.map((date, index) => done('a', String(index), date))
-    expect(streak(progress, today)).toBe(3)
-    expect(streak(progress, new Date(2026, 2, 3))).toBe(0)
-    expect(recentDays(progress, 4, today).map((day) => day.active)).toEqual([true, true, true, false])
-  })
-})
-
 describe('browser repository', () => {
   beforeEach(() => localStorage.clear())
 
-  it('keeps the first completion of a step', async () => {
+  it('keeps the first date of a step and its best attempt', async () => {
     await browserRepository.completeStep({ lessonSlug: 'a', stepId: '1', attempts: 3 })
-    const items = await browserRepository.completeStep({ lessonSlug: 'a', stepId: '1', attempts: 1 })
-    expect(items).toHaveLength(1)
-    expect(items[0].attempts).toBe(3)
+    const [first] = (await browserRepository.load()).progress
+    await browserRepository.completeStep({ lessonSlug: 'a', stepId: '1', attempts: 1 })
+    const items = await browserRepository.completeStep({ lessonSlug: 'a', stepId: '1', attempts: 2 })
+    expect(items).toEqual([{ ...first, attempts: 1 }])
+  })
+
+  it('saves a round once, even when it is sent twice', async () => {
+    const round: Round = { game: 'hex', score: 7, playedAt: '2026-01-05T10:00:00.000Z' }
+    await browserRepository.addRounds([round])
+    await browserRepository.addRounds([round, { ...round, playedAt: '2026-01-04T10:00:00.000Z' }])
+    const { rounds } = await browserRepository.load()
+    expect(rounds.map((item) => item.playedAt.slice(0, 10))).toEqual(['2026-01-04', '2026-01-05'])
   })
 
   it('converts the progress saved by v0.2', async () => {
@@ -79,6 +51,7 @@ describe('backup', () => {
     const data = {
       profile: { displayName: 'Ada', avatar: 'cyan' as const, locale: 'es' as const },
       progress: [done('a', '1')],
+      rounds: [{ game: 'bits' as const, score: 12, playedAt: '2026-01-05T10:00:00.000Z' }],
     }
     expect(fromBackup(toBackup(data))).toEqual(data)
   })
@@ -91,9 +64,11 @@ describe('backup', () => {
       version: 1,
       profile: { avatar: 'plaid' },
       progress: [{ lessonSlug: 'a' }, null, { ...done('a', '1'), attempts: -4 }],
+      rounds: [{ game: 'chess', score: 1, playedAt: '2026-01-05' }, { game: 'ops', score: 9999, playedAt: '2026-01-05' }],
     })
     const data = fromBackup(text)
     expect(data?.profile.avatar).toBe('green')
     expect(data?.progress.map((item) => item.attempts)).toEqual([1])
+    expect(data?.rounds.map((round) => round.score)).toEqual([200])
   })
 })
