@@ -4,11 +4,12 @@ URL = "/api/v1/progress"
 STEP = {"lessonSlug": "bitwise-basics", "stepId": "step-and"}
 
 
-async def test_first_completion_wins(client, student):
+async def test_repeating_keeps_the_date_and_the_best_attempts(client, student):
     first = (await client.put(URL, headers=student, json={**STEP, "attempts": 3})).json()["items"]
-    again = (await client.put(URL, headers=student, json=STEP)).json()["items"]
-    assert first == again
+    better = (await client.put(URL, headers=student, json=STEP)).json()["items"]
+    worse = (await client.put(URL, headers=student, json={**STEP, "attempts": 5})).json()["items"]
     assert first[0]["attempts"] == 3
+    assert better == worse == [{**first[0], "attempts": 1}]
 
 
 async def test_students_do_not_see_each_other(client, student):

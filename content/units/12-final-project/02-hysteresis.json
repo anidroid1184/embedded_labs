@@ -1,0 +1,120 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000061",
+  "slug": "hysteresis",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Control con histéresis",
+    "en": "Control with hysteresis"
+  },
+  "summary": {
+    "es": "Evitar que el relé haga clic sin parar.",
+    "en": "Stop the relay from clicking non-stop."
+  },
+  "steps": [
+    {
+      "id": "chatter",
+      "kind": "concept",
+      "title": {
+        "es": "Un solo umbral tiembla",
+        "en": "A single threshold chatters"
+      },
+      "narration": {
+        "es": "Si enciendes por debajo de 20 °C y apagas en 20 °C, el ruido del sensor cruza la línea varias veces por segundo. El relé se gasta en días.",
+        "en": "If you turn on below 20 °C and off at 20 °C, sensor noise crosses the line several times per second. The relay wears out in days."
+      }
+    },
+    {
+      "id": "two-thresholds",
+      "kind": "concept",
+      "title": {
+        "es": "Dos umbrales",
+        "en": "Two thresholds"
+      },
+      "narration": {
+        "es": "Enciende por debajo de 19,5 y apaga por encima de 20,5. En medio, no cambies nada. Esa zona se llama histéresis.",
+        "en": "Turn on below 19.5 and off above 20.5. In between, change nothing. That zone is called hysteresis."
+      },
+      "code": {
+        "language": "c",
+        "source": "// temperatures in hundredths of a degree\nif (temp < target - 50)      heater_set(true);\nelse if (temp > target + 50) heater_set(false);\n// between both: keep the current state"
+      }
+    },
+    {
+      "id": "decide",
+      "kind": "match",
+      "title": {
+        "es": "¿Qué hace el calefactor?",
+        "en": "What does the heater do?"
+      },
+      "narration": {
+        "es": "La meta es 20 °C, con ±0,5. Une cada lectura con lo que ocurre.",
+        "en": "The target is 20 °C, ±0.5. Match each reading with what happens."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "19,0 °C",
+            "right": {
+              "es": "Se enciende",
+              "en": "Turns on"
+            }
+          },
+          {
+            "left": "20,2 °C",
+            "right": {
+              "es": "Sigue como estaba",
+              "en": "Stays as it was"
+            }
+          },
+          {
+            "left": "21,0 °C",
+            "right": {
+              "es": "Se apaga",
+              "en": "Turns off"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hyst-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Amplías la histéresis a ±2 °C. ¿Qué consigues?",
+        "en": "You widen the hysteresis to ±2 °C. What do you get?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Más precisión",
+            "en": "More precision"
+          },
+          {
+            "es": "Menos cambios del relé, pero la temperatura varía más",
+            "en": "Fewer relay changes, but the temperature swings more"
+          },
+          {
+            "es": "Un sensor más rápido",
+            "en": "A faster sensor"
+          },
+          {
+            "es": "Menos consumo del micro",
+            "en": "Lower micro consumption"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Es un equilibrio entre comodidad y vida útil del relé.",
+          "en": "It is a balance between comfort and relay life."
+        }
+      }
+    }
+  ]
+}

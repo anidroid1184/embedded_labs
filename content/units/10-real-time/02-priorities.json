@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000051",
+  "slug": "priorities",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Prioridades",
+    "en": "Priorities"
+  },
+  "summary": {
+    "es": "Quién corre primero y qué pasa si una tarea no suelta el turno.",
+    "en": "Who runs first, and what happens when a task never gives up its turn."
+  },
+  "steps": [
+    {
+      "id": "preemption",
+      "kind": "concept",
+      "title": {
+        "es": "La más importante interrumpe",
+        "en": "The most important one cuts in"
+      },
+      "narration": {
+        "es": "Con un planificador expropiativo, en cuanto una tarea de mayor prioridad está lista, le quita el procesador a la que corría. En FreeRTOS, un número mayor es más prioridad.",
+        "en": "With a preemptive scheduler, as soon as a higher-priority task is ready it takes the processor from the running one. In FreeRTOS, a larger number means higher priority."
+      }
+    },
+    {
+      "id": "starvation",
+      "kind": "concept",
+      "title": {
+        "es": "Morir de hambre",
+        "en": "Starvation"
+      },
+      "narration": {
+        "es": "Si la tarea de mayor prioridad nunca se bloquea, las de abajo no corren jamás. Toda tarea debe esperar algo: un tiempo, un dato o un aviso.",
+        "en": "If the highest-priority task never blocks, the ones below never run. Every task must wait for something: time, data or a signal."
+      }
+    },
+    {
+      "id": "prio-order",
+      "kind": "order",
+      "title": {
+        "es": "Ordena por prioridad",
+        "en": "Order by priority"
+      },
+      "narration": {
+        "es": "Ordena de mayor a menor prioridad según lo que pasa si llega tarde.",
+        "en": "Order from highest to lowest priority, by what happens if it is late."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Parada de emergencia del motor",
+            "en": "Motor emergency stop"
+          },
+          {
+            "es": "Leer bytes de la UART antes de perderlos",
+            "en": "Read UART bytes before they are lost"
+          },
+          {
+            "es": "Actualizar la pantalla",
+            "en": "Update the display"
+          },
+          {
+            "es": "Guardar estadísticas",
+            "en": "Save statistics"
+          }
+        ],
+        "explanation": {
+          "es": "Primero lo que hace daño, luego lo que pierde datos y al final lo que solo molesta.",
+          "en": "First what does harm, then what loses data, and last what is only annoying."
+        }
+      }
+    },
+    {
+      "id": "prio-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Una tarea de prioridad 1 está corriendo y se desbloquea otra de prioridad 3. ¿Qué pasa?",
+        "en": "A priority 1 task is running and a priority 3 one unblocks. What happens?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "La 3 espera a que la 1 termine",
+            "en": "Task 3 waits for task 1 to finish"
+          },
+          {
+            "es": "Corren a la vez",
+            "en": "They run at the same time"
+          },
+          {
+            "es": "La 3 corre de inmediato",
+            "en": "Task 3 runs at once"
+          },
+          {
+            "es": "El sistema se reinicia",
+            "en": "The system resets"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "En un planificador expropiativo de un núcleo, la de mayor prioridad lista siempre corre.",
+          "en": "On a single-core preemptive scheduler, the ready task with the highest priority always runs."
+        }
+      }
+    }
+  ]
+}

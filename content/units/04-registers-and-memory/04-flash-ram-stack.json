@@ -122,6 +122,43 @@
       }
     },
     {
+      "id": "where-lives",
+      "kind": "match",
+      "title": {
+        "es": "¿Dónde vive?",
+        "en": "Where does it live?"
+      },
+      "narration": {
+        "es": "Une cada variable con su lugar, en un ARM.",
+        "en": "Match each variable with its place, on an ARM."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "const int a = 5;",
+            "right": "Flash"
+          },
+          {
+            "left": {
+              "es": "int i; dentro de una función",
+              "en": "int i; inside a function"
+            },
+            "right": {
+              "es": "Pila",
+              "en": "Stack"
+            }
+          },
+          {
+            "left": {
+              "es": "int total; global",
+              "en": "int total; global"
+            },
+            "right": ".bss"
+          }
+        ]
+      }
+    },
+    {
       "id": "ram-quiz",
       "kind": "quiz",
       "title": {

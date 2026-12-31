@@ -8,5 +8,9 @@
   "summary": {
     "es": "Encender, apagar, invertir y leer un bit sin tocar a los vecinos.",
     "en": "Turn on, turn off, flip and read one bit without touching its neighbours."
+  },
+  "boss": {
+    "es": "Tilde Perdida",
+    "en": "Missing Tilde"
   }
 }

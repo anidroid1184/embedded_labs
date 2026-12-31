@@ -10,6 +10,9 @@ export const CONTENT_DIR = path.resolve(here, '../../../content')
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'))
 
+/** Steps with a right answer. The others are only read or watched. */
+const GRADED_KINDS = new Set(['quiz', 'challenge', 'match', 'order'])
+
 /** Rules a JSON Schema cannot express. */
 function checkSteps(lesson, report) {
   const seen = new Set()
@@ -27,6 +30,11 @@ function checkSteps(lesson, report) {
     if (step.challenge && step.challenge.start === step.challenge.target) {
       fail('challenge starts already solved')
     }
+    const repeated = (texts) => new Set(texts.map((text) => JSON.stringify(text))).size < texts.length
+    if (step.match && ['left', 'right'].some((side) => repeated(step.match.pairs.map((pair) => pair[side])))) {
+      fail('two pairs share a text, so there is more than one answer')
+    }
+    if (step.order && repeated(step.order.lines)) fail('two lines are the same')
     if (step.kind === 'mask' && (step.visual?.mask === undefined || step.visual.value === undefined)) {
       fail('mask steps need visual.value and visual.mask')
     }
@@ -44,8 +52,8 @@ function checkSteps(lesson, report) {
       }
     }
   }
-  if (lesson.kind === 'test' && lesson.steps.some((step) => !step.quiz && !step.challenge)) {
-    report('a test can only contain quiz and challenge steps')
+  if (lesson.kind === 'test' && lesson.steps.some((step) => !GRADED_KINDS.has(step.kind))) {
+    report('a test can only contain steps with an answer')
   }
 }
 
@@ -111,6 +119,7 @@ export function toManifest(units) {
       .map(({ steps, ...lesson }) => ({
         ...lesson,
         stepIds: steps.map((step) => step.id),
+        gradedIds: steps.filter((step) => GRADED_KINDS.has(step.kind)).map((step) => step.id),
       })),
   }))
 }

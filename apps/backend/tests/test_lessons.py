@@ -21,6 +21,9 @@ async def test_course_lists_units_and_lessons_in_order(client):
     assert units[0]["title"] == "Bits y números"
     assert units[1]["lessons"][0]["slug"] == "bitwise-basics"
     assert units[1]["lessons"][0]["stepIds"][0] == "step-and"
+    assert "step-check" in units[1]["lessons"][0]["gradedIds"]
+    assert "step-and" not in units[1]["lessons"][0]["gradedIds"]
+    assert units[0]["boss"]
 
 
 @pytest.mark.parametrize(

@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000057",
+  "slug": "hard-faults",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "HardFault: el choque",
+    "en": "HardFault: the crash"
+  },
+  "summary": {
+    "es": "Qué lo provoca y qué pistas deja.",
+    "en": "What causes it and which clues it leaves."
+  },
+  "steps": [
+    {
+      "id": "what-fault",
+      "kind": "concept",
+      "title": {
+        "es": "El procesador se niega",
+        "en": "The processor refuses"
+      },
+      "narration": {
+        "es": "Un HardFault ocurre cuando una instrucción no se puede cumplir: escribir en una dirección que no existe, saltar a un puntero basura o ejecutar datos. El procesador salta a HardFault_Handler, que por defecto es un bucle infinito.",
+        "en": "A HardFault happens when an instruction cannot be carried out: writing to an address that does not exist, jumping to a garbage pointer or executing data. The processor jumps to HardFault_Handler, by default an infinite loop."
+      }
+    },
+    {
+      "id": "clues",
+      "kind": "concept",
+      "title": {
+        "es": "Las pistas quedan en la pila",
+        "en": "The clues are on the stack"
+      },
+      "narration": {
+        "es": "Al entrar, el Cortex-M guarda ocho registros en la pila. PC dice en qué instrucción ocurrió y LR quién la llamó. Con addr2line conviertes esa dirección en archivo y línea.",
+        "en": "On entry, the Cortex-M saves eight registers on the stack. PC tells which instruction failed and LR who called it. addr2line turns that address into a file and line."
+      },
+      "code": {
+        "language": "c",
+        "source": "$ arm-none-eabi-addr2line -e firmware.elf 0x08001a3c\nsrc/sensor.c:42"
+      }
+    },
+    {
+      "id": "fault-bits",
+      "kind": "challenge",
+      "title": {
+        "es": "Lee la causa",
+        "en": "Read the cause"
+      },
+      "narration": {
+        "es": "CFSR explica el fallo. En su byte BFSR, el bit 1 (PRECISERR) indica un acceso a memoria con dirección exacta, y el bit 7 (BFARVALID) que la dirección quedó guardada. Escribe el valor con ambos encendidos.",
+        "en": "CFSR explains the fault. In its BFSR byte, bit 1 (PRECISERR) means a memory access with an exact address, and bit 7 (BFARVALID) that the address was saved. Write the value with both on."
+      },
+      "tip": {
+        "es": "CFSR existe en Cortex-M3 y superiores. Un Cortex-M0 no lo tiene.",
+        "en": "CFSR exists on Cortex-M3 and above. A Cortex-M0 does not have it."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 130,
+        "hint": {
+          "es": "0x80 | 0x02.",
+          "en": "0x80 | 0x02."
+        }
+      }
+    },
+    {
+      "id": "fault-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Cuál es una causa clásica de HardFault?",
+        "en": "Which is a classic cause of a HardFault?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Usar demasiados comentarios",
+            "en": "Using too many comments"
+          },
+          {
+            "es": "Un LED sin resistencia",
+            "en": "An LED without a resistor"
+          },
+          {
+            "es": "Llamar a un puntero a función sin inicializar",
+            "en": "Calling an uninitialized function pointer"
+          },
+          {
+            "es": "Un baud rate equivocado",
+            "en": "A wrong baud rate"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Salta a una dirección cualquiera, y ahí no hay código válido.",
+          "en": "It jumps to a random address, where there is no valid code."
+        }
+      }
+    }
+  ]
+}

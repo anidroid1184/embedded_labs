@@ -105,6 +105,31 @@
       }
     },
     {
+      "id": "blink-order",
+      "kind": "order",
+      "title": {
+        "es": "Arma el parpadeo",
+        "en": "Build the blink"
+      },
+      "narration": {
+        "es": "Ordena las líneas para que el LED parpadee para siempre.",
+        "en": "Order the lines so the LED blinks forever."
+      },
+      "order": {
+        "lines": [
+          "PORT_DIR |= (1U << 2);",
+          "while (1) {",
+          "    PORT_OUT ^= (1U << 2);",
+          "    delay_ms(500);",
+          "}"
+        ],
+        "explanation": {
+          "es": "El pin se configura una sola vez, antes del bucle.",
+          "en": "The pin is configured only once, before the loop."
+        }
+      }
+    },
+    {
       "id": "output-quiz",
       "kind": "quiz",
       "title": {

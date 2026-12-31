@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "power-and-clocks",
+  "title": {
+    "es": "Energía y relojes",
+    "en": "Power and clocks"
+  },
+  "summary": {
+    "es": "Hacer más con menos corriente.",
+    "en": "Do more with less current."
+  },
+  "boss": {
+    "es": "Vampiro de Batería",
+    "en": "Battery Vampire"
+  }
+}

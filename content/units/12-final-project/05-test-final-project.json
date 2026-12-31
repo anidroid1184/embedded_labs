@@ -1,0 +1,249 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000064",
+  "slug": "test-final-project",
+  "kind": "test",
+  "status": "published",
+  "minutes": 4,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "El último jefe: ocho golpes con todo lo aprendido.",
+    "en": "The last boss: eight blows with everything you have learned."
+  },
+  "steps": [
+    {
+      "id": "t-bits",
+      "kind": "challenge",
+      "title": {
+        "es": "Calienta los dedos",
+        "en": "Warm up"
+      },
+      "narration": {
+        "es": "Escribe 0xB6.",
+        "en": "Write 0xB6."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 182,
+        "hint": {
+          "es": "B = 1011 y 6 = 0110.",
+          "en": "B = 1011 and 6 = 0110."
+        }
+      }
+    },
+    {
+      "id": "t-clear",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué línea apaga solo el bit 4?",
+        "en": "Which line clears only bit 4?"
+      },
+      "quiz": {
+        "choices": [
+          "reg &= (1 << 4);",
+          "reg ^= ~(1 << 4);",
+          "reg &= ~(1 << 4);",
+          "reg |= ~(1 << 4);"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "AND con la máscara invertida.",
+          "en": "AND with the inverted mask."
+        }
+      }
+    },
+    {
+      "id": "t-keywords",
+      "kind": "match",
+      "title": {
+        "es": "Cada cosa en su lugar",
+        "en": "Everything in its place"
+      },
+      "narration": {
+        "es": "Une cada herramienta con el problema que resuelve.",
+        "en": "Match each tool with the problem it solves."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "volatile",
+            "right": {
+              "es": "El compilador reutiliza un valor viejo",
+              "en": "The compiler reuses a stale value"
+            }
+          },
+          {
+            "left": "Mutex",
+            "right": {
+              "es": "Dos tareas cambian lo mismo",
+              "en": "Two tasks change the same thing"
+            }
+          },
+          {
+            "left": "CRC",
+            "right": {
+              "es": "Un bit cambió en el cable",
+              "en": "A bit changed on the wire"
+            }
+          },
+          {
+            "left": "Watchdog",
+            "right": {
+              "es": "El programa se colgó",
+              "en": "The program hung"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-field",
+      "kind": "challenge",
+      "title": {
+        "es": "Cambia el modo",
+        "en": "Change the mode"
+      },
+      "narration": {
+        "es": "status vale 0x33. Pasa MODE (bits 5 y 4) a 1 sin tocar el resto.",
+        "en": "status holds 0x33. Change MODE (bits 5 and 4) to 1 without touching the rest."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 51,
+        "target": 19,
+        "hint": {
+          "es": "MODE pasa de 11 a 01: solo cambia el bit 5.",
+          "en": "MODE goes from 11 to 01: only bit 5 changes."
+        }
+      }
+    },
+    {
+      "id": "t-sensor",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Llegan 0x15 y 0x00 del sensor de 12 bits alineado a la izquierda. ¿Qué temperatura es?",
+        "en": "0x15 and 0x00 arrive from the left-aligned 12-bit sensor. What temperature is it?"
+      },
+      "quiz": {
+        "choices": [
+          "15 °C",
+          "33,6 °C",
+          "5,25 °C",
+          "21 °C"
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "0x1500 >> 4 = 0x150 = 336, y 336 / 16 = 21.",
+          "en": "0x1500 >> 4 = 0x150 = 336, and 336 / 16 = 21."
+        }
+      }
+    },
+    {
+      "id": "t-control",
+      "kind": "order",
+      "title": {
+        "es": "Ordena control_step()",
+        "en": "Order control_step()"
+      },
+      "narration": {
+        "es": "Ordena un paso de control seguro.",
+        "en": "Order one safe control step."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Leer el sensor",
+            "en": "Read the sensor"
+          },
+          {
+            "es": "Comprobar que el valor es posible",
+            "en": "Check that the value is possible"
+          },
+          {
+            "es": "Compararlo con los dos umbrales",
+            "en": "Compare it with both thresholds"
+          },
+          {
+            "es": "Cambiar el calefactor si hace falta",
+            "en": "Change the heater if needed"
+          }
+        ],
+        "explanation": {
+          "es": "Nunca decidas con un dato que no has comprobado.",
+          "en": "Never decide with data you have not checked."
+        }
+      }
+    },
+    {
+      "id": "t-battery",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Una versión a batería gasta 0,5 mA de promedio con 1000 mAh. ¿Cuánto dura, en teoría?",
+        "en": "A battery version averages 0.5 mA with 1000 mAh. How long does it last, in theory?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "20 días",
+            "en": "20 days"
+          },
+          {
+            "es": "83 días",
+            "en": "83 days"
+          },
+          {
+            "es": "500 días",
+            "en": "500 days"
+          },
+          {
+            "es": "2 días",
+            "en": "2 days"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "1000 / 0,5 = 2000 horas, unos 83 días.",
+          "en": "1000 / 0.5 = 2000 hours, about 83 days."
+        }
+      }
+    },
+    {
+      "id": "t-last",
+      "kind": "challenge",
+      "title": {
+        "es": "El último registro",
+        "en": "The last register"
+      },
+      "narration": {
+        "es": "Apaga la alarma (bit 7) y enciende HEAT (bit 0) en 0xA2. El termostato vuelve a la vida.",
+        "en": "Turn off the alarm (bit 7) and turn on HEAT (bit 0) in 0xA2. The thermostat comes back to life."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 162,
+        "target": 35,
+        "hint": {
+          "es": "&= ~0x80 y |= 0x01.",
+          "en": "&= ~0x80 and |= 0x01."
+        },
+        "leds": true
+      }
+    }
+  ]
+}

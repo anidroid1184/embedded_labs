@@ -1,0 +1,190 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000039",
+  "slug": "test-firmware-structure",
+  "kind": "test",
+  "status": "published",
+  "minutes": 4,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "Cinco golpes: estados, búferes y tareas.",
+    "en": "Five blows: states, buffers and tasks."
+  },
+  "steps": [
+    {
+      "id": "t-patterns",
+      "kind": "match",
+      "title": {
+        "es": "Problema y patrón",
+        "en": "Problem and pattern"
+      },
+      "narration": {
+        "es": "Une cada problema con lo que lo resuelve.",
+        "en": "Match each problem with what solves it."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Llegan bytes mientras estás ocupado",
+              "en": "Bytes arrive while you are busy"
+            },
+            "right": {
+              "es": "Búfer circular",
+              "en": "Ring buffer"
+            }
+          },
+          {
+            "left": {
+              "es": "El aparato pasa por etapas",
+              "en": "The device goes through stages"
+            },
+            "right": {
+              "es": "Máquina de estados",
+              "en": "State machine"
+            }
+          },
+          {
+            "left": {
+              "es": "El programa se cuelga en el campo",
+              "en": "The program hangs in the field"
+            },
+            "right": "Watchdog"
+          },
+          {
+            "left": {
+              "es": "El sensor no contesta",
+              "en": "The sensor does not answer"
+            },
+            "right": {
+              "es": "Tiempo límite",
+              "en": "Timeout"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-wrap",
+      "kind": "challenge",
+      "title": {
+        "es": "Da la vuelta",
+        "en": "Wrap around"
+      },
+      "narration": {
+        "es": "El búfer tiene 32 posiciones y calculas (31 + 1) & máscara. Escribe la máscara.",
+        "en": "The buffer has 32 slots and you compute (31 + 1) & mask. Write the mask."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 31,
+        "hint": {
+          "es": "Tamaño − 1: cinco unos.",
+          "en": "Size − 1: five ones."
+        }
+      }
+    },
+    {
+      "id": "t-size",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué tamaño NO sirve con el truco de la máscara?",
+        "en": "Which size does NOT work with the mask trick?"
+      },
+      "quiz": {
+        "choices": [
+          "8",
+          "24",
+          "64",
+          "128"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "24 no es una potencia de 2: 23 es 10111, y ese hueco se salta posiciones.",
+          "en": "24 is not a power of two: 23 is 10111, and that gap skips slots."
+        }
+      }
+    },
+    {
+      "id": "t-loop",
+      "kind": "order",
+      "title": {
+        "es": "Ordena el bucle",
+        "en": "Order the loop"
+      },
+      "narration": {
+        "es": "Ordena una vuelta del programa principal, del dato a la señal de vida.",
+        "en": "Order one pass of the main program, from data to sign of life."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Leer las entradas",
+            "en": "Read the inputs"
+          },
+          {
+            "es": "Decidir el nuevo estado",
+            "en": "Decide the new state"
+          },
+          {
+            "es": "Escribir las salidas",
+            "en": "Write the outputs"
+          },
+          {
+            "es": "Recargar el watchdog",
+            "en": "Reload the watchdog"
+          }
+        ],
+        "explanation": {
+          "es": "Leer, decidir, actuar, y solo al final decir que todo va bien.",
+          "en": "Read, decide, act, and only then report that all is well."
+        }
+      }
+    },
+    {
+      "id": "t-isr",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "La ISR de la UART debe…",
+        "en": "The UART ISR should…"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "procesar el mensaje completo",
+            "en": "process the whole message"
+          },
+          {
+            "es": "esperar el siguiente byte",
+            "en": "wait for the next byte"
+          },
+          {
+            "es": "guardar el byte en el búfer y salir",
+            "en": "store the byte in the buffer and leave"
+          },
+          {
+            "es": "imprimir el byte",
+            "en": "print the byte"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Lo mínimo dentro, el trabajo fuera.",
+          "en": "The minimum inside, the work outside."
+        }
+      }
+    }
+  ]
+}

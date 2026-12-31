@@ -6,8 +6,8 @@
   "status": "published",
   "minutes": 4,
   "title": {
-    "es": "Prueba de la unidad",
-    "en": "Unit test"
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
   },
   "summary": {
     "es": "Cinco retos sobre operadores, máscaras y desplazamientos.",

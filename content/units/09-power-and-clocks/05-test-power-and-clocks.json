@@ -1,0 +1,165 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000049",
+  "slug": "test-power-and-clocks",
+  "kind": "test",
+  "status": "published",
+  "minutes": 4,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "Cinco golpes: relojes, sueño y DMA.",
+    "en": "Five blows: clocks, sleep and DMA."
+  },
+  "steps": [
+    {
+      "id": "t-pll",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Cristal de 8 MHz y PLL × 6. ¿A qué frecuencia va el procesador?",
+        "en": "8 MHz crystal and PLL × 6. What frequency does the processor run at?"
+      },
+      "quiz": {
+        "choices": [
+          "14 MHz",
+          "1,33 MHz",
+          "64 MHz",
+          "48 MHz"
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "8 × 6 = 48.",
+          "en": "8 × 6 = 48."
+        }
+      }
+    },
+    {
+      "id": "t-clock",
+      "kind": "challenge",
+      "title": {
+        "es": "Apaga lo que no usas",
+        "en": "Turn off what you do not use"
+      },
+      "narration": {
+        "es": "CLOCK_EN vale 0x4D. Apaga el SPI (bit 2) y deja lo demás.",
+        "en": "CLOCK_EN holds 0x4D. Turn off the SPI (bit 2) and leave the rest."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 77,
+        "target": 73,
+        "hint": {
+          "es": "CLOCK_EN &= ~(1 << 2).",
+          "en": "CLOCK_EN &= ~(1 << 2)."
+        }
+      }
+    },
+    {
+      "id": "t-who",
+      "kind": "match",
+      "title": {
+        "es": "¿Quién se encarga?",
+        "en": "Who takes care of it?"
+      },
+      "narration": {
+        "es": "Une cada trabajo con la pieza que lo hace.",
+        "en": "Match each job with the part that does it."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Copiar 1 KB sin el procesador",
+              "en": "Copy 1 KB without the processor"
+            },
+            "right": "DMA"
+          },
+          {
+            "left": {
+              "es": "Multiplicar la frecuencia",
+              "en": "Multiply the frequency"
+            },
+            "right": "PLL"
+          },
+          {
+            "left": {
+              "es": "Despertar al chip dormido",
+              "en": "Wake up the sleeping chip"
+            },
+            "right": {
+              "es": "Interrupción",
+              "en": "Interrupt"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-average",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Gasta 20 mA el 10 % del tiempo y casi nada el resto. ¿Cuál es el promedio?",
+        "en": "It draws 20 mA 10% of the time and almost nothing otherwise. What is the average?"
+      },
+      "quiz": {
+        "choices": [
+          "20 mA",
+          "0,2 mA",
+          "2 mA",
+          "10 mA"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "20 × 0,1 = 2 mA.",
+          "en": "20 × 0.1 = 2 mA."
+        }
+      }
+    },
+    {
+      "id": "t-cycle",
+      "kind": "order",
+      "title": {
+        "es": "Ordena el ciclo",
+        "en": "Order the cycle"
+      },
+      "narration": {
+        "es": "Ordena el ciclo de un sensor a batería.",
+        "en": "Order the cycle of a battery sensor."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "El temporizador lo despierta",
+            "en": "The timer wakes it up"
+          },
+          {
+            "es": "Encender y leer el sensor",
+            "en": "Power up and read the sensor"
+          },
+          {
+            "es": "Enviar el dato",
+            "en": "Send the data"
+          },
+          {
+            "es": "Volver a dormir",
+            "en": "Go back to sleep"
+          }
+        ],
+        "explanation": {
+          "es": "Despertar, trabajar rápido y dormir cuanto antes.",
+          "en": "Wake up, work fast and sleep as soon as possible."
+        }
+      }
+    }
+  ]
+}

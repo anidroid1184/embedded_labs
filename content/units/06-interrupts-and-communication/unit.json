@@ -8,5 +8,9 @@
   "summary": {
     "es": "Reaccionar al instante y hablar con otros chips.",
     "en": "React instantly and talk to other chips."
+  },
+  "boss": {
+    "es": "Ruido en la Línea",
+    "en": "Line Noise"
   }
 }

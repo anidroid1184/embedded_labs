@@ -139,6 +139,43 @@
       }
     },
     {
+      "id": "bus-match",
+      "kind": "match",
+      "title": {
+        "es": "Elige el bus",
+        "en": "Choose the bus"
+      },
+      "narration": {
+        "es": "Une cada caso con el bus que mejor encaja.",
+        "en": "Match each case with the bus that fits best."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Pantalla a color, muy rápida",
+              "en": "Fast color display"
+            },
+            "right": "SPI"
+          },
+          {
+            "left": {
+              "es": "Cuatro sensores con dos cables",
+              "en": "Four sensors on two wires"
+            },
+            "right": "I2C"
+          },
+          {
+            "left": {
+              "es": "Mensajes al computador",
+              "en": "Messages to the computer"
+            },
+            "right": "UART"
+          }
+        ]
+      }
+    },
+    {
       "id": "i2c-quiz",
       "kind": "quiz",
       "title": {

@@ -8,5 +8,9 @@
   "summary": {
     "es": "Salidas, entradas, temporizadores, PWM y lectura analógica.",
     "en": "Outputs, inputs, timers, PWM and analog reading."
+  },
+  "boss": {
+    "es": "Rebote",
+    "en": "Bounce"
   }
 }

@@ -143,6 +143,50 @@
       }
     },
     {
+      "id": "step-match",
+      "kind": "match",
+      "title": {
+        "es": "¿Qué operador es?",
+        "en": "Which operator is it?"
+      },
+      "narration": {
+        "es": "Une cada operador con lo que hace.",
+        "en": "Match each operator with what it does."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "&",
+            "right": {
+              "es": "Conserva o borra",
+              "en": "Keeps or clears"
+            }
+          },
+          {
+            "left": "|",
+            "right": {
+              "es": "Enciende",
+              "en": "Sets"
+            }
+          },
+          {
+            "left": "^",
+            "right": {
+              "es": "Invierte algunos bits",
+              "en": "Flips some bits"
+            }
+          },
+          {
+            "left": "~",
+            "right": {
+              "es": "Invierte todos",
+              "en": "Flips all of them"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "step-check",
       "kind": "quiz",
       "title": {

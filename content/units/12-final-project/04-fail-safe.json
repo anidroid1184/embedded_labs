@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000063",
+  "slug": "fail-safe",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Fallar de forma segura",
+    "en": "Fail safely"
+  },
+  "summary": {
+    "es": "Qué hacer cuando el sensor miente o desaparece.",
+    "en": "What to do when the sensor lies or disappears."
+  },
+  "steps": [
+    {
+      "id": "safe-state",
+      "kind": "concept",
+      "title": {
+        "es": "El estado seguro",
+        "en": "The safe state"
+      },
+      "narration": {
+        "es": "Pregúntate siempre: si esto falla, ¿qué es lo menos peligroso? En un calefactor es apagarse. Si el sensor no responde o da un valor imposible, apaga y avisa.",
+        "en": "Always ask: if this fails, what is the least dangerous outcome? For a heater it is turning off. If the sensor does not answer or gives an impossible value, turn off and raise an alarm."
+      },
+      "code": {
+        "language": "c",
+        "source": "if (sensor_read(&temp) != OK || temp < -4000 || temp > 8500) {\n    heater_set(false);\n    status |= ALARM;\n    return;\n}"
+      }
+    },
+    {
+      "id": "alarm-state",
+      "kind": "challenge",
+      "title": {
+        "es": "Entra en estado seguro",
+        "en": "Enter the safe state"
+      },
+      "narration": {
+        "es": "status vale 0x23. Enciende ALARM (bit 7), apaga HEAT (bit 0) y no toques lo demás.",
+        "en": "status holds 0x23. Turn on ALARM (bit 7), turn off HEAT (bit 0) and leave the rest."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 35,
+        "target": 162,
+        "hint": {
+          "es": "|= 0x80 y &= ~0x01.",
+          "en": "|= 0x80 and &= ~0x01."
+        },
+        "leds": true
+      }
+    },
+    {
+      "id": "hardware-backup",
+      "kind": "concept",
+      "title": {
+        "es": "El software no basta",
+        "en": "Software is not enough"
+      },
+      "narration": {
+        "es": "Un relé puede quedarse pegado y un programa puede fallar. Los aparatos que calientan llevan además un fusible térmico, que corta la corriente sin preguntarle a nadie.",
+        "en": "A relay can get stuck and a program can fail. Devices that heat also carry a thermal fuse, which cuts the power without asking anyone."
+      },
+      "tip": {
+        "es": "Si construyes algo conectado a la red eléctrica, usa módulos certificados y pide ayuda a alguien con experiencia.",
+        "en": "If you build something connected to mains power, use certified modules and get help from someone experienced."
+      }
+    },
+    {
+      "id": "safe-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "El sensor devuelve −127 °C de repente. ¿Qué debe hacer el termostato?",
+        "en": "The sensor suddenly returns −127 °C. What should the thermostat do?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Apagar el calefactor y dar la alarma",
+            "en": "Turn the heater off and raise the alarm"
+          },
+          {
+            "es": "Encender el calefactor al máximo",
+            "en": "Turn the heater to maximum"
+          },
+          {
+            "es": "Guardar el valor en Flash",
+            "en": "Save the value to Flash"
+          },
+          {
+            "es": "Ignorarlo y seguir calentando",
+            "en": "Ignore it and keep heating"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "Es un valor imposible en una casa: es el sensor el que falla, no el clima.",
+          "en": "It is impossible inside a house: the sensor is failing, not the weather."
+        }
+      }
+    }
+  ]
+}

@@ -8,5 +8,9 @@
   "summary": {
     "es": "Qué guarda un microcontrolador por dentro y cómo se escribe.",
     "en": "What a microcontroller stores inside, and how we write it down."
+  },
+  "boss": {
+    "es": "Desbordamiento",
+    "en": "Overflow"
   }
 }

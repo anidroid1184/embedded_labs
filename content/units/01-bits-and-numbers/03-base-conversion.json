@@ -160,6 +160,38 @@
       }
     },
     {
+      "id": "match-values",
+      "kind": "match",
+      "title": {
+        "es": "Tres disfraces",
+        "en": "Three disguises"
+      },
+      "narration": {
+        "es": "Une cada número binario con su valor decimal.",
+        "en": "Match each binary number with its decimal value."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "0001 0000",
+            "right": "16"
+          },
+          {
+            "left": "0010 0001",
+            "right": "33"
+          },
+          {
+            "left": "0000 1111",
+            "right": "15"
+          },
+          {
+            "left": "0110 0000",
+            "right": "96"
+          }
+        ]
+      }
+    },
+    {
       "id": "hex-3c",
       "kind": "quiz",
       "title": {

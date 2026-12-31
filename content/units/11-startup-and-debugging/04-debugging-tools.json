@@ -1,0 +1,161 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000058",
+  "slug": "debugging-tools",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Herramientas para cazar errores",
+    "en": "Bug-hunting tools"
+  },
+  "summary": {
+    "es": "Cuándo usar cada una y un método que siempre sirve.",
+    "en": "When to use each one, and a method that always works."
+  },
+  "steps": [
+    {
+      "id": "which-tool",
+      "kind": "match",
+      "title": {
+        "es": "Elige la herramienta",
+        "en": "Choose the tool"
+      },
+      "narration": {
+        "es": "Une cada duda con la herramienta que la responde.",
+        "en": "Match each question with the tool that answers it."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "¿Qué valor tiene esta variable aquí?",
+              "en": "What value does this variable hold here?"
+            },
+            "right": "Breakpoint"
+          },
+          {
+            "left": {
+              "es": "¿Quién está cambiando esta variable?",
+              "en": "Who is changing this variable?"
+            },
+            "right": "Watchpoint"
+          },
+          {
+            "left": {
+              "es": "¿Qué bytes viajan por el bus SPI?",
+              "en": "Which bytes travel on the SPI bus?"
+            },
+            "right": {
+              "es": "Analizador lógico",
+              "en": "Logic analyzer"
+            }
+          },
+          {
+            "left": {
+              "es": "¿El voltaje cae cuando arranca el motor?",
+              "en": "Does the voltage drop when the motor starts?"
+            },
+            "right": {
+              "es": "Osciloscopio",
+              "en": "Oscilloscope"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pin-toggle",
+      "kind": "concept",
+      "title": {
+        "es": "Un pin es un cronómetro",
+        "en": "A pin is a stopwatch"
+      },
+      "narration": {
+        "es": "Sube un pin al entrar a una función y bájalo al salir. En el osciloscopio ves cuánto dura y cada cuánto corre, sin alterar casi nada. Un printf puede tardar milisegundos y esconder el error.",
+        "en": "Raise a pin when entering a function and lower it when leaving. The oscilloscope shows how long it takes and how often it runs, with almost no disturbance. A printf can take milliseconds and hide the bug."
+      },
+      "code": {
+        "language": "c",
+        "source": "DEBUG_PIN_HIGH();\nprocess_packet();\nDEBUG_PIN_LOW();"
+      }
+    },
+    {
+      "id": "method",
+      "kind": "order",
+      "title": {
+        "es": "Un método que sirve",
+        "en": "A method that works"
+      },
+      "narration": {
+        "es": "Ordena los pasos para cazar un error.",
+        "en": "Order the steps to hunt a bug."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Lograr que falle siempre",
+            "en": "Make it fail every time"
+          },
+          {
+            "es": "Plantear una sola hipótesis",
+            "en": "Form a single hypothesis"
+          },
+          {
+            "es": "Hacer una prueba que pueda desmentirla",
+            "en": "Run a test that could disprove it"
+          },
+          {
+            "es": "Corregir la causa",
+            "en": "Fix the cause"
+          },
+          {
+            "es": "Comprobar que ya no falla",
+            "en": "Check that it no longer fails"
+          }
+        ],
+        "explanation": {
+          "es": "Si no puedes repetir el fallo, tampoco sabrás si lo arreglaste.",
+          "en": "If you cannot repeat the failure, you will not know whether you fixed it."
+        }
+      }
+    },
+    {
+      "id": "heisen",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "El error desaparece al agregar un printf. ¿Qué sospechas?",
+        "en": "The bug goes away when you add a printf. What do you suspect?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Que printf lo arregló",
+            "en": "printf fixed it"
+          },
+          {
+            "es": "Un problema de tiempos o una carrera",
+            "en": "A timing problem or a race"
+          },
+          {
+            "es": "Que el chip está dañado",
+            "en": "The chip is damaged"
+          },
+          {
+            "es": "Que falta Flash",
+            "en": "There is not enough Flash"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "El printf cambió los tiempos. El error sigue ahí, esperando.",
+          "en": "The printf changed the timing. The bug is still there, waiting."
+        }
+      }
+    }
+  ]
+}

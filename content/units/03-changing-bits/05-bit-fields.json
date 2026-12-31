@@ -125,6 +125,30 @@
       }
     },
     {
+      "id": "rmw-order",
+      "kind": "order",
+      "title": {
+        "es": "Leer, modificar, escribir",
+        "en": "Read, modify, write"
+      },
+      "narration": {
+        "es": "Ordena el cambio de MODE usando una variable, con una sola escritura al registro.",
+        "en": "Order the change to MODE using a variable, with a single write to the register."
+      },
+      "order": {
+        "lines": [
+          "uint32_t v = reg;",
+          "v &= ~(0x3U << 4);",
+          "v |= (0x1U << 4);",
+          "reg = v;"
+        ],
+        "explanation": {
+          "es": "El hardware solo ve el valor final, nunca el intermedio.",
+          "en": "The hardware only sees the final value, never the one in between."
+        }
+      }
+    },
+    {
       "id": "field-mask",
       "kind": "quiz",
       "title": {

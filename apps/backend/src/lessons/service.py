@@ -3,7 +3,7 @@ from sqlmodel import select
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from src.i18n import Locale, localize
-from src.lessons.constants import PUBLISHED
+from src.lessons.constants import GRADED_KINDS, PUBLISHED
 from src.lessons.exceptions import LessonNotFound
 from src.lessons.models import Lesson, Unit
 from src.lessons.schemas import LessonDetail, LessonSummary, UnitOut, step_payload
@@ -33,9 +33,12 @@ async def get_course(db: AsyncSession, language: Locale) -> list[UnitOut]:
             slug=unit.slug,
             title=localize(unit.title, language),
             summary=localize(unit.summary, language),
+            boss=localize(unit.boss, language),
             lessons=[
                 LessonSummary(
-                    **_base_fields(lesson, language), step_ids=[step.id for step in lesson.steps]
+                    **_base_fields(lesson, language),
+                    step_ids=[step.id for step in lesson.steps],
+                    graded_ids=[step.id for step in lesson.steps if step.kind in GRADED_KINDS],
                 )
                 for lesson in unit.lessons
                 if lesson.status == PUBLISHED

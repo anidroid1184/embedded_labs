@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000038",
+  "slug": "timeouts-and-watchdog",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Tiempos límite y watchdog",
+    "en": "Timeouts and the watchdog"
+  },
+  "summary": {
+    "es": "Que un cable suelto no congele el aparato para siempre.",
+    "en": "Keep a loose wire from freezing the device forever."
+  },
+  "steps": [
+    {
+      "id": "timeout",
+      "kind": "concept",
+      "title": {
+        "es": "Toda espera lleva un límite",
+        "en": "Every wait needs a limit"
+      },
+      "narration": {
+        "es": "Si el sensor se desconecta, un while que espera su respuesta nunca termina. Con un límite de tiempo devuelves un error y el resto sigue funcionando.",
+        "en": "If the sensor is unplugged, a while waiting for its answer never ends. With a time limit you return an error and the rest keeps working."
+      },
+      "code": {
+        "language": "c",
+        "source": "uint32_t start = millis();\nwhile (!(STATUS & READY)) {\n    if (millis() - start > 10) return ERR_TIMEOUT;\n}\nreturn OK;"
+      }
+    },
+    {
+      "id": "watchdog",
+      "kind": "concept",
+      "title": {
+        "es": "El perro guardián",
+        "en": "The watchdog"
+      },
+      "narration": {
+        "es": "Es un temporizador que reinicia el chip si llega a cero. Tu programa lo recarga con frecuencia para decir «sigo vivo». Si se cuelga, nadie lo recarga y el aparato se recupera solo.",
+        "en": "It is a timer that resets the chip when it reaches zero. Your program reloads it often to say \"still alive\". If it hangs, nobody reloads it and the device recovers by itself."
+      },
+      "tip": {
+        "es": "No lo recargues dentro de una interrupción: seguiría corriendo aunque el programa principal esté colgado.",
+        "en": "Do not reload it inside an interrupt: it would keep running even with the main program stuck."
+      }
+    },
+    {
+      "id": "reset-cause",
+      "kind": "challenge",
+      "title": {
+        "es": "¿Por qué se reinició?",
+        "en": "Why did it reset?"
+      },
+      "narration": {
+        "es": "RESET_FLAGS guarda la causa: el bit 0 es encendido, el 2 es el pin de reset y el 5 es el watchdog. Escribe el valor que verías tras un reinicio solo por watchdog.",
+        "en": "RESET_FLAGS stores the cause: bit 0 is power-on, bit 2 is the reset pin and bit 5 is the watchdog. Write the value you would see after a watchdog-only reset."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 32,
+        "hint": {
+          "es": "Solo el bit 5: 1 << 5.",
+          "en": "Only bit 5: 1 << 5."
+        }
+      }
+    },
+    {
+      "id": "wdt-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Dónde conviene recargar el watchdog?",
+        "en": "Where should you reload the watchdog?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "En la ISR de un temporizador",
+            "en": "In a timer ISR"
+          },
+          {
+            "es": "Solo al arrancar",
+            "en": "Only at start-up"
+          },
+          {
+            "es": "Dentro de cada delay",
+            "en": "Inside every delay"
+          },
+          {
+            "es": "En el bucle principal, cuando todo salió bien",
+            "en": "In the main loop, once everything went well"
+          }
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "Así demuestra que el programa completo sigue avanzando.",
+          "en": "That proves the whole program is still moving."
+        }
+      }
+    }
+  ]
+}

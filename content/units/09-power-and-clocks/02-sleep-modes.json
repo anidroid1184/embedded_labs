@@ -1,0 +1,170 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000046",
+  "slug": "sleep-modes",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Dormir para ahorrar",
+    "en": "Sleep to save"
+  },
+  "summary": {
+    "es": "Modos de bajo consumo y cómo despertar.",
+    "en": "Low-power modes and how to wake up."
+  },
+  "steps": [
+    {
+      "id": "why-sleep",
+      "kind": "concept",
+      "title": {
+        "es": "Un bucle vacío gasta igual",
+        "en": "An empty loop costs the same"
+      },
+      "narration": {
+        "es": "while(1) mantiene el procesador al máximo sin hacer nada útil. Si no hay trabajo, detenlo: una interrupción lo despierta en microsegundos.",
+        "en": "while(1) keeps the processor at full speed doing nothing useful. If there is no work, stop it: an interrupt wakes it in microseconds."
+      },
+      "code": {
+        "language": "c",
+        "source": "while (1) {\n    if (work_pending()) do_work();\n    else __WFI();   // wait for interrupt\n}"
+      }
+    },
+    {
+      "id": "modes",
+      "kind": "concept",
+      "title": {
+        "es": "Cuanto más hondo, más tarda",
+        "en": "The deeper, the slower"
+      },
+      "narration": {
+        "es": "Los números cambian con cada chip, pero la escalera es siempre la misma: lo que apagas ahorra corriente y hay que volver a encenderlo.",
+        "en": "The numbers change with each chip, but the ladder is always the same: what you turn off saves current and must be turned on again."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Modo",
+            "en": "Mode"
+          },
+          {
+            "es": "Sigue vivo",
+            "en": "Still alive"
+          },
+          {
+            "es": "Orden de magnitud",
+            "en": "Order of magnitude"
+          }
+        ],
+        "rows": [
+          [
+            "Run",
+            {
+              "es": "todo",
+              "en": "everything"
+            },
+            "10 mA"
+          ],
+          [
+            "Sleep",
+            {
+              "es": "periféricos y RAM",
+              "en": "peripherals and RAM"
+            },
+            "1 mA"
+          ],
+          [
+            "Stop",
+            {
+              "es": "RAM",
+              "en": "RAM"
+            },
+            "10 µA"
+          ],
+          [
+            "Standby",
+            {
+              "es": "casi nada",
+              "en": "almost nothing"
+            },
+            "1 µA"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "choose-mode",
+      "kind": "match",
+      "title": {
+        "es": "Elige el modo",
+        "en": "Choose the mode"
+      },
+      "narration": {
+        "es": "Une cada situación con el modo que más ahorra sin fallar.",
+        "en": "Match each situation with the mode that saves the most and still works."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Esperar el próximo byte de la UART",
+              "en": "Wait for the next UART byte"
+            },
+            "right": "Sleep"
+          },
+          {
+            "left": {
+              "es": "Medir cada 10 s y recordar los datos en RAM",
+              "en": "Measure every 10 s and keep data in RAM"
+            },
+            "right": "Stop"
+          },
+          {
+            "left": {
+              "es": "Apagado hasta pulsar el botón, sin recordar nada",
+              "en": "Off until the button is pressed, remembering nothing"
+            },
+            "right": "Standby"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sleep-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Al despertar de Standby, ¿qué suele pasar?",
+        "en": "What usually happens on waking from Standby?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Sigue en la línea siguiente",
+            "en": "It continues on the next line"
+          },
+          {
+            "es": "Nada, no se puede despertar",
+            "en": "Nothing, it cannot wake up"
+          },
+          {
+            "es": "La RAM aparece intacta",
+            "en": "The RAM is intact"
+          },
+          {
+            "es": "El programa arranca desde el principio",
+            "en": "The program starts from the beginning"
+          }
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "La RAM se perdió, así que es casi como un reinicio.",
+          "en": "The RAM is gone, so it is almost like a reset."
+        }
+      }
+    }
+  ]
+}

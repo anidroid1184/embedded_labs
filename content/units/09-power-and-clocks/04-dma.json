@@ -1,0 +1,104 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000048",
+  "slug": "dma",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "DMA: que copie otro",
+    "en": "DMA: let someone else copy"
+  },
+  "summary": {
+    "es": "Mover datos sin ocupar al procesador.",
+    "en": "Move data without keeping the processor busy."
+  },
+  "steps": [
+    {
+      "id": "what-dma",
+      "kind": "concept",
+      "title": {
+        "es": "Un ayudante para copiar",
+        "en": "A helper that copies"
+      },
+      "narration": {
+        "es": "Enviar 1000 bytes por UART interrumpe al procesador 1000 veces. El DMA es un circuito que mueve datos entre memoria y periféricos por su cuenta y avisa una sola vez, al terminar.",
+        "en": "Sending 1000 bytes over UART interrupts the processor 1000 times. The DMA is a circuit that moves data between memory and peripherals on its own and reports only once, when it is done."
+      }
+    },
+    {
+      "id": "dma-config",
+      "kind": "concept",
+      "title": {
+        "es": "Cuatro preguntas",
+        "en": "Four questions"
+      },
+      "narration": {
+        "es": "Configurarlo es responder: de dónde, a dónde, cuántos y si cada dirección avanza. Al enviar por UART, el origen avanza por el arreglo y el destino se queda en el registro de datos.",
+        "en": "Setting it up means answering: from where, to where, how many, and whether each address moves on. When sending over UART, the source walks along the array and the destination stays on the data register."
+      },
+      "code": {
+        "language": "c",
+        "source": "DMA->SRC   = (uint32_t)message;\nDMA->DST   = (uint32_t)&UART->DATA;\nDMA->COUNT = length;\nDMA->CTRL  = SRC_INC | IRQ_DONE | ENABLE;"
+      }
+    },
+    {
+      "id": "dma-ctrl",
+      "kind": "challenge",
+      "title": {
+        "es": "Configura el control",
+        "en": "Set up the control register"
+      },
+      "narration": {
+        "es": "ENABLE es el bit 0, IRQ_DONE el 1, SRC_INC el 4 y DST_INC el 5. Prepara un envío de un arreglo a la UART, con aviso al terminar.",
+        "en": "ENABLE is bit 0, IRQ_DONE bit 1, SRC_INC bit 4 and DST_INC bit 5. Prepare a transfer from an array to the UART, with a notice at the end."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 19,
+        "hint": {
+          "es": "El destino es siempre el mismo registro: DST_INC queda en 0.",
+          "en": "The destination is always the same register: DST_INC stays 0."
+        }
+      }
+    },
+    {
+      "id": "dma-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "El arreglo es una variable local y la función termina antes que el DMA. ¿Qué puede pasar?",
+        "en": "The array is a local variable and the function ends before the DMA does. What can happen?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Se envían datos que ya pisó otra función",
+            "en": "Data already overwritten by another function is sent"
+          },
+          {
+            "es": "El DMA se detiene solo",
+            "en": "The DMA stops by itself"
+          },
+          {
+            "es": "El compilador lo corrige",
+            "en": "The compiler fixes it"
+          },
+          {
+            "es": "Nada, el DMA hizo una copia",
+            "en": "Nothing, the DMA made a copy"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "La pila se reutiliza. Usa un arreglo static o global mientras dure el envío.",
+          "en": "The stack is reused. Use a static or global array for as long as the transfer lasts."
+        }
+      }
+    }
+  ]
+}

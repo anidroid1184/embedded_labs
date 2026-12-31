@@ -107,6 +107,38 @@
       }
     },
     {
+      "id": "match-results",
+      "kind": "match",
+      "title": {
+        "es": "Predice el resultado",
+        "en": "Predict the result"
+      },
+      "narration": {
+        "es": "x vale 6. Une cada expresión con su resultado.",
+        "en": "x is 6. Match each expression with its result."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "x & 2",
+            "right": "2"
+          },
+          {
+            "left": "x && 2",
+            "right": "1"
+          },
+          {
+            "left": "x | 1",
+            "right": "7"
+          },
+          {
+            "left": "x << 1",
+            "right": "12"
+          }
+        ]
+      }
+    },
+    {
       "id": "trap-quiz",
       "kind": "quiz",
       "title": {

@@ -1,0 +1,152 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000055",
+  "slug": "before-main",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Antes de main()",
+    "en": "Before main()"
+  },
+  "summary": {
+    "es": "Los primeros microsegundos de un Cortex-M.",
+    "en": "The first microseconds of a Cortex-M."
+  },
+  "steps": [
+    {
+      "id": "vector-table",
+      "kind": "concept",
+      "title": {
+        "es": "La tabla de vectores",
+        "en": "The vector table"
+      },
+      "narration": {
+        "es": "Al encender, un Cortex-M lee dos palabras al principio de la Flash: el valor inicial de la pila y la dirección de Reset_Handler. Después vienen las direcciones de cada interrupción.",
+        "en": "At power-on, a Cortex-M reads two words at the start of Flash: the initial stack value and the address of Reset_Handler. The addresses of every interrupt follow."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Desplazamiento",
+            "en": "Offset"
+          },
+          {
+            "es": "Contenido",
+            "en": "Contents"
+          }
+        ],
+        "rows": [
+          [
+            "0x00",
+            {
+              "es": "Pila inicial",
+              "en": "Initial stack"
+            }
+          ],
+          [
+            "0x04",
+            "Reset_Handler"
+          ],
+          [
+            "0x08",
+            "NMI_Handler"
+          ],
+          [
+            "0x0C",
+            "HardFault_Handler"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "boot-order",
+      "kind": "order",
+      "title": {
+        "es": "Ordena el arranque",
+        "en": "Order the start-up"
+      },
+      "narration": {
+        "es": "Ordena lo que ocurre desde que llega la energía.",
+        "en": "Order what happens from the moment power arrives."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Cargar la pila inicial",
+            "en": "Load the initial stack"
+          },
+          {
+            "es": "Saltar a Reset_Handler",
+            "en": "Jump to Reset_Handler"
+          },
+          {
+            "es": "Copiar .data y poner .bss en cero",
+            "en": "Copy .data and zero .bss"
+          },
+          {
+            "es": "Llamar a main()",
+            "en": "Call main()"
+          }
+        ],
+        "explanation": {
+          "es": "Por eso, al entrar en main(), tus variables globales ya tienen su valor.",
+          "en": "That is why your global variables already hold their values when main() starts."
+        }
+      }
+    },
+    {
+      "id": "bootloader",
+      "kind": "concept",
+      "title": {
+        "es": "El bootloader",
+        "en": "The bootloader"
+      },
+      "narration": {
+        "es": "Es un programa pequeño que corre primero, revisa si hay una versión nueva y salta a la aplicación. Permite actualizar sin programador, por UART, USB o radio.",
+        "en": "It is a small program that runs first, checks for a new version and jumps to the application. It allows updates without a programmer, over UART, USB or radio."
+      },
+      "tip": {
+        "es": "Un bootloader serio comprueba el CRC o la firma antes de saltar.",
+        "en": "A serious bootloader checks the CRC or signature before jumping."
+      }
+    },
+    {
+      "id": "boot-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Quitas el código que copia .data. ¿Qué falla?",
+        "en": "You remove the code that copies .data. What breaks?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Las constantes en Flash",
+            "en": "Constants in Flash"
+          },
+          {
+            "es": "Las variables locales",
+            "en": "Local variables"
+          },
+          {
+            "es": "La tabla de vectores",
+            "en": "The vector table"
+          },
+          {
+            "es": "Las variables globales con valor inicial",
+            "en": "Global variables with an initial value"
+          }
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "Su valor inicial vive en Flash y nadie lo llevó a la RAM.",
+          "en": "Their initial value lives in Flash and nobody brought it to RAM."
+        }
+      }
+    }
+  ]
+}

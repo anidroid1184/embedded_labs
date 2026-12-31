@@ -110,7 +110,9 @@
             "bit_op",
             "mask",
             "quiz",
-            "challenge"
+            "challenge",
+            "match",
+            "order"
           ]
         },
         "title": {
@@ -322,6 +324,58 @@
               "type": "boolean"
             }
           }
+        },
+        "match": {
+          "type": "object",
+          "required": [
+            "pairs"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "pairs": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "required": [
+                  "left",
+                  "right"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "left": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "right": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "order": {
+          "type": "object",
+          "required": [
+            "lines",
+            "explanation"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "lines": {
+              "type": "array",
+              "description": "In the right order. The app shuffles them.",
+              "minItems": 3,
+              "maxItems": 7,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "explanation": {
+              "$ref": "#/$defs/localized"
+            }
+          }
         }
       },
       "allOf": [
@@ -378,6 +432,34 @@
           "then": {
             "required": [
               "challenge"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "match"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "match"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "order"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "order"
             ]
           }
         }

@@ -1,0 +1,132 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000056",
+  "slug": "memory-map-file",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "¿En qué se fue la memoria?",
+    "en": "Where did the memory go?"
+  },
+  "summary": {
+    "es": "Leer el resultado del enlazador antes de quedarte sin espacio.",
+    "en": "Read the linker's output before you run out of space."
+  },
+  "steps": [
+    {
+      "id": "size",
+      "kind": "concept",
+      "title": {
+        "es": "text, data y bss",
+        "en": "text, data and bss"
+      },
+      "narration": {
+        "es": "La herramienta size resume el programa en tres números. La Flash usada es text + data. La RAM fija es data + bss, y lo que sobra queda para la pila.",
+        "en": "The size tool sums up the program in three numbers. Flash used is text + data. Fixed RAM is data + bss, and what is left goes to the stack."
+      },
+      "code": {
+        "language": "c",
+        "source": "$ arm-none-eabi-size firmware.elf\n   text    data     bss\n  12400     200    3000"
+      }
+    },
+    {
+      "id": "flash-used",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Con esos números, ¿cuánta Flash se usa?",
+        "en": "With those numbers, how much Flash is used?"
+      },
+      "quiz": {
+        "choices": [
+          "12 400",
+          "12 600",
+          "15 600",
+          "3 200"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "12 400 + 200: los valores iniciales de .data también se guardan en Flash.",
+          "en": "12,400 + 200: the initial values of .data are stored in Flash too."
+        }
+      }
+    },
+    {
+      "id": "section-match",
+      "kind": "match",
+      "title": {
+        "es": "¿Dónde cae?",
+        "en": "Where does it land?"
+      },
+      "narration": {
+        "es": "Une cada línea con su sección.",
+        "en": "Match each line with its section."
+      },
+      "tip": {
+        "es": "Son variables globales, fuera de cualquier función.",
+        "en": "These are global variables, outside any function."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "static char buf[256];",
+            "right": ".bss"
+          },
+          {
+            "left": "int speed = 9600;",
+            "right": ".data"
+          },
+          {
+            "left": "const char msg[] = \"Hi\";",
+            "right": ".rodata"
+          },
+          {
+            "left": "void loop(void) { }",
+            "right": ".text"
+          }
+        ]
+      }
+    },
+    {
+      "id": "map",
+      "kind": "concept",
+      "title": {
+        "es": "El archivo .map",
+        "en": "The .map file"
+      },
+      "narration": {
+        "es": "Lista cada función y variable con su tamaño. Búscalo cuando algo crezca de repente: a menudo un printf con decimales trae varios kilobytes consigo.",
+        "en": "It lists every function and variable with its size. Look at it when something suddenly grows: a printf with decimals often drags in several kilobytes."
+      }
+    },
+    {
+      "id": "ram-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "El chip tiene 4096 bytes de RAM y data + bss suman 3200. ¿Cuánto queda para la pila, sin usar heap?",
+        "en": "The chip has 4096 bytes of RAM and data + bss add up to 3200. How much is left for the stack, with no heap?"
+      },
+      "quiz": {
+        "choices": [
+          "896",
+          "3200",
+          "4096",
+          "1096"
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "4096 − 3200 = 896. Una función con un arreglo local de 1 KB lo desborda.",
+          "en": "4096 − 3200 = 896. One function with a 1 KB local array overflows it."
+        }
+      }
+    }
+  ]
+}

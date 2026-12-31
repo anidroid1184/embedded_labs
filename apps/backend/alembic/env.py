@@ -4,6 +4,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 from sqlmodel import SQLModel
 
 from alembic import context
+from src.arcade import models as _arcade  # noqa: F401
 from src.config import get_settings
 
 # Importing the models registers their tables in SQLModel.metadata

@@ -79,6 +79,46 @@
       }
     },
     {
+      "id": "irq-order",
+      "kind": "order",
+      "title": {
+        "es": "Suena el timbre",
+        "en": "The doorbell rings"
+      },
+      "narration": {
+        "es": "Ordena lo que pasa cuando llega una interrupción.",
+        "en": "Order what happens when an interrupt arrives."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "El programa principal corre",
+            "en": "The main program is running"
+          },
+          {
+            "es": "El procesador guarda sus registros",
+            "en": "The processor saves its registers"
+          },
+          {
+            "es": "Corre la ISR",
+            "en": "The ISR runs"
+          },
+          {
+            "es": "El procesador recupera los registros",
+            "en": "The processor restores the registers"
+          },
+          {
+            "es": "El programa sigue donde iba",
+            "en": "The program continues where it was"
+          }
+        ],
+        "explanation": {
+          "es": "El programa principal ni se entera, salvo por lo que la ISR le dejó.",
+          "en": "The main program does not notice, except for what the ISR left behind."
+        }
+      }
+    },
+    {
       "id": "isr-quiz",
       "kind": "quiz",
       "title": {

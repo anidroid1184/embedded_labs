@@ -1,0 +1,120 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000037",
+  "slug": "cooperative-tasks",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Muchas tareas, un solo bucle",
+    "en": "Many tasks, one loop"
+  },
+  "summary": {
+    "es": "Un planificador pequeño que reparte el tiempo sin sistema operativo.",
+    "en": "A tiny scheduler that shares time without an operating system."
+  },
+  "steps": [
+    {
+      "id": "super-loop",
+      "kind": "concept",
+      "title": {
+        "es": "El superbucle",
+        "en": "The super loop"
+      },
+      "narration": {
+        "es": "Cada tarea es una función corta con su propio periodo. El bucle las recorre y ejecuta las que ya tocan. Funciona mientras ninguna se quede esperando.",
+        "en": "Each task is a short function with its own period. The loop walks through them and runs the ones that are due. It works as long as none of them sits waiting."
+      },
+      "code": {
+        "language": "c",
+        "source": "typedef struct {\n    void (*run)(void);\n    uint32_t period;\n    uint32_t last;\n} task_t;\n\nfor (int i = 0; i < TASKS; i++) {\n    if (millis() - tasks[i].last >= tasks[i].period) {\n        tasks[i].last += tasks[i].period;\n        tasks[i].run();\n    }\n}"
+      }
+    },
+    {
+      "id": "slowest-task",
+      "kind": "concept",
+      "title": {
+        "es": "La más lenta manda",
+        "en": "The slowest one rules"
+      },
+      "narration": {
+        "es": "Mientras una tarea corre, las demás esperan. Si imprimir tarda 40 ms, un botón que lees cada 5 ms se leerá tarde. Parte el trabajo largo en trozos.",
+        "en": "While one task runs, the others wait. If printing takes 40 ms, a button you read every 5 ms will be read late. Split long work into pieces."
+      }
+    },
+    {
+      "id": "periods",
+      "kind": "match",
+      "title": {
+        "es": "Dale un periodo a cada tarea",
+        "en": "Give each task a period"
+      },
+      "narration": {
+        "es": "Une cada tarea con un periodo razonable.",
+        "en": "Match each task with a reasonable period."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Leer un botón",
+              "en": "Read a button"
+            },
+            "right": "5 ms"
+          },
+          {
+            "left": {
+              "es": "Refrescar una pantalla",
+              "en": "Refresh a display"
+            },
+            "right": "50 ms"
+          },
+          {
+            "left": {
+              "es": "Medir la temperatura de un cuarto",
+              "en": "Measure room temperature"
+            },
+            "right": "2 s"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blocking-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Una tarea llama a delay_ms(1000). ¿Qué les pasa a las otras?",
+        "en": "A task calls delay_ms(1000). What happens to the others?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "No corren durante un segundo",
+            "en": "They do not run for one second"
+          },
+          {
+            "es": "Corren el doble de rápido",
+            "en": "They run twice as fast"
+          },
+          {
+            "es": "Nada, cada una tiene su tiempo",
+            "en": "Nothing, each has its own time"
+          },
+          {
+            "es": "Se reinician",
+            "en": "They restart"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "Es cooperativo: nadie puede quitarle el turno a una tarea.",
+          "en": "It is cooperative: nobody can take the turn away from a task."
+        }
+      }
+    }
+  ]
+}

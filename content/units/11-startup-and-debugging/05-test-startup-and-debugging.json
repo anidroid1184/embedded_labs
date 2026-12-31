@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000059",
+  "slug": "test-startup-and-debugging",
+  "kind": "test",
+  "status": "published",
+  "minutes": 4,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "Cinco golpes: arranque, memoria y fallos.",
+    "en": "Five blows: start-up, memory and faults."
+  },
+  "steps": [
+    {
+      "id": "t-boot",
+      "kind": "order",
+      "title": {
+        "es": "Del encendido a tu código",
+        "en": "From power-on to your code"
+      },
+      "narration": {
+        "es": "El chip tiene bootloader. Ordena el arranque.",
+        "en": "The chip has a bootloader. Order the start-up."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Corre el bootloader",
+            "en": "The bootloader runs"
+          },
+          {
+            "es": "Comprueba el CRC de la aplicación",
+            "en": "It checks the application's CRC"
+          },
+          {
+            "es": "Salta al Reset_Handler de la aplicación",
+            "en": "It jumps to the application's Reset_Handler"
+          },
+          "main()"
+        ],
+        "explanation": {
+          "es": "Si el CRC falla, se queda en el bootloader esperando una versión buena.",
+          "en": "If the CRC fails, it stays in the bootloader waiting for a good version."
+        }
+      }
+    },
+    {
+      "id": "t-ram",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "text = 9000, data = 500, bss = 1500. ¿Cuánta RAM fija usa?",
+        "en": "text = 9000, data = 500, bss = 1500. How much fixed RAM does it use?"
+      },
+      "quiz": {
+        "choices": [
+          "9500",
+          "1500",
+          "11000",
+          "2000"
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "data + bss = 2000.",
+          "en": "data + bss = 2000."
+        }
+      }
+    },
+    {
+      "id": "t-pc",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "En un HardFault, ¿qué registro guardado te dice dónde falló?",
+        "en": "In a HardFault, which saved register tells you where it failed?"
+      },
+      "quiz": {
+        "choices": [
+          "PC",
+          "R0",
+          "xPSR",
+          "R12"
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "El PC apunta a la instrucción del fallo, o muy cerca.",
+          "en": "PC points at the failing instruction, or very close to it."
+        }
+      }
+    },
+    {
+      "id": "t-tools",
+      "kind": "match",
+      "title": {
+        "es": "Herramienta y tarea",
+        "en": "Tool and task"
+      },
+      "narration": {
+        "es": "Une cada herramienta con lo que hace.",
+        "en": "Match each tool with what it does."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "size",
+            "right": {
+              "es": "Resume text, data y bss",
+              "en": "Sums up text, data and bss"
+            }
+          },
+          {
+            "left": "addr2line",
+            "right": {
+              "es": "Convierte una dirección en archivo y línea",
+              "en": "Turns an address into file and line"
+            }
+          },
+          {
+            "left": "Watchpoint",
+            "right": {
+              "es": "Se detiene cuando cambia un dato",
+              "en": "Stops when a value changes"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-vector",
+      "kind": "challenge",
+      "title": {
+        "es": "La tabla de vectores",
+        "en": "The vector table"
+      },
+      "narration": {
+        "es": "Cada entrada ocupa 4 bytes. HardFault es la número 3, contando desde 0. Escribe su desplazamiento.",
+        "en": "Each entry takes 4 bytes. HardFault is number 3, counting from 0. Write its offset."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 12,
+        "hint": {
+          "es": "3 × 4 = 12.",
+          "en": "3 × 4 = 12."
+        }
+      }
+    }
+  ]
+}

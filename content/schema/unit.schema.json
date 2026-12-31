@@ -5,7 +5,8 @@
   "required": [
     "slug",
     "title",
-    "summary"
+    "summary",
+    "boss"
   ],
   "additionalProperties": false,
   "properties": {
@@ -21,6 +22,10 @@
     },
     "summary": {
       "$ref": "#/$defs/localized"
+    },
+    "boss": {
+      "$ref": "#/$defs/localized",
+      "description": "Name of the bug that guards the unit test."
     }
   },
   "$defs": {

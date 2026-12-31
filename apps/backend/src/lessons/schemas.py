@@ -18,10 +18,11 @@ class LessonBase(ApiSchema):
 
 class LessonSummary(LessonBase):
     step_ids: list[str]
+    graded_ids: list[str]
 
 
 class LessonStepOut(ApiSchema):
-    """Steps also carry quiz, challenge, visual, code... depending on their kind."""
+    """Steps also carry quiz, challenge, match, order, visual, code... depending on their kind."""
 
     model_config = ConfigDict(extra="allow")
 
@@ -39,6 +40,7 @@ class UnitOut(ApiSchema):
     slug: str
     title: str
     summary: str
+    boss: str
     lessons: list[LessonSummary]
 
 

@@ -1,0 +1,170 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000052",
+  "slug": "races-and-mutexes",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Carreras y mutex",
+    "en": "Races and mutexes"
+  },
+  "summary": {
+    "es": "Dos tareas, una variable y un resultado equivocado.",
+    "en": "Two tasks, one variable and a wrong result."
+  },
+  "steps": [
+    {
+      "id": "race",
+      "kind": "concept",
+      "title": {
+        "es": "El contador que pierde cuentas",
+        "en": "The counter that loses counts"
+      },
+      "narration": {
+        "es": "counter++ son tres pasos: leer, sumar y escribir. Si otra tarea entra en medio, las dos leen el mismo valor y una suma se pierde. Falla una vez al día, justo cuando nadie mira.",
+        "en": "counter++ is three steps: read, add and write. If another task cuts in halfway, both read the same value and one count is lost. It fails once a day, exactly when nobody is looking."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Tarea A",
+            "en": "Task A"
+          },
+          {
+            "es": "Tarea B",
+            "en": "Task B"
+          },
+          "counter"
+        ],
+        "rows": [
+          [
+            {
+              "es": "lee 7",
+              "en": "reads 7"
+            },
+            "",
+            "7"
+          ],
+          [
+            "",
+            {
+              "es": "lee 7, escribe 8",
+              "en": "reads 7, writes 8"
+            },
+            "8"
+          ],
+          [
+            {
+              "es": "escribe 8",
+              "en": "writes 8"
+            },
+            "",
+            "8"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mutex",
+      "kind": "concept",
+      "title": {
+        "es": "Una llave para entrar",
+        "en": "A key to get in"
+      },
+      "narration": {
+        "es": "Un mutex es una llave única. Quien la tiene usa el recurso y los demás esperan. Suéltala pronto y siempre en la misma función que la tomó.",
+        "en": "A mutex is a single key. Whoever holds it uses the resource while the others wait. Give it back quickly, and always in the same function that took it."
+      },
+      "code": {
+        "language": "c",
+        "source": "xSemaphoreTake(lock, portMAX_DELAY);\ncounter++;\nxSemaphoreGive(lock);"
+      }
+    },
+    {
+      "id": "race-order",
+      "kind": "order",
+      "title": {
+        "es": "Provoca el error",
+        "en": "Cause the bug"
+      },
+      "narration": {
+        "es": "counter vale 7. Ordena los pasos para que, después de dos sumas, termine en 8.",
+        "en": "counter holds 7. Order the steps so that, after two increments, it ends at 8."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "A lee 7",
+            "en": "A reads 7"
+          },
+          {
+            "es": "B lee 7",
+            "en": "B reads 7"
+          },
+          {
+            "es": "B escribe 8 y termina",
+            "en": "B writes 8 and finishes"
+          },
+          {
+            "es": "A escribe 8 y termina",
+            "en": "A writes 8 and finishes"
+          }
+        ],
+        "explanation": {
+          "es": "A decidió con un valor viejo. Con un mutex, B no podría leer hasta que A escriba.",
+          "en": "A decided using a stale value. With a mutex, B could not read until A had written."
+        }
+      }
+    },
+    {
+      "id": "deadlock",
+      "kind": "concept",
+      "title": {
+        "es": "Abrazo mortal",
+        "en": "Deadlock"
+      },
+      "narration": {
+        "es": "A tiene la llave 1 y espera la 2. B tiene la 2 y espera la 1. Nadie avanza nunca. La cura: todos toman las llaves siempre en el mismo orden.",
+        "en": "A holds key 1 and waits for key 2. B holds key 2 and waits for key 1. Nobody ever moves. The cure: everyone takes the keys in the same order."
+      }
+    },
+    {
+      "id": "mutex-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Por qué no se toma un mutex dentro de una ISR?",
+        "en": "Why do you not take a mutex inside an ISR?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Porque una ISR no puede quedarse esperando",
+            "en": "Because an ISR cannot sit waiting"
+          },
+          {
+            "es": "Porque gasta Flash",
+            "en": "Because it uses Flash"
+          },
+          {
+            "es": "Porque los mutex son lentos de leer",
+            "en": "Because mutexes are slow to read"
+          },
+          {
+            "es": "Sí se puede, sin problema",
+            "en": "You can, no problem"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "Si la llave está ocupada, la tarea que la tiene no puede correr para soltarla.",
+          "en": "If the key is taken, the task holding it cannot run to give it back."
+        }
+      }
+    }
+  ]
+}

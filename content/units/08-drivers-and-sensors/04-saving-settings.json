@@ -1,0 +1,125 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000043",
+  "slug": "saving-settings",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Guardar ajustes en Flash",
+    "en": "Save settings in Flash"
+  },
+  "summary": {
+    "es": "Que el aparato recuerde sin gastar la memoria.",
+    "en": "Make the device remember without wearing out its memory."
+  },
+  "steps": [
+    {
+      "id": "erase-to-one",
+      "kind": "concept",
+      "title": {
+        "es": "Borrar es poner todo en 1",
+        "en": "Erasing means all ones"
+      },
+      "narration": {
+        "es": "Una Flash borrada lee 0xFF. Escribir solo puede pasar bits de 1 a 0. Para volver a 1 hay que borrar un sector completo.",
+        "en": "Erased Flash reads 0xFF. Writing can only turn bits from 1 to 0. To get back to 1 you must erase a whole sector."
+      }
+    },
+    {
+      "id": "write-over",
+      "kind": "bit_op",
+      "title": {
+        "es": "Escribir encima",
+        "en": "Writing on top"
+      },
+      "narration": {
+        "es": "Si en una celda con 0xF0 escribes 0xAA sin borrar, en muchas Flash el resultado es el AND de los dos: 0xA0. Por eso siempre se borra primero.",
+        "en": "If a cell holds 0xF0 and you write 0xAA without erasing, on many Flash parts you get the AND of both: 0xA0. That is why you always erase first."
+      },
+      "tip": {
+        "es": "Otras Flash rechazan esa escritura y marcan un error. Mira el manual de tu chip.",
+        "en": "Other Flash parts refuse the write and raise an error. Check your chip's manual."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "AND",
+        "a": 240,
+        "b": 170
+      }
+    },
+    {
+      "id": "wear",
+      "kind": "concept",
+      "title": {
+        "es": "Cada borrado cuenta",
+        "en": "Every erase counts"
+      },
+      "narration": {
+        "es": "Un sector aguanta un número limitado de borrados, a menudo 10 000 o 100 000. Si guardas cada segundo, 10 000 borrados se gastan en menos de 3 horas. Guarda solo cuando algo cambie y reparte las escrituras.",
+        "en": "A sector survives a limited number of erases, often 10,000 or 100,000. Saving every second burns 10,000 erases in under 3 hours. Save only when something changes, and spread the writes."
+      }
+    },
+    {
+      "id": "save-order",
+      "kind": "order",
+      "title": {
+        "es": "Ordena un guardado seguro",
+        "en": "Order a safe save"
+      },
+      "narration": {
+        "es": "Se puede ir la luz en cualquier momento. Ordena los pasos para no perder nunca los ajustes viejos.",
+        "en": "Power can fail at any moment. Order the steps so the old settings are never lost."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Borrar el sector libre",
+            "en": "Erase the free sector"
+          },
+          {
+            "es": "Escribir ahí los ajustes nuevos con su CRC",
+            "en": "Write the new settings there with their CRC"
+          },
+          {
+            "es": "Leerlos y comprobar el CRC",
+            "en": "Read them back and check the CRC"
+          },
+          {
+            "es": "Marcar esa copia como la actual",
+            "en": "Mark that copy as the current one"
+          }
+        ],
+        "explanation": {
+          "es": "La copia vieja sigue siendo válida hasta el último paso.",
+          "en": "The old copy stays valid until the very last step."
+        }
+      }
+    },
+    {
+      "id": "flash-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Cuál de estos cambios se puede hacer en Flash sin borrar?",
+        "en": "Which of these changes can be made in Flash without erasing?"
+      },
+      "quiz": {
+        "choices": [
+          "0x00 → 0x01",
+          "0x0F → 0xF0",
+          "0xFF → 0x7F",
+          "0x7F → 0xFF"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Solo pasa un bit de 1 a 0.",
+          "en": "It only turns one bit from 1 to 0."
+        }
+      }
+    }
+  ]
+}

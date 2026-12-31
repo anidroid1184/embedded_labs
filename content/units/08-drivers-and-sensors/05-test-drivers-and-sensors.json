@@ -1,0 +1,177 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000044",
+  "slug": "test-drivers-and-sensors",
+  "kind": "test",
+  "status": "published",
+  "minutes": 4,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "Seis golpes: registros, bytes y errores.",
+    "en": "Six blows: registers, bytes and errors."
+  },
+  "steps": [
+    {
+      "id": "t-check",
+      "kind": "challenge",
+      "title": {
+        "es": "Verifica el mensaje",
+        "en": "Check the message"
+      },
+      "narration": {
+        "es": "Llegan 0x12, 0x34 y un control XOR correcto. Escribe ese control.",
+        "en": "0x12, 0x34 and a correct XOR check arrive. Write that check."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 38,
+        "hint": {
+          "es": "0x12 ^ 0x34: compara bit a bit.",
+          "en": "0x12 ^ 0x34: compare bit by bit."
+        }
+      }
+    },
+    {
+      "id": "t-temp",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "El valor crudo, ya alineado, es 320. A 0,0625 °C por unidad, ¿qué temperatura es?",
+        "en": "The raw value, already aligned, is 320. At 0.0625 °C per unit, what temperature is it?"
+      },
+      "quiz": {
+        "choices": [
+          "20 °C",
+          "32 °C",
+          "5,12 °C",
+          "25 °C"
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "320 / 16 = 20.",
+          "en": "320 / 16 = 20."
+        }
+      }
+    },
+    {
+      "id": "t-bytes",
+      "kind": "match",
+      "title": {
+        "es": "Une los bytes",
+        "en": "Join the bytes"
+      },
+      "narration": {
+        "es": "Une cada par de bytes con el valor de (msb << 8) | lsb.",
+        "en": "Match each pair of bytes with the value of (msb << 8) | lsb."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "0x12, 0x34",
+            "right": "0x1234"
+          },
+          {
+            "left": "0x34, 0x12",
+            "right": "0x3412"
+          },
+          {
+            "left": "0x00, 0x34",
+            "right": "0x0034"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-flash",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Una celda borrada de Flash contiene…",
+        "en": "An erased Flash cell holds…"
+      },
+      "quiz": {
+        "choices": [
+          "0x00",
+          "0xFF",
+          "0xAA",
+          {
+            "es": "lo que tenía antes",
+            "en": "what it had before"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Borrar deja todos los bits en 1.",
+          "en": "Erasing leaves every bit at 1."
+        }
+      }
+    },
+    {
+      "id": "t-driver",
+      "kind": "order",
+      "title": {
+        "es": "Del cable al dato",
+        "en": "From wire to data"
+      },
+      "narration": {
+        "es": "Ordena lo que hace el driver con cada lectura.",
+        "en": "Order what the driver does with each reading."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Recibir los bytes",
+            "en": "Receive the bytes"
+          },
+          {
+            "es": "Comprobar el CRC",
+            "en": "Check the CRC"
+          },
+          {
+            "es": "Unir y alinear el valor",
+            "en": "Join and align the value"
+          },
+          {
+            "es": "Convertir a grados",
+            "en": "Convert to degrees"
+          }
+        ],
+        "explanation": {
+          "es": "Se comprueba antes de usar: convertir basura da basura con decimales.",
+          "en": "Check before you use it: converting garbage gives garbage with decimals."
+        }
+      }
+    },
+    {
+      "id": "t-align",
+      "kind": "challenge",
+      "title": {
+        "es": "Alinea el valor",
+        "en": "Align the value"
+      },
+      "narration": {
+        "es": "Llega 0x0C40 alineado a la izquierda en 12 bits. Escribe el resultado de >> 4.",
+        "en": "0x0C40 arrives left-aligned in 12 bits. Write the result of >> 4."
+      },
+      "challenge": {
+        "bitWidth": 16,
+        "start": 0,
+        "target": 196,
+        "hint": {
+          "es": "Mover 4 bits es quitar el último dígito hex.",
+          "en": "Moving 4 bits drops the last hex digit."
+        }
+      }
+    }
+  ]
+}

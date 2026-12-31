@@ -139,6 +139,38 @@
       }
     },
     {
+      "id": "match-hex",
+      "kind": "match",
+      "title": {
+        "es": "Empareja los gemelos",
+        "en": "Match the twins"
+      },
+      "narration": {
+        "es": "Une cada valor hexadecimal con sus bits.",
+        "en": "Match each hex value with its bits."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "0x3",
+            "right": "0011"
+          },
+          {
+            "left": "0x9",
+            "right": "1001"
+          },
+          {
+            "left": "0xC",
+            "right": "1100"
+          },
+          {
+            "left": "0xE",
+            "right": "1110"
+          }
+        ]
+      }
+    },
+    {
       "id": "octal-trap",
       "kind": "quiz",
       "title": {

@@ -13,6 +13,8 @@ class Unit(SQLModel, table=True):
     position: int
     title: dict[str, str] = Field(sa_type=JSON)
     summary: dict[str, str] = Field(sa_type=JSON)
+    # The bug that guards the unit test
+    boss: dict[str, str] = Field(sa_type=JSON)
 
     lessons: list["Lesson"] = Relationship(
         back_populates="unit", sa_relationship_kwargs={"order_by": "Lesson.position"}

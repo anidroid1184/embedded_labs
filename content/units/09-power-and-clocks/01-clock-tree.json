@@ -1,0 +1,128 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000045",
+  "slug": "clock-tree",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "El árbol de relojes",
+    "en": "The clock tree"
+  },
+  "summary": {
+    "es": "Quién marca el ritmo y por qué un periférico puede estar dormido.",
+    "en": "Who sets the pace, and why a peripheral may be asleep."
+  },
+  "steps": [
+    {
+      "id": "sources",
+      "kind": "concept",
+      "title": {
+        "es": "De dónde sale el reloj",
+        "en": "Where the clock comes from"
+      },
+      "narration": {
+        "es": "Un oscilador interno arranca rápido y no necesita piezas, pero se desvía cerca de un 1 %. Un cristal externo es mucho más preciso. Para USB o para llevar la hora conviene un cristal.",
+        "en": "An internal oscillator starts fast and needs no parts, but drifts by about 1%. An external crystal is far more precise. For USB or keeping time, prefer a crystal."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Fuente",
+            "en": "Source"
+          },
+          {
+            "es": "Precisión típica",
+            "en": "Typical accuracy"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "es": "RC interno",
+              "en": "Internal RC"
+            },
+            "±1 %"
+          ],
+          [
+            {
+              "es": "Cristal",
+              "en": "Crystal"
+            },
+            "±0,005 %"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pll",
+      "kind": "concept",
+      "title": {
+        "es": "Multiplicar y dividir",
+        "en": "Multiply and divide"
+      },
+      "narration": {
+        "es": "El PLL multiplica una frecuencia baja para obtener una alta. Luego varios divisores la reparten a cada zona del chip. Por ejemplo: cristal de 8 MHz × 9 = 72 MHz para el procesador, y / 2 = 36 MHz para un bus lento.",
+        "en": "The PLL multiplies a low frequency into a high one. Then several dividers hand it out to each part of the chip. For example: 8 MHz crystal × 9 = 72 MHz for the processor, and / 2 = 36 MHz for a slow bus."
+      }
+    },
+    {
+      "id": "enable-clocks",
+      "kind": "challenge",
+      "title": {
+        "es": "Despierta los periféricos",
+        "en": "Wake the peripherals"
+      },
+      "narration": {
+        "es": "CLOCK_EN enciende el reloj de cada periférico: bit 0 GPIOA, bit 2 SPI, bit 6 UART. GPIOA ya está activo. Activa también la UART.",
+        "en": "CLOCK_EN turns on each peripheral's clock: bit 0 GPIOA, bit 2 SPI, bit 6 UART. GPIOA is already on. Enable the UART too."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 1,
+        "target": 65,
+        "hint": {
+          "es": "CLOCK_EN |= (1 << 6).",
+          "en": "CLOCK_EN |= (1 << 6)."
+        }
+      }
+    },
+    {
+      "id": "clock-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Configuras un periférico y sus registros siempre leen 0. ¿Qué olvidaste?",
+        "en": "You configure a peripheral and its registers always read 0. What did you forget?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Usar volatile",
+            "en": "Using volatile"
+          },
+          {
+            "es": "El watchdog",
+            "en": "The watchdog"
+          },
+          {
+            "es": "Encender su reloj",
+            "en": "Turning on its clock"
+          },
+          {
+            "es": "Un delay",
+            "en": "A delay"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Sin reloj, el periférico no oye las escrituras. Es el error más común en STM32.",
+          "en": "Without a clock the peripheral does not hear writes. It is the most common mistake on STM32."
+        }
+      }
+    }
+  ]
+}

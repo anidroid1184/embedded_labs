@@ -1,0 +1,151 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000062",
+  "slug": "assemble",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Unir las piezas",
+    "en": "Put the pieces together"
+  },
+  "summary": {
+    "es": "El programa completo, con lo que ya sabes.",
+    "en": "The whole program, using what you already know."
+  },
+  "steps": [
+    {
+      "id": "init-sequence",
+      "kind": "order",
+      "title": {
+        "es": "Ordena el arranque del termostato",
+        "en": "Order the thermostat's start-up"
+      },
+      "narration": {
+        "es": "El calefactor nunca debe encenderse por error. Ordena la inicialización.",
+        "en": "The heater must never turn on by mistake. Order the initialization."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Apagar la salida del calefactor",
+            "en": "Turn the heater output off"
+          },
+          {
+            "es": "Cargar los ajustes de la Flash y comprobar su CRC",
+            "en": "Load the settings from Flash and check their CRC"
+          },
+          {
+            "es": "Iniciar el sensor",
+            "en": "Start the sensor"
+          },
+          {
+            "es": "Activar el control automático",
+            "en": "Enable automatic control"
+          }
+        ],
+        "explanation": {
+          "es": "Lo peligroso queda seguro primero y el control empieza cuando todo lo demás está listo.",
+          "en": "Make the dangerous part safe first, and start control once everything else is ready."
+        }
+      }
+    },
+    {
+      "id": "main-loop",
+      "kind": "concept",
+      "title": {
+        "es": "El bucle principal",
+        "en": "The main loop"
+      },
+      "narration": {
+        "es": "Cada pieza es algo que ya viste: tareas cooperativas, un driver, histéresis y watchdog. Entre vuelta y vuelta, el chip duerme.",
+        "en": "Every piece is something you have seen: cooperative tasks, a driver, hysteresis and a watchdog. Between passes, the chip sleeps."
+      },
+      "code": {
+        "language": "c",
+        "source": "int main(void) {\n    heater_set(false);\n    settings_load();\n    sensor_init();\n    watchdog_start(4000);   // ms\n\n    while (1) {\n        if (due(&control_timer, 2000)) control_step();\n        if (due(&button_timer, 5))     buttons_step();\n        watchdog_reload();\n        __WFI();\n    }\n}"
+      }
+    },
+    {
+      "id": "where-learned",
+      "kind": "match",
+      "title": {
+        "es": "¿Qué técnica es?",
+        "en": "Which technique is it?"
+      },
+      "narration": {
+        "es": "Une cada línea con su idea.",
+        "en": "Match each line with its idea."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "due(&control_timer, 2000)",
+            "right": {
+              "es": "Tareas cooperativas",
+              "en": "Cooperative tasks"
+            }
+          },
+          {
+            "left": "__WFI()",
+            "right": {
+              "es": "Bajo consumo",
+              "en": "Low power"
+            }
+          },
+          {
+            "left": "watchdog_reload()",
+            "right": {
+              "es": "Recuperarse de un cuelgue",
+              "en": "Recover from a hang"
+            }
+          },
+          {
+            "left": "settings_load()",
+            "right": {
+              "es": "Memoria no volátil",
+              "en": "Non-volatile memory"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "El watchdog vence a los 4 s y leer el sensor puede tardar 5 s cuando falla. ¿Qué pasa?",
+        "en": "The watchdog expires at 4 s and reading the sensor can take 5 s when it fails. What happens?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Nada especial",
+            "en": "Nothing special"
+          },
+          {
+            "es": "El sensor se apaga",
+            "en": "The sensor turns off"
+          },
+          {
+            "es": "La lectura se acelera",
+            "en": "The reading speeds up"
+          },
+          {
+            "es": "El termostato se reinicia una y otra vez",
+            "en": "The thermostat resets again and again"
+          }
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "El tiempo límite del sensor debe ser mucho menor que el del watchdog.",
+          "en": "The sensor timeout must be much shorter than the watchdog's."
+        }
+      }
+    }
+  ]
+}

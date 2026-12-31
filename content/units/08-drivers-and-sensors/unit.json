@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "drivers-and-sensors",
+  "title": {
+    "es": "Drivers y sensores",
+    "en": "Drivers and sensors"
+  },
+  "summary": {
+    "es": "Escribe tu propia librería para hablar con el hardware.",
+    "en": "Write your own library to talk to the hardware."
+  },
+  "boss": {
+    "es": "Bit Fantasma",
+    "en": "Phantom Bit"
+  }
+}

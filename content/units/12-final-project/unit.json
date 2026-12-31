@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "final-project",
+  "title": {
+    "es": "Proyecto final: un termostato",
+    "en": "Final project: a thermostat"
+  },
+  "summary": {
+    "es": "Todo lo anterior en un solo aparato, de la idea al producto.",
+    "en": "Everything so far in one device, from idea to product."
+  },
+  "boss": {
+    "es": "El Gran Glitch",
+    "en": "The Great Glitch"
+  }
+}

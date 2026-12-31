@@ -1,0 +1,130 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000053",
+  "slug": "queues",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Colas entre tareas",
+    "en": "Queues between tasks"
+  },
+  "summary": {
+    "es": "Pasar datos sin compartir variables.",
+    "en": "Pass data without sharing variables."
+  },
+  "steps": [
+    {
+      "id": "queue",
+      "kind": "concept",
+      "title": {
+        "es": "Un buzón",
+        "en": "A mailbox"
+      },
+      "narration": {
+        "es": "Una tarea deja mensajes y otra los recoge en orden. El RTOS protege la cola por dentro, así que no necesitas mutex. Quien espera un mensaje duerme sin gastar procesador.",
+        "en": "One task drops messages and another picks them up in order. The RTOS protects the queue internally, so you need no mutex. Whoever waits for a message sleeps without using the processor."
+      },
+      "code": {
+        "language": "c",
+        "source": "// producer\nxQueueSend(readings, &value, 0);\n\n// consumer: sleeps until something arrives\nif (xQueueReceive(readings, &value, portMAX_DELAY))\n    show(value);"
+      }
+    },
+    {
+      "id": "from-isr",
+      "kind": "concept",
+      "title": {
+        "es": "Desde una interrupción",
+        "en": "From an interrupt"
+      },
+      "narration": {
+        "es": "Las ISR usan versiones especiales de las funciones, que nunca esperan. En FreeRTOS terminan en FromISR.",
+        "en": "ISRs use special versions of the functions that never wait. In FreeRTOS they end in FromISR."
+      },
+      "code": {
+        "language": "c",
+        "source": "void uart_isr(void) {\n    uint8_t byte = UART->DATA;\n    BaseType_t woken = pdFALSE;\n    xQueueSendFromISR(rx, &byte, &woken);\n    portYIELD_FROM_ISR(woken);\n}"
+      }
+    },
+    {
+      "id": "tool-for",
+      "kind": "match",
+      "title": {
+        "es": "Elige la herramienta",
+        "en": "Choose the tool"
+      },
+      "narration": {
+        "es": "Une cada necesidad con su herramienta.",
+        "en": "Match each need with its tool."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Pasar lecturas de una tarea a otra",
+              "en": "Pass readings from one task to another"
+            },
+            "right": {
+              "es": "Cola",
+              "en": "Queue"
+            }
+          },
+          {
+            "left": {
+              "es": "Que solo una tarea use el bus I2C",
+              "en": "Let only one task use the I2C bus"
+            },
+            "right": "Mutex"
+          },
+          {
+            "left": {
+              "es": "Avisar que algo ocurrió, sin datos",
+              "en": "Signal that something happened, with no data"
+            },
+            "right": {
+              "es": "Semáforo binario",
+              "en": "Binary semaphore"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "queue-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "La cola se llena una y otra vez. ¿Qué significa?",
+        "en": "The queue keeps filling up. What does it mean?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Que la cola está dañada",
+            "en": "The queue is broken"
+          },
+          {
+            "es": "Que falta un mutex",
+            "en": "A mutex is missing"
+          },
+          {
+            "es": "Que el consumidor corre demasiado",
+            "en": "The consumer runs too often"
+          },
+          {
+            "es": "Que se produce más rápido de lo que se consume",
+            "en": "Data is produced faster than it is consumed"
+          }
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "Una cola más grande solo retrasa el problema si el ritmo promedio no alcanza.",
+          "en": "A bigger queue only delays the problem if the average pace is not enough."
+        }
+      }
+    }
+  ]
+}

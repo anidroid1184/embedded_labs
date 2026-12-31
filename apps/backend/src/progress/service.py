@@ -34,21 +34,22 @@ async def get_progress(db: AsyncSession, student_id: UUID) -> ProgressOut:
 
 
 async def complete_step(db: AsyncSession, student_id: UUID, item: CompletedStep) -> None:
-    """Repeating a step does not change its first date or attempts."""
+    """Repeating a step keeps its first date and its best number of attempts."""
     lesson = await get_lesson(db, item.lesson_slug)
     if item.step_id not in {step.id for step in lesson.steps}:
         raise StepNotFound(item.lesson_slug, item.step_id)
-    if await db.get(StepProgress, (student_id, lesson.id, item.step_id)) is None:
-        db.add(
-            StepProgress(
-                student_id=student_id,
-                lesson_id=lesson.id,
-                step_id=item.step_id,
-                completed_at=datetime.now(UTC),
-                attempts=item.attempts,
-            )
+    saved = await db.get(StepProgress, (student_id, lesson.id, item.step_id))
+    if saved is None:
+        saved = StepProgress(
+            student_id=student_id,
+            lesson_id=lesson.id,
+            step_id=item.step_id,
+            completed_at=datetime.now(UTC),
+            attempts=item.attempts,
         )
-        await db.commit()
+    saved.attempts = min(saved.attempts, item.attempts)
+    db.add(saved)
+    await db.commit()
 
 
 async def import_progress(

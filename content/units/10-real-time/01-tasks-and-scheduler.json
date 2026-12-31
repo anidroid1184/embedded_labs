@@ -1,0 +1,120 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000050",
+  "slug": "tasks-and-scheduler",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Tareas y planificador",
+    "en": "Tasks and the scheduler"
+  },
+  "summary": {
+    "es": "Qué hace un RTOS y cuándo vale la pena.",
+    "en": "What an RTOS does and when it is worth it."
+  },
+  "steps": [
+    {
+      "id": "what-rtos",
+      "kind": "concept",
+      "title": {
+        "es": "Un director de orquesta",
+        "en": "An orchestra conductor"
+      },
+      "narration": {
+        "es": "Un RTOS te deja escribir cada tarea como si fuera la única. El planificador las alterna: guarda los registros de una, carga los de otra y sigue. Tiempo real no significa rápido, significa a tiempo.",
+        "en": "An RTOS lets you write each task as if it were the only one. The scheduler switches between them: it saves one task's registers, loads another's and carries on. Real time does not mean fast, it means on time."
+      }
+    },
+    {
+      "id": "task-code",
+      "kind": "concept",
+      "title": {
+        "es": "Una tarea en FreeRTOS",
+        "en": "A task in FreeRTOS"
+      },
+      "narration": {
+        "es": "Cada tarea es un bucle infinito con su propia pila. vTaskDelay no gasta procesador: duerme esta tarea y deja correr a las demás.",
+        "en": "Each task is an infinite loop with its own stack. vTaskDelay does not burn processor time: it puts this task to sleep and lets the others run."
+      },
+      "code": {
+        "language": "c",
+        "source": "void blink_task(void *arg) {\n    for (;;) {\n        led_toggle();\n        vTaskDelay(pdMS_TO_TICKS(500));\n    }\n}\n\nxTaskCreate(blink_task, \"blink\", 128, NULL, 1, NULL);\nvTaskStartScheduler();"
+      }
+    },
+    {
+      "id": "task-states",
+      "kind": "match",
+      "title": {
+        "es": "Los estados de una tarea",
+        "en": "The states of a task"
+      },
+      "narration": {
+        "es": "Une cada estado con su significado.",
+        "en": "Match each state with its meaning."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "Running",
+            "right": {
+              "es": "Usa el procesador ahora",
+              "en": "Using the processor now"
+            }
+          },
+          {
+            "left": "Ready",
+            "right": {
+              "es": "Puede correr, espera su turno",
+              "en": "Can run, waiting its turn"
+            }
+          },
+          {
+            "left": "Blocked",
+            "right": {
+              "es": "Espera un tiempo o un dato",
+              "en": "Waiting for time or data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rtos-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Tu aparato solo parpadea un LED y lee un botón. ¿Necesitas un RTOS?",
+        "en": "Your device only blinks an LED and reads a button. Do you need an RTOS?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Sí, siempre",
+            "en": "Yes, always"
+          },
+          {
+            "es": "No, un superbucle basta",
+            "en": "No, a super loop is enough"
+          },
+          {
+            "es": "Sí, para el botón",
+            "en": "Yes, for the button"
+          },
+          {
+            "es": "Solo si es ARM",
+            "en": "Only on ARM"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Un RTOS cuesta RAM y complejidad. Úsalo cuando varias tareas con plazos distintos se estorben.",
+          "en": "An RTOS costs RAM and complexity. Use it when several tasks with different deadlines get in each other's way."
+        }
+      }
+    }
+  ]
+}

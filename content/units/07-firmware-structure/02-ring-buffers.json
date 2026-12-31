@@ -1,0 +1,115 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000036",
+  "slug": "ring-buffers",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Búfer circular",
+    "en": "Ring buffers"
+  },
+  "summary": {
+    "es": "Guardar lo que llega mientras el programa está ocupado.",
+    "en": "Store what arrives while the program is busy."
+  },
+  "steps": [
+    {
+      "id": "producer-consumer",
+      "kind": "concept",
+      "title": {
+        "es": "Uno escribe, otro lee",
+        "en": "One writes, another reads"
+      },
+      "narration": {
+        "es": "La interrupción de la UART recibe bytes cuando quiere. El programa los procesa cuando puede. El búfer circular los separa: la ISR avanza head al escribir y el programa avanza tail al leer.",
+        "en": "The UART interrupt receives bytes whenever they come. The program handles them whenever it can. The ring buffer keeps them apart: the ISR moves head when it writes and the program moves tail when it reads."
+      }
+    },
+    {
+      "id": "wrap-mask",
+      "kind": "concept",
+      "title": {
+        "es": "Dar la vuelta con una máscara",
+        "en": "Wrapping with a mask"
+      },
+      "narration": {
+        "es": "Al llegar al final hay que volver al principio. Si el tamaño es una potencia de 2, basta un AND con tamaño − 1. Es más rápido que una división y ya sabes por qué funciona.",
+        "en": "At the end you must go back to the start. If the size is a power of two, an AND with size − 1 is enough. It is faster than a division, and you already know why it works."
+      },
+      "code": {
+        "language": "c",
+        "source": "#define SIZE 16            // power of two\nstatic volatile uint8_t head, tail;\nstatic uint8_t data[SIZE];\n\nbool push(uint8_t byte) {\n    uint8_t next = (head + 1) & (SIZE - 1);\n    if (next == tail) return false;   // full\n    data[head] = byte;\n    head = next;\n    return true;\n}"
+      }
+    },
+    {
+      "id": "wrap",
+      "kind": "mask",
+      "title": {
+        "es": "De 15 a 0",
+        "en": "From 15 to 0"
+      },
+      "narration": {
+        "es": "head valía 15 y sumas 1: 16. Con la máscara 0x0F vuelve a 0.",
+        "en": "head was 15 and you add 1: 16. The mask 0x0F brings it back to 0."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "AND",
+        "a": 0,
+        "b": 0,
+        "value": 16,
+        "mask": 15
+      }
+    },
+    {
+      "id": "push-order",
+      "kind": "order",
+      "title": {
+        "es": "Ordena push()",
+        "en": "Put push() in order"
+      },
+      "narration": {
+        "es": "La ISR y el programa comparten el búfer. Ordena los pasos para que el programa nunca lea un byte a medias.",
+        "en": "The ISR and the program share the buffer. Order the steps so the program never reads a byte too early."
+      },
+      "order": {
+        "lines": [
+          "next = (head + 1) & (SIZE - 1);",
+          "if (next == tail) return false;",
+          "data[head] = byte;",
+          "head = next;"
+        ],
+        "explanation": {
+          "es": "head se mueve al final: hasta entonces el dato nuevo no existe para quien lee.",
+          "en": "head moves last: until then, the new data does not exist for the reader."
+        }
+      }
+    },
+    {
+      "id": "empty-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Cómo sabes que el búfer está vacío?",
+        "en": "How do you know the buffer is empty?"
+      },
+      "quiz": {
+        "choices": [
+          "head == 0",
+          "tail == SIZE",
+          "head == tail",
+          "data[tail] == 0"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Si quien lee alcanzó a quien escribe, no queda nada.",
+          "en": "If the reader has caught up with the writer, nothing is left."
+        }
+      }
+    }
+  ]
+}

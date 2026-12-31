@@ -67,6 +67,50 @@
       }
     },
     {
+      "id": "four-moves",
+      "kind": "match",
+      "title": {
+        "es": "Los cuatro gestos",
+        "en": "The four moves"
+      },
+      "narration": {
+        "es": "Une cada línea con su efecto en el bit n.",
+        "en": "Match each line with its effect on bit n."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "reg |= (1 << n)",
+            "right": {
+              "es": "Enciende",
+              "en": "Sets"
+            }
+          },
+          {
+            "left": "reg &= ~(1 << n)",
+            "right": {
+              "es": "Apaga",
+              "en": "Clears"
+            }
+          },
+          {
+            "left": "reg ^= (1 << n)",
+            "right": {
+              "es": "Invierte",
+              "en": "Toggles"
+            }
+          },
+          {
+            "left": "(reg >> n) & 1",
+            "right": {
+              "es": "Lee",
+              "en": "Reads"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "read-compare",
       "kind": "quiz",
       "title": {

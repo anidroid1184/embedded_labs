@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000040",
+  "slug": "write-a-driver",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Tu primer driver",
+    "en": "Your first driver"
+  },
+  "summary": {
+    "es": "Esconder los registros detrás de funciones con buen nombre.",
+    "en": "Hide the registers behind well-named functions."
+  },
+  "steps": [
+    {
+      "id": "why-driver",
+      "kind": "concept",
+      "title": {
+        "es": "Una puerta, no una ventana",
+        "en": "A door, not a window"
+      },
+      "narration": {
+        "es": "Si todo el programa toca registros, cambiar de chip obliga a reescribirlo todo. Un driver ofrece pocas funciones claras y guarda dentro los detalles.",
+        "en": "If the whole program touches registers, changing chips means rewriting everything. A driver offers a few clear functions and keeps the details inside."
+      },
+      "code": {
+        "language": "c",
+        "source": "void led_init(void);\nvoid led_set(bool on);\nvoid led_toggle(void);"
+      }
+    },
+    {
+      "id": "struct-overlay",
+      "kind": "concept",
+      "title": {
+        "es": "Un struct sobre los registros",
+        "en": "A struct over the registers"
+      },
+      "narration": {
+        "es": "Los registros de un periférico están seguidos en memoria. Un struct con el mismo orden te deja usarlos por nombre. Así son las cabeceras de los fabricantes.",
+        "en": "The registers of a peripheral sit next to each other in memory. A struct in the same order lets you use them by name. That is how vendor headers work."
+      },
+      "code": {
+        "language": "c",
+        "source": "typedef struct {\n    volatile uint32_t DIR;   // offset 0x00\n    volatile uint32_t OUT;   // offset 0x04\n    volatile uint32_t IN;    // offset 0x08\n} port_t;\n\n#define PORTA ((port_t *)0x40010000U)\n\nPORTA->OUT |= (1U << 5);"
+      }
+    },
+    {
+      "id": "offsets",
+      "kind": "match",
+      "title": {
+        "es": "¿Qué dirección toca cada línea?",
+        "en": "Which address does each line touch?"
+      },
+      "narration": {
+        "es": "Con el struct anterior, une cada registro con su dirección.",
+        "en": "Using the struct above, match each register with its address."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "PORTA->DIR",
+            "right": "0x40010000"
+          },
+          {
+            "left": "PORTA->OUT",
+            "right": "0x40010004"
+          },
+          {
+            "left": "PORTA->IN",
+            "right": "0x40010008"
+          }
+        ]
+      }
+    },
+    {
+      "id": "init-order",
+      "kind": "order",
+      "title": {
+        "es": "Ordena la inicialización",
+        "en": "Order the initialization"
+      },
+      "narration": {
+        "es": "El LED debe arrancar apagado, sin un destello. Ordena led_init().",
+        "en": "The LED must start off, without a flash. Order led_init()."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Activar el reloj del puerto",
+            "en": "Enable the port clock"
+          },
+          {
+            "es": "Escribir 0 en la salida",
+            "en": "Write 0 to the output"
+          },
+          {
+            "es": "Configurar el pin como salida",
+            "en": "Configure the pin as an output"
+          }
+        ],
+        "explanation": {
+          "es": "Sin reloj, el puerto ignora las escrituras. Y fijar el nivel antes de activar la salida evita el destello.",
+          "en": "Without a clock the port ignores writes. And setting the level before enabling the output avoids the flash."
+        }
+      }
+    },
+    {
+      "id": "driver-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Cambias a otro chip. ¿Qué debería cambiar en tu programa?",
+        "en": "You move to another chip. What should change in your program?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Solo el interior del driver",
+            "en": "Only the inside of the driver"
+          },
+          {
+            "es": "Todo el programa",
+            "en": "The whole program"
+          },
+          {
+            "es": "Los nombres de las funciones",
+            "en": "The function names"
+          },
+          {
+            "es": "Nada",
+            "en": "Nothing"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "Quien llama a led_set() no sabe ni le importa qué registro hay debajo.",
+          "en": "Whoever calls led_set() neither knows nor cares which register is underneath."
+        }
+      }
+    }
+  ]
+}

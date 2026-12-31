@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from src.arcade.router import router as arcade_router
 from src.config import get_settings
 from src.database import get_engine, session_factory
 from src.health.router import router as health_router
@@ -25,7 +26,7 @@ async def lifespan(_app: FastAPI):
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Embedded Labs API", version="0.3.0", lifespan=lifespan)
+    app = FastAPI(title="Embedded Labs API", version="0.4.0", lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[get_settings().cors_origin],
@@ -33,7 +34,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
     app.include_router(health_router)
-    for router in (lessons_router, students_router, progress_router):
+    for router in (lessons_router, students_router, progress_router, arcade_router):
         app.include_router(router, prefix=API_PREFIX)
     return app
 

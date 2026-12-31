@@ -110,6 +110,37 @@
       }
     },
     {
+      "id": "frame-order",
+      "kind": "order",
+      "title": {
+        "es": "Arma la trama",
+        "en": "Build the frame"
+      },
+      "narration": {
+        "es": "Ordena lo que sale por el cable al enviar un byte.",
+        "en": "Order what goes out on the wire when sending a byte."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Bit de inicio (0)",
+            "en": "Start bit (0)"
+          },
+          "D0",
+          "D1 … D6",
+          "D7",
+          {
+            "es": "Bit de parada (1)",
+            "en": "Stop bit (1)"
+          }
+        ],
+        "explanation": {
+          "es": "El bit menos significativo, D0, sale primero.",
+          "en": "The least significant bit, D0, goes first."
+        }
+      }
+    },
+    {
       "id": "uart-quiz",
       "kind": "quiz",
       "title": {

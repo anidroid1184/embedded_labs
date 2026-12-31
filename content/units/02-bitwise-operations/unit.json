@@ -8,5 +8,9 @@
   "summary": {
     "es": "AND, OR, XOR, NOT y desplazamientos: las herramientas de todo lo que sigue.",
     "en": "AND, OR, XOR, NOT and shifts: the tools behind everything that follows."
+  },
+  "boss": {
+    "es": "Máscara Falsa",
+    "en": "False Mask"
   }
 }

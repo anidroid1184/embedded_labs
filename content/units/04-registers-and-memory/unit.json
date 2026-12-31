@@ -8,5 +8,9 @@
   "summary": {
     "es": "Cómo una dirección de memoria termina moviendo hardware.",
     "en": "How a memory address ends up moving hardware."
+  },
+  "boss": {
+    "es": "Puntero Salvaje",
+    "en": "Wild Pointer"
   }
 }

@@ -1,0 +1,168 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000060",
+  "slug": "plan-the-device",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "De la idea a los registros",
+    "en": "From idea to registers"
+  },
+  "summary": {
+    "es": "Convertir un deseo en piezas, pines y bits.",
+    "en": "Turn a wish into parts, pins and bits."
+  },
+  "steps": [
+    {
+      "id": "requirements",
+      "kind": "concept",
+      "title": {
+        "es": "Primero, qué debe hacer",
+        "en": "First, what it must do"
+      },
+      "narration": {
+        "es": "El termostato mide la temperatura, enciende un calefactor, muestra el estado y recuerda la temperatura elegida. Cada frase apunta a una parte del chip.",
+        "en": "The thermostat measures temperature, turns on a heater, shows its state and remembers the chosen temperature. Each phrase points to a part of the chip."
+      }
+    },
+    {
+      "id": "parts",
+      "kind": "match",
+      "title": {
+        "es": "Reparte el trabajo",
+        "en": "Share out the work"
+      },
+      "narration": {
+        "es": "Une cada función con la pieza que la resuelve.",
+        "en": "Match each function with the part that handles it."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Medir la temperatura",
+              "en": "Measure temperature"
+            },
+            "right": {
+              "es": "Sensor por I2C",
+              "en": "I2C sensor"
+            }
+          },
+          {
+            "left": {
+              "es": "Encender el calefactor",
+              "en": "Turn on the heater"
+            },
+            "right": {
+              "es": "Salida digital y relé",
+              "en": "Digital output and relay"
+            }
+          },
+          {
+            "left": {
+              "es": "Recordar el ajuste sin energía",
+              "en": "Remember the setting without power"
+            },
+            "right": "Flash"
+          },
+          {
+            "left": {
+              "es": "Medir cada 2 segundos",
+              "en": "Measure every 2 seconds"
+            },
+            "right": {
+              "es": "Temporizador",
+              "en": "Timer"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-register",
+      "kind": "concept",
+      "title": {
+        "es": "Tu propio registro de estado",
+        "en": "Your own status register"
+      },
+      "narration": {
+        "es": "Guardar el estado en un byte facilita enviarlo por UART y depurarlo. Este será el nuestro.",
+        "en": "Keeping the state in one byte makes it easy to send over UART and to debug. This will be ours."
+      },
+      "register": {
+        "bitWidth": 8,
+        "value": 17,
+        "fields": [
+          {
+            "name": "ALARM",
+            "high": 7,
+            "low": 7
+          },
+          {
+            "name": "MODE",
+            "high": 5,
+            "low": 4
+          },
+          {
+            "name": "FAN",
+            "high": 1,
+            "low": 1
+          },
+          {
+            "name": "HEAT",
+            "high": 0,
+            "low": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-auto",
+      "kind": "challenge",
+      "title": {
+        "es": "Prepara el estado",
+        "en": "Prepare the state"
+      },
+      "narration": {
+        "es": "Pon MODE en 2 (automático), con el calefactor y el ventilador encendidos y sin alarma.",
+        "en": "Set MODE to 2 (automatic), with the heater and fan on and no alarm."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 35,
+        "hint": {
+          "es": "MODE = 10 en los bits 5 y 4: 0x20. Suma HEAT y FAN.",
+          "en": "MODE = 10 in bits 5 and 4: 0x20. Add HEAT and FAN."
+        },
+        "leds": true
+      }
+    },
+    {
+      "id": "mode-read",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Cómo lees MODE del registro?",
+        "en": "How do you read MODE from the register?"
+      },
+      "quiz": {
+        "choices": [
+          "status & 0x30",
+          "status >> 4",
+          "(status >> 4) & 0x03",
+          "status & 0x03"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Baja el campo a la posición 0 y quédate con sus 2 bits.",
+          "en": "Bring the field down to position 0 and keep its 2 bits."
+        }
+      }
+    }
+  ]
+}

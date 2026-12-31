@@ -1,0 +1,16 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "startup-and-debugging",
+  "title": {
+    "es": "Arranque y depuración",
+    "en": "Startup and debugging"
+  },
+  "summary": {
+    "es": "Qué pasa antes de main() y cómo encontrar un error.",
+    "en": "What happens before main() and how to hunt a bug."
+  },
+  "boss": {
+    "es": "HardFault",
+    "en": "HardFault"
+  }
+}

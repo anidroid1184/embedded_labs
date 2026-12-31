@@ -1,0 +1,148 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000041",
+  "slug": "read-a-sensor",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Leer un sensor de temperatura",
+    "en": "Read a temperature sensor"
+  },
+  "summary": {
+    "es": "De dos bytes por I2C a grados.",
+    "en": "From two I2C bytes to degrees."
+  },
+  "steps": [
+    {
+      "id": "sensor-format",
+      "kind": "concept",
+      "title": {
+        "es": "Lo que dice la hoja de datos",
+        "en": "What the datasheet says"
+      },
+      "narration": {
+        "es": "Nuestro sensor de ejemplo entrega 12 bits repartidos en dos bytes, alineados a la izquierda: los 4 bits de abajo del segundo no se usan. Cada unidad vale 0,0625 °C. Es el formato de sensores muy comunes, como el TMP102.",
+        "en": "Our example sensor delivers 12 bits across two bytes, left-aligned: the low 4 bits of the second byte are unused. Each unit is worth 0.0625 °C. Very common sensors, such as the TMP102, use this format."
+      }
+    },
+    {
+      "id": "i2c-read",
+      "kind": "order",
+      "title": {
+        "es": "Ordena la lectura I2C",
+        "en": "Order the I2C read"
+      },
+      "narration": {
+        "es": "Ordena los pasos para leer el registro 0x00 del sensor.",
+        "en": "Order the steps to read register 0x00 of the sensor."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "START y dirección con bit de escritura",
+            "en": "START and address with the write bit"
+          },
+          {
+            "es": "Enviar el número de registro, 0x00",
+            "en": "Send the register number, 0x00"
+          },
+          {
+            "es": "START repetido y dirección con bit de lectura",
+            "en": "Repeated START and address with the read bit"
+          },
+          {
+            "es": "Recibir dos bytes",
+            "en": "Receive two bytes"
+          },
+          "STOP"
+        ],
+        "explanation": {
+          "es": "Primero dices qué registro quieres y luego cambias de sentido para leerlo.",
+          "en": "First you say which register you want, then you switch direction to read it."
+        }
+      }
+    },
+    {
+      "id": "join",
+      "kind": "bit_op",
+      "title": {
+        "es": "Junta los dos bytes",
+        "en": "Join both bytes"
+      },
+      "narration": {
+        "es": "Llegan 0x19 y 0x80. Con (msb << 8) | lsb tienes 0x1980.",
+        "en": "0x19 and 0x80 arrive. With (msb << 8) | lsb you get 0x1980."
+      },
+      "visual": {
+        "bitWidth": 16,
+        "operator": "OR",
+        "a": 6400,
+        "b": 128
+      }
+    },
+    {
+      "id": "align",
+      "kind": "bit_op",
+      "title": {
+        "es": "Descarta los bits sin usar",
+        "en": "Drop the unused bits"
+      },
+      "narration": {
+        "es": "Baja 4 posiciones: 0x198, que es 408. Multiplicado por 0,0625 son 25,5 °C.",
+        "en": "Move down 4 places: 0x198, which is 408. Times 0.0625 is 25.5 °C."
+      },
+      "visual": {
+        "bitWidth": 16,
+        "operator": "SHR",
+        "a": 6528,
+        "b": 4
+      }
+    },
+    {
+      "id": "no-float",
+      "kind": "concept",
+      "title": {
+        "es": "Sin decimales",
+        "en": "No decimals needed"
+      },
+      "narration": {
+        "es": "Muchos micros no tienen hardware para float. Trabaja en centésimas: 0,0625 °C son 6,25 centésimas, es decir, 25/4.",
+        "en": "Many micros have no float hardware. Work in hundredths: 0.0625 °C is 6.25 hundredths, that is, 25/4."
+      },
+      "tip": {
+        "es": "El int16_t conserva el signo, así también funciona bajo cero.",
+        "en": "The int16_t keeps the sign, so it also works below zero."
+      },
+      "code": {
+        "language": "c",
+        "source": "int16_t raw = (int16_t)((msb << 8) | lsb) >> 4;\nint32_t centi = (int32_t)raw * 25 / 4;   // 408 -> 2550"
+      }
+    },
+    {
+      "id": "sensor-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "El sensor da 0x0A00. ¿Qué temperatura es?",
+        "en": "The sensor gives 0x0A00. What temperature is it?"
+      },
+      "quiz": {
+        "choices": [
+          "160 °C",
+          "25,6 °C",
+          "2,56 °C",
+          "10 °C"
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "0x0A00 >> 4 = 0xA0 = 160, y 160 × 0,0625 = 10.",
+          "en": "0x0A00 >> 4 = 0xA0 = 160, and 160 × 0.0625 = 10."
+        }
+      }
+    }
+  ]
+}
