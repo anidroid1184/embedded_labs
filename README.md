@@ -146,7 +146,8 @@ The kinds of steps and everything a lesson can hold are in [content/README.md](c
 1. Fork this repository and enable workflows in its **Actions** tab.
 2. In **Settings > Pages**, set the source to **GitHub Actions**.
 3. If you renamed the repository, change `VITE_BASE_URL` in `.github/workflows/deploy-pages.yml` to `/your-repo-name/`.
-4. Push to `main`, or run the workflow by hand.
+4. In `apps/frontend/index.html`, change the addresses used when the page is shared.
+5. Push to `main`, or run the workflow by hand.
 
 ## Security / credentials
 
