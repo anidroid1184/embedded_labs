@@ -4,7 +4,7 @@ import type { Mission } from './missions'
 import { Meter } from './Meter'
 import { XP_PER_MISSION } from './progress'
 
-export function Missions({ missions }: { missions: Mission[] }) {
+export function MissionList({ missions }: { missions: Mission[] }) {
   const { t } = useLocale()
   return (
     <ul className="missions">

@@ -2,7 +2,7 @@ import { useLocale } from '@/shared/i18n'
 import { useStudent } from '@/features/student/context'
 import { Mascot } from './Mascot'
 import { Meter } from './Meter'
-import { Missions } from './Missions'
+import { MissionList } from './MissionList'
 import { useGame } from './useGame'
 
 /** Level, streak and today's missions. */
@@ -27,7 +27,7 @@ export function PlayerCard() {
         </div>
       </header>
       <h3>{t('missions.title')}</h3>
-      <Missions missions={missions} />
+      <MissionList missions={missions} />
       <p className="player-card__streak">
         {streak > 0 ? t(streak === 1 ? 'streak.one' : 'streak.many', { n: streak }) : t('streak.none')}
       </p>
