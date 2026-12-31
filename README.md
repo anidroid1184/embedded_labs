@@ -1,33 +1,31 @@
 # Embedded Labs
 
+**Open it here:** https://anidroid1184.github.io/embedded_labs/
+
 **Open-source side project** — a visual lab for learning low-level programming: bits, masks, shifts, and (later) the path toward embedded systems / the kernel.
 
 > Prototype bootstrapped with AI assistance (Cursor). The goal is learning by building: real infrastructure, a visual frontend, and lesson content you extend yourself.
 
-## What it is
+## What it does
 
-A highly visual web app where you **watch bits transform** step by step (AND/OR/XOR/NOT, masks, SHL), featuring:
+- **Watch bits transform** step by step: AND, OR, XOR, NOT, masks and shifts
+- **Step-by-step lessons** in Spanish and English, with a language toggle that is remembered
+- **Progress tracking**: in the browser on the published demo, in Postgres when you run the full stack
 
-- Graphic lesson player + bit-shift animations
-- **ES/EN i18n** with an interactive language toggle (persisted)
-- Lessons & progress API (FastAPI)
-- Docker Compose for a full local stack
-- Lesson 1 complete as a template; Lesson 2 stub for you to fill in
+## How it is made
 
-## Stack (v0.2)
+| Layer | Tech | Where |
+|------|------|------|
+| Frontend | Vite, React, TypeScript | `apps/web` |
+| Backend | Python, FastAPI, SQLAlchemy | `apps/api` |
+| Database | Postgres | `docker-compose.yml` |
+| Lessons | Bilingual JSON | `content/lessons` |
 
-| Layer | Tech |
-|------|------|
-| Frontend | Vite + React + TypeScript (`apps/web`) |
-| Backend | Python — FastAPI + SQLAlchemy (`apps/api`) |
-| DB | Postgres |
-| Infra | Docker Compose |
+The published demo is the static frontend with the lessons bundled, so it needs no server. More detail in [docs/project-overview.md](docs/project-overview.md).
 
-## Live demo
+## Status
 
-GitHub Pages (static frontend, bilingual lessons bundled, progress in `localStorage`):
-
-**https://anidroid1184.github.io/embedded_labs/**
+v0.2, in progress. Lesson 1 (bitwise basics) is complete and works as a template. Lesson 2 is a draft.
 
 ## Quick start
 
