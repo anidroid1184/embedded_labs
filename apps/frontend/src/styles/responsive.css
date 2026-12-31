@@ -1,0 +1,144 @@
+@media (max-width: 900px) {
+  .home__hero {
+    grid-template-columns: 1fr;
+  }
+
+  .player {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+@media (max-width: 900px) {
+  .path-unit {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2rem 0;
+  }
+
+  .path-unit__card {
+    position: static;
+  }
+
+  /* The list of steps becomes one row of bits, so the lesson starts higher */
+  .player__rail {
+    padding: 1rem;
+  }
+
+  .player__rail h1 {
+    margin: 0;
+  }
+
+  .player__summary,
+  .step-list__title {
+    display: none;
+  }
+
+  .step-list {
+    display: flex;
+    gap: 0.35rem;
+    margin-top: 0.75rem;
+  }
+
+  .step-list li {
+    flex: 1;
+    max-width: 3.5rem;
+  }
+
+  .step-list__item {
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .home__hero {
+    margin-bottom: 2.5rem;
+  }
+
+  .app-header__inner {
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    padding: 0.4rem 1rem;
+  }
+
+  .app-header__brand {
+    margin-right: auto;
+  }
+
+  .app-header__nav {
+    order: 1;
+    margin-left: -0.75rem;
+    flex: 1;
+  }
+
+  .app-header__stats {
+    order: 2;
+  }
+
+  .app-header__stats span + span {
+    display: none;
+  }
+
+  .app-header__profile span:last-child {
+    max-width: 6rem;
+  }
+
+  .page-shell {
+    padding: 1rem;
+  }
+
+  .player__stage,
+  .panel {
+    padding: 1rem;
+  }
+
+  .player__nav {
+    flex-wrap: wrap;
+  }
+
+  .player__nav p {
+    order: -1;
+    flex-basis: 100%;
+    margin: 0;
+  }
+
+  .player__nav p + .btn--primary {
+    margin-left: auto;
+  }
+
+  /* 16-bit registers and the activity wrap into two bytes */
+  .bit-row__bits,
+  .register__bits,
+  .bit-canvas__track,
+  .activity {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.3rem;
+  }
+
+  .bit-canvas__tick:nth-child(n + 9) {
+    display: none;
+  }
+
+  .profile-form {
+    flex-direction: column;
+  }
+
+  .profile-form__fields {
+    width: 100%;
+  }
+
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

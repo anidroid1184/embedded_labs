@@ -1,0 +1,181 @@
+/* Profile */
+.profile {
+  max-width: 860px;
+  display: grid;
+  gap: 1.25rem;
+  padding-block: 2rem 4rem;
+}
+
+.profile h1 {
+  margin: 0;
+}
+
+.panel {
+  min-width: 0;
+  padding: 1.5rem;
+  border: 2px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--bg-panel);
+}
+
+.panel h2 {
+  margin: 0 0 0.75rem;
+}
+
+.panel h3 {
+  margin: 1.75rem 0 0;
+}
+
+.panel > p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.profile-form {
+  display: flex;
+  gap: 1.75rem;
+  align-items: flex-start;
+}
+
+.profile-form__fields {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.profile-form__save {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  margin-block: 1rem;
+  font-weight: 600;
+}
+
+.profile-form .field {
+  margin: 0;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.85rem;
+  border: 2px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.field textarea {
+  font-family: var(--font-mono);
+  resize: vertical;
+}
+
+.swatches {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.swatches legend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.swatch {
+  width: 44px;
+  height: 44px;
+  border: 4px solid var(--bg-panel);
+  border-radius: 0.6rem;
+  background: var(--avatar);
+  cursor: pointer;
+}
+
+.swatch:has(:checked) {
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.swatch:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 5px;
+}
+
+.swatch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.figures dt {
+  color: var(--muted);
+}
+
+.figures dd {
+  margin: 0;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.activity {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 2.4rem));
+  gap: 0.35rem;
+}
+
+.activity li {
+  position: relative;
+  width: auto;
+}
+
+.unit-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.unit-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+}
+
+.controls button.is-danger {
+  border-color: var(--cta);
+  color: #ff8a8a;
+}
+
+.confirm {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 2px solid var(--cta);
+  border-radius: 0.5rem;
+}
+
+.confirm p {
+  margin: 0 0 0.75rem;
+}

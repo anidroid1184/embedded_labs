@@ -9,6 +9,7 @@ const base = process.env.VITE_BASE_URL || '/'
 
 export default defineConfig({
   base,
+  resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
   plugins: [
     react(),
     {
