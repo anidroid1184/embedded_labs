@@ -20,7 +20,8 @@
   "dependencies": {
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "7.18.2"
+    "react-router-dom": "7.18.2",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@playwright/test": "1.62.1",
@@ -30,6 +31,7 @@
     "@types/node": "^26.2.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.1.0",
     "ajv": "^8.21.0",
     "ajv-formats": "^3.0.1",
