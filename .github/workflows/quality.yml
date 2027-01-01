@@ -111,7 +111,8 @@ jobs:
   release:
     name: Publish new versions
     needs: gate
-    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule'
+    # !cancelled() is needed because the analysis of the code is skipped in private repositories.
+    if: ${{ !cancelled() && needs.gate.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'schedule' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     concurrency: release
@@ -122,13 +123,13 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Tag each version of CHANGELOG.md that has no tag yet
+      - name: Tag and publish each version of CHANGELOG.md that is missing
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           latest=$(.github/scripts/rules.sh list | tail -1 | cut -d' ' -f1)
           .github/scripts/rules.sh list | while read -r version commit; do
-            if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then continue; fi
+            if gh release view "v$version" >/dev/null 2>&1; then continue; fi
             if [ -z "$commit" ] && [ "$version" != "$latest" ]; then continue; fi
             commit=$(git rev-parse "${commit:-$GITHUB_SHA}")
             .github/scripts/rules.sh notes "$version" > "$RUNNER_TEMP/notes.md"
