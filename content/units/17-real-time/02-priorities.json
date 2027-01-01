@@ -24,7 +24,8 @@
       "narration": {
         "es": "Con un planificador expropiativo, en cuanto una tarea de mayor prioridad está lista, le quita el procesador a la que corría. En FreeRTOS, un número mayor es más prioridad.",
         "en": "With a preemptive scheduler, as soon as a higher-priority task is ready it takes the processor from the running one. In FreeRTOS, a larger number means higher priority."
-      }
+      },
+      "experiment": "scheduler"
     },
     {
       "id": "starvation",
@@ -36,7 +37,23 @@
       "narration": {
         "es": "Si la tarea de mayor prioridad nunca se bloquea, las de abajo no corren jamás. Toda tarea debe esperar algo: un tiempo, un dato o un aviso.",
         "en": "If the highest-priority task never blocks, the ones below never run. Every task must wait for something: time, data or a signal."
-      }
+      },
+      "more": {
+        "es": "En 1997 la sonda Mars Pathfinder se reiniciaba sola en Marte. Una tarea de poca prioridad tenía un recurso que necesitaba la más importante, y una intermedia no la dejaba terminar. Se llama inversión de prioridad. La solución, activada desde la Tierra, fue la herencia: quien tiene el mutex sube de prioridad mientras otro lo espera.",
+        "en": "In 1997 the Mars Pathfinder probe kept resetting itself on Mars. A low priority task held a resource the most important one needed, and a middle one would not let it finish. It is called priority inversion. The fix, turned on from Earth, was inheritance: whoever holds the mutex rises in priority while another waits for it."
+      },
+      "sources": [
+        {
+          "title": "What really happened on Mars Pathfinder",
+          "url": "https://www.cs.unc.edu/~anderson/teach/comp790/papers/mars_pathfinder_long_version.html",
+          "lang": "en"
+        },
+        {
+          "title": "FreeRTOS book: managing shared resources",
+          "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch08.md",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "prio-order",

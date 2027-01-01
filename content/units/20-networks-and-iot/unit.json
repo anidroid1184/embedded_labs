@@ -50,7 +50,7 @@
     },
     {
       "title": "BLE: GATT",
-      "url": "https://learn.adafruit.com/introduction-to-bluetooth-low-energy/gatt?view=all",
+      "url": "https://learn.adafruit.com/introduction-to-bluetooth-low-energy/gatt",
       "kind": "doc",
       "lang": "en",
       "note": {
@@ -66,6 +66,26 @@
       "note": {
         "es": "La introducción oficial de Espressif.",
         "en": "The official introduction by Espressif."
+      }
+    },
+    {
+      "title": "¿Qué es MQTT? (AWS)",
+      "url": "https://aws.amazon.com/es/what-is/mqtt/",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "MQTT explicado en español, con ejemplos.",
+        "en": "MQTT explained in Spanish, with examples."
+      }
+    },
+    {
+      "title": "CBOR",
+      "url": "https://cbor.io/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "El formato binario que reemplaza a JSON en aparatos pequeños.",
+        "en": "The binary format that replaces JSON on small devices."
       }
     }
   ]

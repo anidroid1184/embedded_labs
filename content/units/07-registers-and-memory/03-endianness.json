@@ -52,7 +52,8 @@
             "78"
           ]
         ]
-      }
+      },
+      "experiment": "endian"
     },
     {
       "id": "when-matters",
@@ -64,7 +65,23 @@
       "narration": {
         "es": "Dentro del mismo chip no lo notas. Aparece cuando envías bytes por un cable, lees un sensor que responde en dos partes o miras la memoria con el depurador.",
         "en": "Inside one chip you never notice. It shows up when you send bytes over a wire, read a sensor that answers in two parts or look at memory with a debugger."
-      }
+      },
+      "more": {
+        "es": "Una forma segura de armar un número que llega por la red, sin importar el chip: (uint32_t)b[0] << 24 | (uint32_t)b[1] << 16 | (uint32_t)b[2] << 8 | b[3]. Dice qué byte vale más en vez de copiar la memoria. Los compiladores reconocen el patrón y lo convierten en una sola instrucción.",
+        "en": "A safe way to build a number that arrives over the network, on any chip: (uint32_t)b[0] << 24 | (uint32_t)b[1] << 16 | (uint32_t)b[2] << 8 | b[3]. It says which byte is worth more instead of copying memory. Compilers recognize the pattern and turn it into a single instruction."
+      },
+      "sources": [
+        {
+          "title": "The byte order fiasco",
+          "url": "https://justine.lol/endian.html",
+          "lang": "en"
+        },
+        {
+          "title": "Writing endian-independent code (IBM)",
+          "url": "https://developer.ibm.com/articles/au-endianc/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "join-bytes",

@@ -124,7 +124,24 @@
             "−1"
           ]
         ]
-      }
+      },
+      "experiment": "wrap",
+      "more": {
+        "es": "Para cambiar el signo, invierte todos los bits y suma 1. Con 8 bits, 5 es 00000101, invertido es 11111010, y más 1 da 11111011, que es −5. La ventaja es que el procesador usa la misma suma para números con y sin signo. El precio es que hay un negativo de más: −128 no tiene su +128.",
+        "en": "To change the sign, flip all the bits and add 1. With 8 bits, 5 is 00000101, flipped it is 11111010, and plus 1 gives 11111011, which is −5. The advantage is that the processor uses the same addition for signed and unsigned numbers. The price is one extra negative: −128 has no +128."
+      },
+      "sources": [
+        {
+          "title": "Bits and arithmetic (University of Bristol)",
+          "url": "https://www.cs.bris.ac.uk/~ian/COMS10008/lectures/bits/",
+          "lang": "en"
+        },
+        {
+          "title": "Summary of C/C++ integer rules",
+          "url": "https://www.nayuki.io/page/summary-of-c-cpp-integer-rules",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "int8-range",

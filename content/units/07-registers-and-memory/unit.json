@@ -47,6 +47,36 @@
         "es": "Registros y memoria, capítulo a capítulo.",
         "en": "Registers and memory, chapter by chapter."
       }
+    },
+    {
+      "title": "The byte order fiasco",
+      "url": "https://justine.lol/endian.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Cómo leer bytes en cualquier orden sin equivocarse.",
+        "en": "How to read bytes in any order without mistakes."
+      }
+    },
+    {
+      "title": "Nine ways to break your code using volatile",
+      "url": "https://blog.regehr.org/archives/28",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Lo que volatile promete y lo que no.",
+        "en": "What volatile promises and what it does not."
+      }
+    },
+    {
+      "title": "Peeking inside CMSIS-Packs",
+      "url": "https://interrupt.memfault.com/blog/cmsis-packs",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Qué traen los archivos que describen cada chip.",
+        "en": "What is inside the files that describe each chip."
+      }
     }
   ]
 }

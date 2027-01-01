@@ -6,6 +6,7 @@ import {
   type CType,
   type Declaration,
   type Expression,
+  type Init,
   type ScalarName,
   type Statement,
 } from './types'
@@ -38,9 +39,13 @@ export type VariableView = { name: string; type: string; value: string; changed:
 export type FrameView = { name: string; variables: VariableView[] }
 
 type Block = { type: CType; cells: Cell[]; label: string }
+/** The cells of a block are one after another, also those of its structs and arrays. */
 type Address = { block: Block; index: number }
+/** An address and what is stored there. */
+type Place = Address & { type: CType }
 type Cell = number | Address | null | undefined
-type Value = { type: CType; v: Exclude<Cell, undefined> }
+/** A struct travels as a copy of its cells. */
+type Value = { type: CType; v: number | Address | null | Cell[] }
 type Scope = Map<string, Block>
 type Frame = { name: string; scopes: Scope[] }
 type Signal = 'break' | 'continue' | { value: Value | null } | undefined
@@ -48,16 +53,43 @@ type Signal = 'break' | 'continue' | { value: Value | null } | undefined
 /** Time each statement takes, in milliseconds. Slow, but enough to see millis() move. */
 const STATEMENT_MS = 0.05
 const MAX_DEPTH = 64
+const [CHANGE, RISING] = [1, 3]
+/** A long delay is cut in pieces of this size when there are interrupts to attend. */
+const NAP_MS = 20
 const VOID: CType = { kind: 'void' }
 const FLOAT: CType = { kind: 'scalar', name: 'float', label: 'float' }
 const ULONG: CType = { kind: 'scalar', name: 'u32', label: 'unsigned long' }
 
-const isAddress = (value: unknown): value is Address => typeof value === 'object' && value !== null
+const isAddress = (value: unknown): value is Address =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+
+/** Cells a type takes in a block. */
+const cellsOf = (type: CType): number => {
+  if (type.kind === 'array') return type.size * cellsOf(type.of)
+  if (type.kind === 'struct') return type.fields.reduce((sum, field) => sum + cellsOf(field.type), 0)
+  return 1
+}
+
+/** The name of a cell, as the program would write it: [2].x */
+const pathTo = (type: CType, index: number): string => {
+  if (type.kind === 'array') {
+    const size = cellsOf(type.of)
+    return `[${Math.floor(index / size)}]${pathTo(type.of, index % size)}`
+  }
+  if (type.kind !== 'struct') return ''
+  let left = index
+  for (const field of type.fields) {
+    if (left < cellsOf(field.type)) return `.${field.name}${pathTo(field.type, left)}`
+    left -= cellsOf(field.type)
+  }
+  return ''
+}
 
 export const typeName = (type: CType): string => {
   if (type.kind === 'scalar') return type.label
   if (type.kind === 'pointer') return `${typeName(type.to)} *`
   if (type.kind === 'array') return `${typeName(type.of)}[${type.size}]`
+  if (type.kind === 'struct') return type.name
   return 'void'
 }
 
@@ -70,6 +102,7 @@ export class Machine {
 
   private readonly program: CProgram
   private readonly rules: BoardRules
+  private readonly isUno: boolean
   private readonly inputs = new Map<number, number>()
   private readonly schedule: InputEvent[]
   private readonly globals: Scope = new Map()
@@ -78,15 +111,21 @@ export class Machine {
   private readonly process: Generator<RunEvent, void>
   private readonly builtins: Record<string, number>
   private seen = new Map<string, string>()
+  /** The function of each pin, and the kind of change it waits for. */
+  private readonly handlers = new Map<number, { run: CFunction; mode: number }>()
+  private readonly pending = new Set<number>()
+  private interruptsOn = true
+  private inInterrupt = false
   private ended = false
 
   constructor(program: CProgram, board: BoardId = 'uno', schedule: InputEvent[] = []) {
     this.program = program
     this.rules = BOARD_RULES[board]
+    this.isUno = board === 'uno'
     this.schedule = [...schedule].sort((a, b) => a.at - b.at)
     this.builtins = {
       HIGH: 1, LOW: 0, INPUT: 0, OUTPUT: 1, INPUT_PULLUP: 2, true: 1, false: 0, NULL: 0,
-      DEC: 10, HEX: 16, BIN: 2, ...this.rules.analog,
+      CHANGE: 1, FALLING: 2, RISING: 3, DEC: 10, HEX: 16, BIN: 2, ...this.rules.analog,
       ...(this.rules.led === undefined ? {} : { LED_BUILTIN: this.rules.led }),
     }
     this.process = this.main()
@@ -102,7 +141,13 @@ export class Machine {
   }
 
   setInput(pin: number, value: number): void {
+    const isHigh = () => (this.inputs.get(pin) ?? (this.pins.get(pin)?.mode === 'pullup' ? 1 : 0)) > 0
+    const before = isHigh()
     this.inputs.set(pin, value)
+    const handler = this.handlers.get(pin)
+    if (!handler || before === isHigh()) return
+    // The chip remembers one change for each pin until it can attend to it
+    if (handler.mode === CHANGE || (handler.mode === RISING) === isHigh()) this.pending.add(pin)
   }
 
   /** Value of a global at this moment, for the goals. */
@@ -132,19 +177,31 @@ export class Machine {
   }
 
   private show(block: Block): string {
-    const { type } = block
     const one = (cell: Cell, cellType: CType): string => {
       if (cell === undefined) return '?'
       if (cell === null) return 'NULL'
-      if (isAddress(cell)) return `&${cell.block.label}${cell.block.type.kind === 'array' ? `[${cell.index}]` : ''}`
+      if (isAddress(cell)) return `&${cell.block.label}${pathTo(cell.block.type, cell.index)}`
       if (cellType.kind === 'scalar' && cellType.name === 'bool') return cell ? 'true' : 'false'
       if (cellType.kind === 'scalar' && cellType.name === 'float') return String(Number(cell.toPrecision(6)))
       if (cellType === CHAR && cell > 31 && cell < 127) return `${cell} '${String.fromCharCode(cell)}'`
       return String(cell)
     }
-    if (type.kind !== 'array') return one(block.cells[0], type)
-    const cells = block.cells.slice(0, 12).map((cell) => one(cell, type.of))
-    return `{${cells.join(', ')}${block.cells.length > 12 ? ', …' : ''}}`
+    const all = (type: CType, at: number): string => {
+      if (type.kind === 'struct') {
+        let next = at
+        const parts = type.fields.map((field) => {
+          const text = `${field.name}: ${all(field.type, next)}`
+          next += cellsOf(field.type)
+          return text
+        })
+        return `{${parts.join(', ')}}`
+      }
+      if (type.kind !== 'array') return one(block.cells[at], type)
+      const size = cellsOf(type.of)
+      const parts = Array.from({ length: Math.min(12, type.size) }, (_, index) => all(type.of, at + index * size))
+      return `{${parts.join(', ')}${type.size > 12 ? ', …' : ''}}`
+    }
+    return all(block.type, 0)
   }
 
   // --- numbers
@@ -179,6 +236,7 @@ export class Machine {
       if (typeof value.v === 'number') throw new CError('type', line, typeName(type))
       return { type, v: value.v }
     }
+    if (type.kind === 'struct' && value.type === type) return value
     throw new CError('type', line, typeName(type))
   }
 
@@ -209,7 +267,8 @@ export class Machine {
         return compared(same === (op === '=='))
       }
       if (isAddress(left.v) && isAddress(right.v)) {
-        const distance = left.v.index - right.v.index
+        const size = left.type.kind === 'pointer' ? cellsOf(left.type.to) : 1
+        const distance = (left.v.index - right.v.index) / size
         if (op === '-') return { type: INT, v: distance }
         if (op === '<') return compared(distance < 0)
         if (op === '>') return compared(distance > 0)
@@ -217,7 +276,8 @@ export class Machine {
         if (op === '>=') return compared(distance >= 0)
       }
       if (isAddress(left.v) && typeof right.v === 'number' && (op === '+' || op === '-')) {
-        const move = op === '+' ? right.v : -right.v
+        const size = left.type.kind === 'pointer' ? cellsOf(left.type.to) : 1
+        const move = (op === '+' ? right.v : -right.v) * size
         return { type: left.type, v: { block: left.v.block, index: left.v.index + move } }
       }
       throw new CError('type', line, op)
@@ -268,49 +328,73 @@ export class Machine {
     return this.globals.get(name)
   }
 
-  private check({ block, index }: Address, line: number): void {
-    if (index < 0 || index >= block.cells.length) throw new CError('bounds', line, `${block.label}[${index}]`)
+  private check({ block, index, type }: Place, line: number): void {
+    const size = cellsOf(type)
+    if (index >= 0 && index + size <= block.cells.length) return
+    const each = block.type.kind === 'array' ? cellsOf(block.type.of) : 1
+    throw new CError('bounds', line, `${block.label}[${Math.floor(index / each)}]`)
   }
 
-  private read(address: Address, line: number): Value {
-    this.check(address, line)
-    const { block, index } = address
-    const type = block.type.kind === 'array' ? block.type.of : block.type
+  private read(place: Place, line: number): Value {
+    const { block, index, type } = place
+    // An array on its own is the address of its first element
+    if (type.kind === 'array') return { type: { kind: 'pointer', to: type.of }, v: { block, index } }
+    this.check(place, line)
+    if (type.kind === 'struct') return { type, v: block.cells.slice(index, index + cellsOf(type)) }
     const v = block.cells[index]
-    if (v === undefined) throw new CError('uninitialized', line, block.label)
+    if (v === undefined) throw new CError('uninitialized', line, `${block.label}${pathTo(block.type, index)}`)
     return { type, v }
   }
 
-  private write(address: Address, value: Value, line: number, isInit = false): Value {
-    this.check(address, line)
-    const { block, index } = address
-    const type = block.type.kind === 'array' ? block.type.of : block.type
+  private write(place: Place, value: Value, line: number, isInit = false): Value {
+    const { block, index, type } = place
+    if (type.kind === 'array') throw new CError('type', line, block.label)
+    this.check(place, line)
     if (!isInit && type.kind === 'scalar' && type.isConst) throw new CError('const', line, block.label)
     const converted = this.convert(value, type, line)
-    block.cells[index] = converted.v
+    if (Array.isArray(converted.v)) block.cells.splice(index, converted.v.length, ...converted.v)
+    else block.cells[index] = converted.v
     return converted
   }
 
-  private *target(node: Expression): Generator<RunEvent, Address> {
+  private *target(node: Expression): Generator<RunEvent, Place> {
     if (node.kind === 'name') {
       const block = this.find(node.name)
       if (!block) throw new CError('unknown', node.line, node.name)
-      if (block.type.kind === 'array') throw new CError('type', node.line, node.name)
-      return { block, index: 0 }
+      return { block, index: 0, type: block.type }
     }
     if (node.kind === 'index') {
       const base = yield* this.evaluate(node.base)
       const index = yield* this.evaluate(node.index)
       return this.follow(this.arithmetic('+', base, index, node.line), node.line)
     }
+    if (node.kind === 'member') {
+      const owner = yield* this.owner(node)
+      if (owner.type.kind !== 'struct') throw new CError('type', node.line, node.isPointer ? '->' : '.')
+      let { index } = owner
+      for (const field of owner.type.fields) {
+        if (field.name === node.name) return { block: owner.block, index, type: field.type }
+        index += cellsOf(field.type)
+      }
+      throw new CError('unknown', node.line, node.name)
+    }
     if (node.kind === 'unary' && node.op === '*') return this.follow(yield* this.evaluate(node.value), node.line)
     throw new CError('type', node.line, '=')
   }
 
-  private follow(pointer: Value, line: number): Address {
+  /** The struct a member belongs to. */
+  private *owner({ base, isPointer, line }: Expression & { kind: 'member' }): Generator<RunEvent, Place> {
+    if (isPointer) return this.follow(yield* this.evaluate(base), line)
+    if (base.kind === 'name' || base.kind === 'index' || base.kind === 'member' || base.kind === 'unary') return yield* this.target(base)
+    // What a function returns has no place of its own
+    const { type, v } = yield* this.evaluate(base)
+    return { block: { type, label: typeName(type), cells: Array.isArray(v) ? [...v] : [v] }, index: 0, type }
+  }
+
+  private follow(pointer: Value, line: number): Place {
     if (pointer.type.kind !== 'pointer') throw new CError('type', line, '*')
     if (!isAddress(pointer.v)) throw new CError('null', line)
-    return pointer.v
+    return { ...pointer.v, type: pointer.type.to }
   }
 
   private *declare(item: Declaration, scope: Scope): Generator<RunEvent, void> {
@@ -320,22 +404,59 @@ export class Machine {
       scope.set(item.name, saved)
       return
     }
-    const isArray = item.type.kind === 'array'
-    const size = item.type.kind === 'array' ? item.type.size : 1
-    const startsAtZero = scope === this.globals || item.isStatic || Array.isArray(item.init)
-    const block: Block = {
-      type: item.type,
-      label: item.name,
-      cells: Array.from({ length: size }, () => (startsAtZero ? 0 : undefined)),
-    }
-    if (startsAtZero && item.type.kind === 'pointer') block.cells = [null]
-    const values = item.init === undefined ? [] : Array.isArray(item.init) ? item.init : [item.init]
-    if (isArray !== Array.isArray(item.init) && item.init !== undefined) throw new CError('type', item.line, item.name)
-    for (const [index, node] of values.entries()) {
-      this.write({ block, index }, yield* this.evaluate(node), item.line, true)
-    }
+    const block: Block = { type: item.type, label: item.name, cells: [] }
+    const isZero = scope === this.globals || item.isStatic || item.init?.kind === 'list' || item.type.kind === 'array' && item.init !== undefined
+    block.cells = Array.from({ length: cellsOf(item.type) }, () => undefined)
+    if (isZero) this.clear({ block, index: 0, type: item.type })
+    if (item.init) yield* this.fill({ block, index: 0, type: item.type }, item.init)
     if (item.isStatic) this.statics.set(item, block)
     scope.set(item.name, block)
+  }
+
+  /** Numbers start at 0 and pointers at NULL. */
+  private clear({ block, index, type }: Place): void {
+    if (type.kind === 'array') {
+      const size = cellsOf(type.of)
+      for (let i = 0; i < type.size; i += 1) this.clear({ block, index: index + i * size, type: type.of })
+    } else if (type.kind === 'struct') {
+      let next = index
+      for (const field of type.fields) {
+        this.clear({ block, index: next, type: field.type })
+        next += cellsOf(field.type)
+      }
+    } else block.cells[index] = type.kind === 'pointer' ? null : 0
+  }
+
+  /** Gives a variable its first value. */
+  private *fill(place: Place, init: Init): Generator<RunEvent, void> {
+    const { block, index, type } = place
+    if (type.kind === 'array' && init.kind === 'string') {
+      const text = [...init.value, '\0']
+      // The array can leave out the final zero, but nothing else
+      if (text.length - 1 > type.size) throw new CError('bounds', init.line, block.label)
+      text.slice(0, type.size).forEach((char, i) => {
+        block.cells[index + i] = char.charCodeAt(0)
+      })
+      return
+    }
+    if (init.kind !== 'list') {
+      this.write(place, yield* this.evaluate(init), init.line, true)
+      return
+    }
+    if (type.kind === 'array') {
+      if (init.items.length > type.size) throw new CError('bounds', init.line, block.label)
+      const size = cellsOf(type.of)
+      for (const [i, { value }] of init.items.entries()) yield* this.fill({ block, index: index + i * size, type: type.of }, value)
+      return
+    }
+    if (type.kind !== 'struct') throw new CError('type', init.line, block.label)
+    for (const [i, { field, value }] of init.items.entries()) {
+      const position = field === undefined ? i : type.fields.findIndex(({ name }) => name === field)
+      const found = type.fields[position]
+      if (!found) throw new CError(field === undefined ? 'bounds' : 'unknown', init.line, field ?? block.label)
+      const before = type.fields.slice(0, position).reduce((sum, item) => sum + cellsOf(item.type), 0)
+      yield* this.fill({ block, index: index + before, type: found.type }, value)
+    }
   }
 
   // --- expressions
@@ -356,19 +477,15 @@ export class Machine {
       }
       case 'name': {
         const block = this.find(node.name)
-        if (block) {
-          if (block.type.kind !== 'array') return this.read({ block, index: 0 }, line)
-          return { type: { kind: 'pointer', to: block.type.of }, v: { block, index: 0 } }
-        }
+        if (block) return this.read({ block, index: 0, type: block.type }, line)
         const value = this.program.constants.get(node.name) ?? this.builtins[node.name]
         if (value === undefined) throw new CError('unknown', line, node.name)
         return { type: INT, v: value }
       }
       case 'unary': {
         if (node.op === '&') {
-          const address = yield* this.target(node.value)
-          const { type } = address.block
-          return { type: { kind: 'pointer', to: type.kind === 'array' ? type.of : type }, v: address }
+          const { block, index, type } = yield* this.target(node.value)
+          return { type: { kind: 'pointer', to: type.kind === 'array' ? type.of : type }, v: { block, index } }
         }
         const value = yield* this.evaluate(node.value)
         if (node.op === '*') return this.read(this.follow(value, line), line)
@@ -402,12 +519,14 @@ export class Machine {
       case 'choose':
         return yield* this.evaluate(this.truth(yield* this.evaluate(node.test)) ? node.yes : node.no)
       case 'index':
+      case 'member':
         return this.read(yield* this.target(node), line)
       case 'cast':
         return this.convert(yield* this.evaluate(node.value), node.type, line)
       case 'size': {
-        const array = node.value?.kind === 'name' ? this.find(node.value.name)?.type : undefined
-        const type = node.type ?? array ?? (yield* this.evaluate(node.value!)).type
+        const { value } = node
+        const hasPlace = value?.kind === 'index' || value?.kind === 'member' || (value?.kind === 'name' && this.find(value.name))
+        const type = node.type ?? (hasPlace ? yield* this.target(value!) : yield* this.evaluate(value!)).type
         return { type: INT, v: this.sizeOf(type) }
       }
       case 'call':
@@ -417,13 +536,28 @@ export class Machine {
 
   private sizeOf(type: CType): number {
     if (type.kind === 'array') return type.size * this.sizeOf(type.of)
+    if (type.kind === 'struct') {
+      // Each field starts where its size divides the address, and the gaps count too
+      const up = (size: number, to: number) => Math.ceil(size / to) * to
+      const end = type.fields.reduce((at, field) => up(at, this.alignOf(field.type)) + this.sizeOf(field.type), 0)
+      return up(end, this.alignOf(type))
+    }
     if (type.kind === 'pointer') return this.rules.intBits / 8
     if (type.kind === 'void') return 1
     if (type.name === 'float') return 4
     return type.name === 'bool' ? 1 : this.bits(type.name).bits / 8
   }
 
+  private alignOf(type: CType): number {
+    // An 8-bit chip reads byte by byte, so it needs no gaps
+    if (this.rules.intBits === 16) return 1
+    if (type.kind === 'array') return this.alignOf(type.of)
+    if (type.kind === 'struct') return Math.max(1, ...type.fields.map((field) => this.alignOf(field.type)))
+    return this.sizeOf(type)
+  }
+
   private *call(name: string, nodes: Expression[], line: number): Generator<RunEvent, Value> {
+    if (name === 'attachInterrupt') return yield* this.attach(nodes, line)
     const args: Value[] = []
     for (const node of nodes) args.push(yield* this.evaluate(node))
     const own = this.program.functions.get(name)
@@ -431,13 +565,64 @@ export class Machine {
     return yield* this.library(name, args, line)
   }
 
+  private *attach([pinNode, handler, modeNode]: Expression[], line: number): Generator<RunEvent, Value> {
+    if (!modeNode) throw new CError('arguments', line, 'attachInterrupt')
+    const number = Number((yield* this.evaluate(pinNode)).v)
+    // The Uno names them 0 and 1, and they live on pins 2 and 3
+    const pin = this.isUno ? [2, 3][number] : number
+    if (pin === undefined || pin < 0 || pin > this.rules.digital) throw new CError('pin', line, String(number))
+    const run = handler.kind === 'name' ? this.program.functions.get(handler.name) : undefined
+    if (!run) throw new CError('unknown', line, handler.kind === 'name' ? handler.name : 'ISR')
+    if (run.params.length > 0) throw new CError('arguments', line, run.name)
+    this.handlers.set(pin, { run, mode: Number((yield* this.evaluate(modeNode)).v) })
+    return { type: VOID, v: 0 }
+  }
+
+  /** Runs what the pins have asked for, one at a time and never one inside another. */
+  private *attend(): Generator<RunEvent, void> {
+    while (this.interruptsOn && !this.inInterrupt && this.pending.size > 0) {
+      const pin = Math.min(...this.pending)
+      this.pending.delete(pin)
+      const handler = this.handlers.get(pin)
+      if (!handler) continue
+      const { line } = this
+      this.inInterrupt = true
+      yield* this.run(handler.run, [], handler.run.line)
+      this.inInterrupt = false
+      this.line = line
+    }
+  }
+
+  /** Brings the inputs up to the present. */
+  private listen(): void {
+    while (this.schedule.length > 0 && this.schedule[0].at <= this.time) {
+      const event = this.schedule.shift()!
+      this.setInput(event.pin, event.value)
+    }
+  }
+
+  private *wait(ms: number): Generator<RunEvent, void> {
+    const end = this.time + ms
+    while (this.handlers.size > 0 && this.time < end) {
+      const next = this.schedule[0]?.at ?? Infinity
+      const nap = Math.max(0, Math.min(NAP_MS, end - this.time, next - this.time))
+      this.time += nap
+      yield { kind: 'wait', ms: nap }
+      this.listen()
+      yield* this.attend()
+    }
+    const rest = Math.max(0, end - this.time)
+    this.time += rest
+    yield { kind: 'wait', ms: rest }
+  }
+
   private *run(callee: CFunction, args: Value[], line: number): Generator<RunEvent, Value> {
     if (args.length !== callee.params.length) throw new CError('arguments', line, callee.name)
     if (this.frames.length >= MAX_DEPTH) throw new CError('recursion', line, callee.name)
     const scope: Scope = new Map()
     callee.params.forEach(({ name, type }, i) => {
-      const block: Block = { type, label: name, cells: [undefined] }
-      this.write({ block, index: 0 }, args[i], line, true)
+      const block: Block = { type, label: name, cells: Array.from({ length: cellsOf(type) }, () => undefined) }
+      this.write({ block, index: 0, type }, args[i], line, true)
       scope.set(name, block)
     })
     this.frames.push({ name: callee.name, scopes: [scope] })
@@ -468,10 +653,7 @@ export class Machine {
   }
 
   private input(pin: number): number | undefined {
-    while (this.schedule.length > 0 && this.schedule[0].at <= this.time) {
-      const event = this.schedule.shift()!
-      this.inputs.set(event.pin, event.value)
-    }
+    this.listen()
     return this.inputs.get(pin)
   }
 
@@ -556,11 +738,25 @@ export class Machine {
       case 'delay_ms':
       case 'sleep_ms': {
         needs(1)
-        const ms = Math.max(0, number(0))
-        this.time += ms
-        yield { kind: 'wait', ms }
+        // It counts with an interrupt of its own, which cannot run inside another one
+        if (this.inInterrupt) throw new CError('isr', line, name)
+        yield* this.wait(Math.max(0, number(0)))
         return nothing
       }
+      case 'digitalPinToInterrupt': {
+        needs(1)
+        const pin = number(0)
+        return { type: INT, v: this.isUno ? [2, 3].indexOf(pin) : pin }
+      }
+      case 'detachInterrupt':
+        needs(1)
+        this.handlers.delete(this.isUno ? [2, 3][number(0)] : number(0))
+        return nothing
+      case 'noInterrupts':
+      case 'interrupts':
+        needs(0)
+        this.interruptsOn = name === 'interrupts'
+        return nothing
       case 'delayMicroseconds':
         needs(1)
         this.time += number(0) / 1000
@@ -615,6 +811,8 @@ export class Machine {
   private *pause(line: number): Generator<RunEvent, void> {
     this.line = line
     this.time += STATEMENT_MS
+    this.listen()
+    yield* this.attend()
     yield { kind: 'line', line }
   }
 

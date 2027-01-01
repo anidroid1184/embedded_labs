@@ -28,7 +28,23 @@
       "code": {
         "language": "c",
         "source": "void blink(void *arg) {\n  for (;;) {\n    digitalWrite(2, !digitalRead(2));\n    vTaskDelay(pdMS_TO_TICKS(500));   // lets others run\n  }\n}\n\nvoid setup() {\n  pinMode(2, OUTPUT);\n  xTaskCreatePinnedToCore(blink, \"blink\", 2048, NULL, 1, NULL, 1);\n}"
-      }
+      },
+      "more": {
+        "es": "xTaskCreatePinnedToCore fija una tarea a un núcleo. Wi-Fi y Bluetooth suelen vivir en el 0, y el loop de Arduino en el 1. Con dos núcleos, apagar interrupciones ya no protege: el otro sigue corriendo. Para eso está portENTER_CRITICAL con un spinlock, que deja al otro núcleo esperando unos instantes.",
+        "en": "xTaskCreatePinnedToCore ties a task to a core. Wi-Fi and Bluetooth usually live on 0, and the Arduino loop on 1. With two cores, turning interrupts off no longer protects you: the other one keeps running. That is what portENTER_CRITICAL with a spinlock is for, which keeps the other core waiting for a moment."
+      },
+      "sources": [
+        {
+          "title": "FreeRTOS on two cores (ESP-IDF)",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/freertos_idf.html",
+          "lang": "en"
+        },
+        {
+          "title": "Watchdogs (ESP-IDF)",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "task-wdt",

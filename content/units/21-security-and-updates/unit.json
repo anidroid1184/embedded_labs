@@ -47,6 +47,46 @@
         "es": "Cómo elige el ESP32 qué versión arrancar.",
         "en": "How the ESP32 picks which version to start."
       }
+    },
+    {
+      "title": "Guía de seguridad IoT (INCIBE)",
+      "url": "https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia-de-seguridad-iot.pdf",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "Guía española para instalar y usar dispositivos conectados.",
+        "en": "A Spanish guide to installing and using connected devices."
+      }
+    },
+    {
+      "title": "Consumer IoT security (ETSI)",
+      "url": "https://www.etsi.org/technologies/consumer-iot-security",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "La norma europea de seguridad para aparatos de consumo.",
+        "en": "The European security standard for consumer devices."
+      }
+    },
+    {
+      "title": "MCUboot walkthrough",
+      "url": "https://interrupt.memfault.com/blog/mcuboot-overview",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Un bootloader libre explicado paso a paso.",
+        "en": "An open bootloader explained step by step."
+      }
+    },
+    {
+      "title": "Device Firmware Update Cookbook",
+      "url": "https://interrupt.memfault.com/blog/device-firmware-update-cookbook",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Recetas para actualizar firmware sin sustos.",
+        "en": "Recipes for updating firmware without scares."
+      }
     }
   ]
 }

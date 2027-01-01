@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/ibm-plex-sans':
+        specifier: ^6.0.2
+        version: 6.0.2
+      '@fontsource-variable/jetbrains-mono':
+        specifier: ^6.0.2
+        version: 6.0.2
       react:
         specifier: ^19.2.8
         version: 19.2.8
@@ -302,6 +308,12 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource-variable/ibm-plex-sans@6.0.2':
+    resolution: {integrity: sha512-wfWqqQ5O27vEkAUZedy5Nt50RHG07lzC+kM9fKwfjx+CUNEYEfiVmg1/2yFMyRod/EHsZnRn2RFqhFV7qvFgdw==}
+
+  '@fontsource-variable/jetbrains-mono@6.0.2':
+    resolution: {integrity: sha512-ZtMKYw/1Ls+hGmccjoLraPvM+sYCSMZx5A57ULC6aQJ+ppp1QWZGbas/7rz6a9FOJb6f/FvQBf3rKf/N90eWxw==}
 
   '@jridgewell/sourcemap-codec@1.5.5':
     resolution: {integrity: sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og==}
@@ -1452,6 +1464,10 @@ snapshots:
     optional: true
 
   '@exodus/bytes@1.16.0': {}
+
+  '@fontsource-variable/ibm-plex-sans@6.0.2': {}
+
+  '@fontsource-variable/jetbrains-mono@6.0.2': {}
 
   '@jridgewell/sourcemap-codec@1.5.5': {}
 

@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+/* The fonts come with the app, so it also looks right without a connection */
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource-variable/jetbrains-mono';
 @import './base.css';
 @import './bits.css';
 @import './header.css';
@@ -8,4 +10,5 @@
 @import './game.css';
 /* Last: it adjusts everything above */
 @import './lab.css';
+@import './explore.css';
 @import './responsive.css';

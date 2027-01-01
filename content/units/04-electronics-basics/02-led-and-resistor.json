@@ -74,7 +74,24 @@
             "260 Ω → 270 Ω"
           ]
         ]
-      }
+      },
+      "experiment": "ohm",
+      "more": {
+        "es": "Cada color tiene su caída: un LED rojo ronda los 2 V, y uno azul o blanco los 3 V. Con 3.3 V de alimentación a un LED azul le quedan 0.3 V para la resistencia, y cualquier variación cambia mucho el brillo. Por eso los azules se alimentan mejor con 5 V, aunque los controle un pin de 3.3 V a través de un transistor.",
+        "en": "Each color has its own drop: a red LED is around 2 V, and a blue or white one around 3 V. With a 3.3 V supply, a blue LED leaves 0.3 V for the resistor, and any variation changes the brightness a lot. Blue ones do better from 5 V, even if a 3.3 V pin controls them through a transistor."
+      },
+      "sources": [
+        {
+          "title": "Cómo seleccionar una resistencia para un LED (DigiKey)",
+          "url": "https://www.digikey.com/es/blog/atm-how-to-select-a-resistor-for-an-led",
+          "lang": "es"
+        },
+        {
+          "title": "Logic Levels",
+          "url": "https://learn.sparkfun.com/tutorials/logic-levels/all",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "led-quiz",

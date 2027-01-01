@@ -182,7 +182,23 @@
       "narration": {
         "es": "El kernel usa la licencia GPLv2: si vendes un aparato con Linux, debes ofrecer el código del kernel que lleva dentro, con tus cambios. Tus programas aparte pueden ser cerrados.",
         "en": "The kernel uses the GPLv2 license: if you sell a device with Linux, you must offer the source of the kernel inside it, with your changes. Your separate programs may stay closed."
-      }
+      },
+      "more": {
+        "es": "La GPL pide que quien recibe el aparato pueda obtener el código fuente de esas partes, con tus cambios y las instrucciones para compilarlo. Tu aplicación, si corre aparte y no se enlaza con código GPL, puede seguir siendo privada. Yocto y Buildroot generan la lista de licencias de la imagen: pídela en cada versión.",
+        "en": "The GPL asks that whoever receives the device can get the source code of those parts, with your changes and the build instructions. Your application, if it runs on its own and does not link with GPL code, can stay private. Yocto and Buildroot generate the list of licenses in the image: ask for it in every release."
+      },
+      "sources": [
+        {
+          "title": "Embedded Linux (Bootlin)",
+          "url": "https://bootlin.com/doc/training/embedded-linux/embedded-linux-slides.pdf",
+          "lang": "en"
+        },
+        {
+          "title": "Yocto Project: Overview",
+          "url": "https://docs.yoctoproject.org/overview-manual/intro.html",
+          "lang": "en"
+        }
+      ]
     }
   ]
 }

@@ -40,7 +40,23 @@
       "code": {
         "language": "c",
         "source": "# read a temperature, in thousandths of a degree\ncat /sys/class/thermal/thermal_zone0/temp\n\n# list the GPIO lines, and turn one on\ngpioinfo\ngpioset -c gpiochip0 17=1"
-      }
+      },
+      "more": {
+        "es": "La forma antigua, /sys/class/gpio, está marcada como obsoleta. La actual es /dev/gpiochip0 con la biblioteca libgpiod, que avisa de los cambios sin preguntar en un bucle y libera el pin si tu programa muere. Para un LED o un botón fijos, mejor todavía: decláralos en el device tree y usa los drivers que ya existen.",
+        "en": "The old way, /sys/class/gpio, is marked as obsolete. The current one is /dev/gpiochip0 with the libgpiod library, which reports changes without polling and frees the pin if your program dies. For a fixed LED or button, better still: declare them in the device tree and use the drivers that already exist."
+      },
+      "sources": [
+        {
+          "title": "Using GPIO Lines in Linux",
+          "url": "https://docs.kernel.org/driver-api/gpio/using-gpio.html",
+          "lang": "en"
+        },
+        {
+          "title": "Linux kernel and drivers (Bootlin)",
+          "url": "https://bootlin.com/doc/training/linux-kernel/linux-kernel-slides.pdf",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "paths",

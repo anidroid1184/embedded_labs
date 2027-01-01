@@ -24,7 +24,23 @@
       "narration": {
         "es": "El termostato mide la temperatura, enciende un calefactor, muestra el estado y recuerda la temperatura elegida. Cada frase apunta a una parte del chip.",
         "en": "The thermostat measures temperature, turns on a heater, shows its state and remembers the chosen temperature. Each phrase points to a part of the chip."
-      }
+      },
+      "more": {
+        "es": "Un buen requisito se puede comprobar. «Que responda rápido» no se puede. «Enciende el ventilador menos de 2 segundos después de pasar de 30 °C» sí. Escribe también lo que no hará: evita meses de discusiones. Y numera cada uno, para que cada prueba diga cuál comprueba.",
+        "en": "A good requirement can be checked. \"It should respond fast\" cannot. \"Turns the fan on less than 2 seconds after going above 30 °C\" can. Write down what it will not do as well: it saves months of arguments. And number each one, so that every test says which one it checks."
+      },
+      "sources": [
+        {
+          "title": "Embedded Engineering Roadmap",
+          "url": "https://github.com/m3y54m/embedded-engineering-roadmap",
+          "lang": "en"
+        },
+        {
+          "title": "Embedded Artistry: Beginners",
+          "url": "https://embeddedartistry.com/beginners/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "parts",

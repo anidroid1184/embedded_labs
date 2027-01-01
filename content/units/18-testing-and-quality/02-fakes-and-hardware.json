@@ -24,7 +24,23 @@
       "narration": {
         "es": "Si tu lógica llama a sensor_read() y no al registro, en las pruebas puedes cambiar esa función por una falsa que devuelve lo que tú quieras: 200 grados, un error o un dato viejo. Casos que en la mesa son difíciles de provocar.",
         "en": "If your logic calls sensor_read() and not the register, in tests you can swap that function for a fake that returns whatever you want: 200 degrees, an error or an old reading. Cases that are hard to provoke on the bench."
-      }
+      },
+      "more": {
+        "es": "Hay un nivel intermedio entre el PC y el laboratorio: emuladores como QEMU o Renode corren tu binario real para Cortex-M y simulan los periféricos. Entran en la integración continua y corren en cada cambio. El último nivel es una placa conectada a un servidor que la programa y la prueba sola cada noche.",
+        "en": "There is a middle level between the PC and the lab: emulators like QEMU or Renode run your real Cortex-M binary and simulate the peripherals. They fit into continuous integration and run on every change. The last level is a board wired to a server that flashes and tests it by itself every night."
+      },
+      "sources": [
+        {
+          "title": "Renode",
+          "url": "https://renode.io/",
+          "lang": "en"
+        },
+        {
+          "title": "Unit-testing embedded C with Ceedling",
+          "url": "https://dmitryfrank.com/articles/unit_testing_embedded_c_applications",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "fake",

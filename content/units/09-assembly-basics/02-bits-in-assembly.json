@@ -52,7 +52,23 @@
             "right": "lsr"
           }
         ]
-      }
+      },
+      "more": {
+        "es": "Cortex-M3 y superiores tienen instrucciones para campos de bits: BFI mete un valor en medio de un registro y UBFX lo saca, cada una en un paso. Cortex-M0 no las tiene, y el compilador usa varias. El mismo código en C puede ocupar distinto según el chip para el que compiles.",
+        "en": "Cortex-M3 and above have instructions for bit fields: BFI puts a value in the middle of a register and UBFX takes it out, each in one step. Cortex-M0 lacks them, and the compiler uses several. The same C code can take different space depending on the chip you compile for."
+      },
+      "sources": [
+        {
+          "title": "Worksheet: bits and fields",
+          "url": "https://www.cse.scu.edu/~dlewis/book3/worksheets/8-BitwiseAndBitfield.pdf",
+          "lang": "en"
+        },
+        {
+          "title": "Assembly Basics Cheatsheet",
+          "url": "https://azeria-labs.com/assembly-basics-cheatsheet/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "mask-asm",

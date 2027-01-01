@@ -28,7 +28,24 @@
       "code": {
         "language": "c",
         "source": "topic:    home/kitchen/temperature\npayload:  21.5\n\nhome/+/temperature     // any room\nhome/#                 // everything in the house"
-      }
+      },
+      "experiment": "mqtt",
+      "more": {
+        "es": "Tres detalles que resuelven casos reales. Un mensaje retenido se guarda en el broker y lo recibe cualquiera que llegue después: ideal para el estado actual. El último deseo lo publica el broker si desapareces sin despedirte. Y la calidad de servicio: 0 puede perder mensajes, 1 puede repetirlos y 2 entrega una sola vez, pero cuesta más.",
+        "en": "Three details that solve real cases. A retained message stays in the broker and anyone who arrives later receives it: ideal for the current state. The last will is published by the broker if you vanish without saying goodbye. And quality of service: 0 may lose messages, 1 may repeat them and 2 delivers exactly once, but costs more."
+      },
+      "sources": [
+        {
+          "title": "¿Qué es MQTT? (AWS)",
+          "url": "https://aws.amazon.com/es/what-is/mqtt/",
+          "lang": "es"
+        },
+        {
+          "title": "MQTT Essentials",
+          "url": "https://www.hivemq.com/blog/mqtt-essentials-part-1-introducing-mqtt",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "qos",

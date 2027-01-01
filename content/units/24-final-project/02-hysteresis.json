@@ -24,7 +24,23 @@
       "narration": {
         "es": "Si enciendes por debajo de 20 °C y apagas en 20 °C, el ruido del sensor cruza la línea varias veces por segundo. El relé se gasta en días.",
         "en": "If you turn on below 20 °C and off at 20 °C, sensor noise crosses the line several times per second. The relay wears out in days."
-      }
+      },
+      "more": {
+        "es": "Un relé mecánico aguanta un número limitado de cambios con carga, a menudo unos 100 000. Si cambia cada segundo, dura poco más de un día. Otra defensa, que se suma a los dos límites, es un tiempo mínimo entre cambios. Los compresores de nevera lo necesitan: arrancarlos otra vez de inmediato los daña.",
+        "en": "A mechanical relay stands a limited number of switches under load, often about 100,000. Switching every second, it lasts little more than a day. Another defense, on top of the two limits, is a minimum time between changes. Fridge compressors need it: starting them again right away damages them."
+      },
+      "sources": [
+        {
+          "title": "PID Without a PhD",
+          "url": "https://www.embeddedrelated.com/showabstract/200.php",
+          "lang": "en"
+        },
+        {
+          "title": "Pulsador con interrupciones y debounce",
+          "url": "https://www.luisllamas.es/debounce-interrupciones-arduino/",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "two-thresholds",
@@ -40,7 +56,8 @@
       "code": {
         "language": "c",
         "source": "// temperatures in hundredths of a degree\nif (temp < target - 50)      heater_set(true);\nelse if (temp > target + 50) heater_set(false);\n// between both: keep the current state"
-      }
+      },
+      "experiment": "hysteresis"
     },
     {
       "id": "decide",

@@ -57,6 +57,36 @@
         "es": "Cómo usar pines desde un programa.",
         "en": "How to use pins from a program."
       }
+    },
+    {
+      "title": "Booting from TPL/SPL (U-Boot)",
+      "url": "https://docs.u-boot.org/en/latest/usage/spl_boot.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Qué hace cada etapa antes de que arranque Linux.",
+        "en": "What each stage does before Linux starts."
+      }
+    },
+    {
+      "title": "Devicetree in U-Boot",
+      "url": "https://docs.u-boot.org/en/latest/develop/devicetree/index.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "El device tree visto desde el cargador.",
+        "en": "The device tree as seen by the bootloader."
+      }
+    },
+    {
+      "title": "OTA for embedded Linux devices",
+      "url": "https://interrupt.memfault.com/blog/ota-for-embedded-linux-devices",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Cómo se actualiza un aparato con Linux.",
+        "en": "How to update a device that runs Linux."
+      }
     }
   ]
 }

@@ -24,7 +24,23 @@
       "narration": {
         "es": "Poner el motor a 50 % y confiar es lazo abierto: si hay una subida, va más lento. En lazo cerrado mides la velocidad real, la restas de la deseada y corriges. Esa resta se llama error.",
         "en": "Setting the motor to 50% and trusting it is open loop: on a slope it goes slower. In closed loop you measure the real speed, subtract it from the one you want and correct. That difference is called the error."
-      }
+      },
+      "more": {
+        "es": "Un lazo cerrado puede volverse peor que no tenerlo. Si el sensor está lejos de lo que mide, la corrección llega tarde y empuja cuando ya no hace falta. Así nace la oscilación, como al ajustar la ducha con una tubería larga. Antes de tocar números, acerca el sensor y mide más seguido.",
+        "en": "A closed loop can be worse than none. If the sensor is far from what it measures, the correction arrives late and pushes when it is no longer needed. That is how oscillation starts, like adjusting the shower through a long pipe. Before touching any numbers, bring the sensor closer and measure more often."
+      },
+      "sources": [
+        {
+          "title": "PID Without a PhD",
+          "url": "https://www.embeddedrelated.com/showabstract/200.php",
+          "lang": "en"
+        },
+        {
+          "title": "Controlador PID (U. de Valladolid)",
+          "url": "https://www.eii.uva.es/~prada/Pid.pdf",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "hysteresis",
@@ -36,7 +52,8 @@
       "narration": {
         "es": "El control más simple es el de un termostato: si hace frío, enciende. Sin margen, cerca del límite encendería y apagaría sin parar. Con dos umbrales, enciende bajo 20 °C y apaga sobre 22 °C.",
         "en": "The simplest control is a thermostat: if it is cold, turn on. Without a margin, near the limit it would switch on and off nonstop. With two thresholds, it turns on below 20 °C and off above 22 °C."
-      }
+      },
+      "experiment": "hysteresis"
     },
     {
       "id": "thermostat",

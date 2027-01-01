@@ -83,7 +83,8 @@
             "ECDSA"
           ]
         ]
-      }
+      },
+      "experiment": "hash"
     },
     {
       "id": "crc-not",
@@ -132,7 +133,23 @@
       "narration": {
         "es": "Un XOR con una clave parece cifrado y se rompe en minutos. Usa bibliotecas probadas, como mbedTLS, y el generador aleatorio de hardware del chip. rand() es predecible: nunca para claves.",
         "en": "A XOR with a key looks like encryption and breaks in minutes. Use proven libraries, such as mbedTLS, and the hardware random generator of the chip. rand() is predictable: never for keys."
-      }
+      },
+      "more": {
+        "es": "Tres errores que aparecen una y otra vez, incluso con buenos algoritmos. Repetir el nonce, que con AES-GCM permite falsificar mensajes. Sacar la clave de rand(), que es predecible: usa el generador por hardware. Y comparar firmas con memcmp, que termina antes si falla el primer byte y deja medir cuántos acertaste.",
+        "en": "Three mistakes that show up again and again, even with good algorithms. Reusing the nonce, which with AES-GCM lets others forge messages. Taking the key from rand(), which is predictable: use the hardware generator. And comparing signatures with memcmp, which stops early if the first byte fails and lets others measure how many they got right."
+      },
+      "sources": [
+        {
+          "title": "Security overview (ESP-IDF)",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/v5.2/esp32/security/security.html",
+          "lang": "en"
+        },
+        {
+          "title": "OWASP Internet of Things",
+          "url": "https://owasp.org/www-project-internet-of-things/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "xor-broken",

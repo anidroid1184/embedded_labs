@@ -47,6 +47,26 @@
         "es": "Cómo duerme un chip con radio.",
         "en": "How a chip with a radio sleeps."
       }
+    },
+    {
+      "title": "Deep Sleep en el ESP32",
+      "url": "https://www.luisllamas.es/esp32-deep-sleep/",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "Deep sleep en el ESP32, con código y consumos.",
+        "en": "Deep sleep on the ESP32, with code and current figures. In Spanish."
+      }
+    },
+    {
+      "title": "Modos de bajo consumo del ESP32",
+      "url": "https://www.luisllamas.es/en/esp32-sleep-modes/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Qué se apaga en cada modo de bajo consumo.",
+        "en": "What turns off in each low power mode."
+      }
     }
   ]
 }

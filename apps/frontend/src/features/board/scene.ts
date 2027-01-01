@@ -55,7 +55,7 @@ function printedTop(board: Board): CanvasTexture {
 
   draw.fillStyle = '#e8edf2'
   draw.textBaseline = 'middle'
-  draw.font = `600 ${1.45 * PRINT}px "JetBrains Mono", monospace`
+  draw.font = `600 ${1.45 * PRINT}px "JetBrains Mono Variable", monospace`
   for (const pin of board.pins) {
     const [x, y] = px(pin.x, pin.y)
     const isTop = pin.y > board.size.d / 2

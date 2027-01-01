@@ -66,7 +66,23 @@
             }
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "Entre la escritura y el cambio en el pin pasan algunos ciclos, porque el dato viaja por un bus más lento que el procesador. A veces importa: después de encender el reloj de un periférico, los manuales piden esperar un par de ciclos antes de usarlo. Leer de vuelta el mismo registro es la forma habitual de esperar.",
+        "en": "A few cycles go by between the write and the change on the pin, because the data travels over a bus slower than the processor. Sometimes it matters: after turning on a peripheral clock, manuals ask you to wait a couple of cycles before using it. Reading the same register back is the usual way to wait."
+      },
+      "sources": [
+        {
+          "title": "Embedded Systems (Valvano, UT Austin)",
+          "url": "https://users.ece.utexas.edu/~valvano/embed/",
+          "lang": "en"
+        },
+        {
+          "title": "CPUlator",
+          "url": "https://ecse324.ece.mcgill.ca/simulator/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "two-leds",

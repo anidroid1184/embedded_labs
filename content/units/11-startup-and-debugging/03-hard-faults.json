@@ -40,7 +40,23 @@
       "code": {
         "language": "c",
         "source": "$ arm-none-eabi-addr2line -e firmware.elf 0x08001a3c\nsrc/sensor.c:42"
-      }
+      },
+      "more": {
+        "es": "En Cortex-M3 y superiores, el registro CFSR dice el motivo: acceso a una dirección prohibida, instrucción inválida, división entre cero. MMFAR y BFAR guardan la dirección culpable. Y en la pila quedaron ocho registros guardados por el hardware. El sexto es LR y el séptimo es PC: la instrucción exacta que falló.",
+        "en": "On Cortex-M3 and above, the CFSR register tells the reason: access to a forbidden address, invalid instruction, division by zero. MMFAR and BFAR hold the guilty address. And the hardware saved eight registers on the stack. The sixth is LR and the seventh is PC: the exact instruction that failed."
+      },
+      "sources": [
+        {
+          "title": "Debug a HardFault",
+          "url": "https://interrupt.memfault.com/blog/cortex-m-hardfault-debug/",
+          "lang": "en"
+        },
+        {
+          "title": "Debugging ill-defined problems",
+          "url": "https://interrupt.memfault.com/blog/debugging-steps",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "fault-bits",

@@ -125,7 +125,23 @@
             "3 / 7"
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "Escribir (1U << 5) en vez de 0x20 no cuesta nada: el compilador hace la cuenta y deja el número listo. La U importa: 1 es un int con signo, y 1 << 31 cae en el bit de signo, algo que C deja sin definir. Con 1U no hay problema.",
+        "en": "Writing (1U << 5) instead of 0x20 costs nothing: the compiler does the sum and leaves the number ready. The U matters: 1 is a signed int, and 1 << 31 lands on the sign bit, which C leaves undefined. With 1U there is no problem."
+      },
+      "sources": [
+        {
+          "title": "Bit Twiddling Hacks",
+          "url": "https://graphics.stanford.edu/~seander/bithacks.html",
+          "lang": "en"
+        },
+        {
+          "title": "INT02-C: integer conversion rules (SEI CERT)",
+          "url": "https://wiki.sei.cmu.edu/confluence/spaces/c/pages/87152206/INT02-C.+Understand+integer+conversion+rules",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "build-mask",

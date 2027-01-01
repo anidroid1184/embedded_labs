@@ -104,7 +104,23 @@
       "code": {
         "language": "c",
         "source": "uint8_t a = 0x0F;\n~a == 0xF0;            // false: ~a is 0xFFFFFFF0\n(uint8_t)~a == 0xF0;   // true"
-      }
+      },
+      "more": {
+        "es": "La regla completa: antes de operar, todo lo que sea más pequeño que int se convierte en int. Si luego un lado es unsigned y del mismo tamaño o mayor, el otro se vuelve unsigned. Por eso −1 < 1U es falso: −1 se convierte en 4294967295. Activa -Wextra o -Wsign-compare y el compilador te avisa.",
+        "en": "The full rule: before operating, anything smaller than int becomes int. If one side is then unsigned and of the same size or larger, the other becomes unsigned. That is why −1 < 1U is false: −1 turns into 4294967295. Turn on -Wextra or -Wsign-compare and the compiler warns you."
+      },
+      "sources": [
+        {
+          "title": "Summary of C/C++ integer rules",
+          "url": "https://www.nayuki.io/page/summary-of-c-cpp-integer-rules",
+          "lang": "en"
+        },
+        {
+          "title": "INT02-C: integer conversion rules (SEI CERT)",
+          "url": "https://wiki.sei.cmu.edu/confluence/spaces/c/pages/87152206/INT02-C.+Understand+integer+conversion+rules",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "match-results",

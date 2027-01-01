@@ -24,7 +24,8 @@
       "narration": {
         "es": "La lista de materiales (BOM) dice qué pieza exacta va en cada sitio. Diez centavos de más son cien dólares en mil unidades. Y anota una alternativa para las piezas importantes: la que usas puede agotarse un año.",
         "en": "The bill of materials (BOM) says exactly which part goes where. Ten extra cents are a hundred dollars over a thousand units. And write down an alternative for the important parts: the one you use may be out of stock for a year."
-      }
+      },
+      "experiment": "batch"
     },
     {
       "id": "emc",
@@ -36,7 +37,23 @@
       "narration": {
         "es": "Para vender un aparato debe pasar pruebas de compatibilidad electromagnética: CE en Europa, FCC en Estados Unidos y la norma de cada país. Un módulo de radio ya certificado, como el del ESP32, te ahorra la parte más cara.",
         "en": "To sell a device it must pass electromagnetic compatibility tests: CE in Europe, FCC in the United States and each country's own rules. A radio module that is already certified, like the one in the ESP32, saves you the most expensive part."
-      }
+      },
+      "more": {
+        "es": "Si tu producto lleva radio, usar un módulo ya certificado ahorra mucho tiempo y dinero: el ensayo de la parte de radio ya está hecho. Aún quedan las emisiones del resto de la placa. Reserva una tarde en un laboratorio para una medida previa, antes de pagar el ensayo oficial. Casi nadie pasa a la primera.",
+        "en": "If your product has a radio, using an already certified module saves a lot of time and money: the test of the radio part is done. The emissions of the rest of the board remain. Book an afternoon in a lab for an early measurement, before paying for the official test. Hardly anyone passes at the first try."
+      },
+      "sources": [
+        {
+          "title": "Errores de principiante en el diseño de PCB (Altium)",
+          "url": "https://resources.altium.com/es/p/top-5-pcb-design-mistakes-and-how-fix-them",
+          "lang": "es"
+        },
+        {
+          "title": "Getting Started in KiCad 9",
+          "url": "https://docs.kicad.org/9.0/en/getting_started_in_kicad/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "words",

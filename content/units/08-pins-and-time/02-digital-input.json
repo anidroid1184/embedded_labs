@@ -24,7 +24,23 @@
       "narration": {
         "es": "Si el botón está abierto y no hay nada más conectado, el pin queda flotando. Capta ruido y salta entre 0 y 1. Hace falta algo que le dé un nivel fijo.",
         "en": "If the button is open and nothing else is connected, the pin floats. It picks up noise and jumps between 0 and 1. Something must give it a fixed level."
-      }
+      },
+      "more": {
+        "es": "Las entradas CMOS casi no consumen corriente, y por eso cualquier campo eléctrico cercano las mueve: tu dedo, un cable, la red de 60 Hz. Además, una entrada a medio camino entre 0 y 1 hace que pase corriente dentro del chip. Un pin sin usar y al aire puede arruinar el consumo en reposo.",
+        "en": "CMOS inputs draw almost no current, so any nearby electric field moves them: your finger, a wire, the 60 Hz mains. Also, an input halfway between 0 and 1 lets current flow inside the chip. An unused floating pin can ruin the sleep current."
+      },
+      "sources": [
+        {
+          "title": "Pull-up Resistors",
+          "url": "https://learn.sparkfun.com/tutorials/pull-up-resistors/all",
+          "lang": "en"
+        },
+        {
+          "title": "digitalRead()",
+          "url": "https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalread/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "pull-up",
@@ -68,7 +84,8 @@
             "0"
           ]
         ]
-      }
+      },
+      "experiment": "pull-up"
     },
     {
       "id": "read-button",

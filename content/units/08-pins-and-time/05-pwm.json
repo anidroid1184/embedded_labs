@@ -40,7 +40,8 @@
             "low": 0
           }
         ]
-      }
+      },
+      "experiment": "pwm"
     },
     {
       "id": "compare",
@@ -103,7 +104,23 @@
             }
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "La frecuencia se elige según lo que controlas. Un LED necesita más de unos 100 Hz para que no se vea parpadear, y más si sale en video. Un motor suele ir por encima de 20 kHz para que no se oiga. Un servo pide unos 50 Hz. Más rápido no siempre es mejor: cada cambio del transistor gasta energía.",
+        "en": "You choose the frequency by what you control. An LED needs more than about 100 Hz to avoid visible blinking, and more if it will be filmed. A motor usually runs above 20 kHz so it cannot be heard. A servo asks for about 50 Hz. Faster is not always better: each switch of the transistor costs energy."
+      },
+      "sources": [
+        {
+          "title": "Cambiar la frecuencia del PWM",
+          "url": "https://www.luisllamas.es/como-cambiar-la-frecuencia-de-un-pwm-en-arduino/",
+          "lang": "es"
+        },
+        {
+          "title": "SparkFun Inventor's Kit",
+          "url": "https://learn.sparkfun.com/tutorials/sparkfun-inventors-kit-experiment-guide---v40/all",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "pwm-quiz",

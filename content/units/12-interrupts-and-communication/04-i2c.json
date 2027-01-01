@@ -36,7 +36,24 @@
       "narration": {
         "es": "Los chips solo pueden bajar la línea a 0, nunca subirla. Las resistencias pull-up la devuelven a 1. Sin ellas el bus no funciona. 4,7 kΩ es un valor habitual para empezar.",
         "en": "Chips can only pull the line down to 0, never drive it up. The pull-up resistors bring it back to 1. Without them the bus does not work. 4.7 kΩ is a common starting value."
-      }
+      },
+      "experiment": "i2c",
+      "more": {
+        "es": "Los pull-ups no son un adorno. La línea sube a través de la resistencia cargando la capacitancia de los cables. Con mucha capacitancia o una resistencia grande, sube despacio y no llega a 1 a tiempo. 4.7 kΩ funciona a 100 kHz con cables cortos. Para 400 kHz suele hacer falta bajar a unos 2.2 kΩ.",
+        "en": "Pull-ups are not decoration. The line rises through the resistor, charging the capacitance of the wires. With a lot of capacitance or a big resistor it rises slowly and does not reach 1 in time. 4.7 kΩ works at 100 kHz with short wires. For 400 kHz you often need to go down to about 2.2 kΩ."
+      },
+      "sources": [
+        {
+          "title": "I2C",
+          "url": "https://learn.sparkfun.com/tutorials/i2c/all",
+          "lang": "en"
+        },
+        {
+          "title": "El bus I2C en Arduino",
+          "url": "https://www.luisllamas.es/arduino-i2c/",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "addr-shift",

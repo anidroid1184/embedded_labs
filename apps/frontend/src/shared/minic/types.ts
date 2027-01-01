@@ -14,6 +14,7 @@ export type CErrorCode =
   | 'recursion'
   | 'main'
   | 'pin'
+  | 'isr'
 
 export class CError extends Error {
   readonly code: CErrorCode
@@ -37,6 +38,10 @@ export type CType =
   | { kind: 'scalar'; name: ScalarName; label: string; isConst?: boolean }
   | { kind: 'pointer'; to: CType; isConst?: boolean }
   | { kind: 'array'; of: CType; size: number }
+  | StructType
+
+/** The fields are filled in after the name is known, so a struct can point to itself. */
+export type StructType = { kind: 'struct'; name: string; fields: Array<{ name: string; type: CType }> }
 
 export type Expression = { line: number } & (
   | { kind: 'number'; value: number; type: CType }
@@ -49,15 +54,20 @@ export type Expression = { line: number } & (
   | { kind: 'choose'; test: Expression; yes: Expression; no: Expression }
   | { kind: 'call'; name: string; args: Expression[] }
   | { kind: 'index'; base: Expression; index: Expression }
+  /** a.b, and a->b when isPointer. */
+  | { kind: 'member'; base: Expression; name: string; isPointer: boolean }
   | { kind: 'cast'; type: CType; value: Expression }
   | { kind: 'size'; type?: CType; value?: Expression }
 )
+
+/** One value, or { a list } that can hold more lists. */
+export type Init = Expression | { kind: 'list'; items: Array<{ field?: string; value: Init }>; line: number }
 
 export type Declaration = {
   name: string
   type: CType
   isStatic: boolean
-  init?: Expression | Expression[]
+  init?: Init
   line: number
 }
 

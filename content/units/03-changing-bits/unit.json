@@ -20,7 +20,7 @@
   "links": [
     {
       "title": "Bit Twiddling Hacks",
-      "url": "https://graphics.stanford.edu/%7Eseander/bithacks.html",
+      "url": "https://graphics.stanford.edu/~seander/bithacks.html",
       "kind": "doc",
       "lang": "en",
       "note": {
@@ -46,6 +46,26 @@
       "note": {
         "es": "Por dónde seguir, según quienes viven de esto.",
         "en": "Where to go next, from people who do this for a living."
+      }
+    },
+    {
+      "title": "Bitwise Operations (Illinois CS340)",
+      "url": "https://courses.grainger.illinois.edu/cs340/fa2025/text/bitwise.html",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "Repaso de operaciones de bits con ejemplos en C.",
+        "en": "A review of bit operations with examples in C."
+      }
+    },
+    {
+      "title": "INT02-C: integer conversion rules (SEI CERT)",
+      "url": "https://wiki.sei.cmu.edu/confluence/spaces/c/pages/87152206/INT02-C.+Understand+integer+conversion+rules",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Errores reales por mezclar tamaños y signos, y cómo evitarlos.",
+        "en": "Real errors from mixing sizes and signs, and how to avoid them."
       }
     }
   ]

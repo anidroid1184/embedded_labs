@@ -24,7 +24,23 @@
       "narration": {
         "es": "Nuestro sensor de ejemplo entrega 12 bits repartidos en dos bytes, alineados a la izquierda: los 4 bits de abajo del segundo no se usan. Cada unidad vale 0,0625 °C. Es el formato de sensores muy comunes, como el TMP102.",
         "en": "Our example sensor delivers 12 bits across two bytes, left-aligned: the low 4 bits of the second byte are unused. Each unit is worth 0.0625 °C. Very common sensors, such as the TMP102, use this format."
-      }
+      },
+      "more": {
+        "es": "Casi todo sensor I2C tiene un registro fijo con su identidad, a menudo llamado WHO_AM_I o CHIP_ID. Léelo primero. Si da el valor de la hoja de datos, los cables, la dirección y la velocidad están bien, y el problema está más arriba. Si da 0xFF o 0x00, todavía no hablas con el sensor.",
+        "en": "Almost every I2C sensor has a fixed register with its identity, often called WHO_AM_I or CHIP_ID. Read it first. If it gives the value in the datasheet, the wires, the address and the speed are right, and the problem is further up. If it gives 0xFF or 0x00, you are not talking to the sensor yet."
+      },
+      "sources": [
+        {
+          "title": "Wire (I2C)",
+          "url": "https://docs.arduino.cc/language-reference/en/functions/communication/wire/",
+          "lang": "en"
+        },
+        {
+          "title": "I2C",
+          "url": "https://learn.sparkfun.com/tutorials/i2c/all",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "i2c-read",
@@ -142,6 +158,29 @@
           "es": "0x0A00 >> 4 = 0xA0 = 160, y 160 × 0,0625 = 10.",
           "en": "0x0A00 >> 4 = 0xA0 = 160, and 160 × 0.0625 = 10."
         }
+      }
+    },
+    {
+      "id": "fixed-point",
+      "kind": "code",
+      "title": {
+        "es": "Decimales sin float",
+        "en": "Decimals without float"
+      },
+      "narration": {
+        "es": "El sensor entrega pasos de 0.0625 °C, que es 1/16. Da la temperatura en décimas de grado usando solo enteros, y que los negativos también salgan bien. 401 son 25.0 °C y −24 son −1.5 °C.",
+        "en": "The sensor gives steps of 0.0625 °C, which is 1/16. Return the temperature in tenths of a degree using only integers, and make negatives work too. 401 is 25.0 °C and −24 is −1.5 °C."
+      },
+      "program": {
+        "source": "int16_t to_tenths(int16_t raw) {\n  return raw / 16;\n}\n\nint main(void) {\n  printf(\"%d %d\", to_tenths(401), to_tenths(-24));\n  return 0;\n}",
+        "goal": {
+          "output": "250 -15"
+        },
+        "hint": {
+          "es": "Multiplica por 10 antes de dividir. Si divides primero, pierdes los decimales.",
+          "en": "Multiply by 10 before dividing. If you divide first, you lose the decimals."
+        },
+        "solution": "int16_t to_tenths(int16_t raw) {\n  return (raw * 10) / 16;\n}\n\nint main(void) {\n  printf(\"%d %d\", to_tenths(401), to_tenths(-24));\n  return 0;\n}"
       }
     }
   ]

@@ -70,7 +70,8 @@
       "code": {
         "language": "c",
         "source": "uint32_t mv = ((uint32_t)raw * 3300U) / 4096U;\n// raw = 2048 -> 1650 mV"
-      }
+      },
+      "experiment": "adc"
     },
     {
       "id": "average",
@@ -90,7 +91,24 @@
       "code": {
         "language": "c",
         "source": "uint32_t sum = 0;\nfor (int i = 0; i < 16; i++) sum += adc_read();\nuint16_t avg = sum >> 4;"
-      }
+      },
+      "experiment": "average",
+      "more": {
+        "es": "Promediar sirve si el ruido es al azar. Hay un límite de velocidad: debes medir a más del doble de la frecuencia más alta de la señal, o aparecerán ondas que no existen. Eso se llama aliasing y ningún promedio lo arregla después. Se evita antes, con una resistencia y un condensador a la entrada.",
+        "en": "Averaging helps when the noise is random. There is a speed limit too: you must sample at more than twice the highest frequency in the signal, or waves that do not exist will show up. That is called aliasing, and no average can fix it later. You avoid it beforehand, with a resistor and a capacitor at the input."
+      },
+      "sources": [
+        {
+          "title": "Analog to Digital Conversion",
+          "url": "https://learn.sparkfun.com/tutorials/analog-to-digital-conversion/all",
+          "lang": "en"
+        },
+        {
+          "title": "analogRead()",
+          "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "adc-quiz",

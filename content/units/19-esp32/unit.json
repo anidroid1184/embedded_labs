@@ -67,6 +67,26 @@
         "es": "Simular un ESP32 sin tenerlo.",
         "en": "Simulate an ESP32 without having one."
       }
+    },
+    {
+      "title": "ESP32 Cheatsheet",
+      "url": "https://www.luisllamas.es/esp32-cheatsheet/",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "Pines, funciones y límites del ESP32 en una hoja.",
+        "en": "ESP32 pins, functions and limits on one sheet. In Spanish."
+      }
+    },
+    {
+      "title": "FreeRTOS on two cores (ESP-IDF)",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/freertos_idf.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Cómo reparte Espressif las tareas entre dos núcleos.",
+        "en": "How Espressif shares tasks between two cores."
+      }
     }
   ]
 }

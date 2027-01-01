@@ -24,7 +24,23 @@
       "narration": {
         "es": "En 2.4.1, el primer número cambia cuando rompes algo compatible, el segundo cuando agregas y el tercero cuando corriges. Graba en la Flash la versión y el identificador del commit, y haz que el equipo los diga por serial.",
         "en": "In 2.4.1, the first number changes when you break compatibility, the second when you add and the third when you fix. Write the version and the commit id into Flash, and have the device say them over serial."
-      }
+      },
+      "more": {
+        "es": "Graba en el binario la versión y el identificador del commit, y haz que el aparato los muestre al arrancar. Cuando alguien reporte una falla sabrás exactamente qué código corría. Guarda también el archivo .elf de cada versión publicada: sin él, las direcciones de un informe de error no significan nada.",
+        "en": "Put the version and the commit id into the binary, and have the device show them at startup. When someone reports a failure you will know exactly which code was running. Keep the .elf file of every released version too: without it, the addresses in a crash report mean nothing."
+      },
+      "sources": [
+        {
+          "title": "Versionado Semántico",
+          "url": "https://semver.org/lang/es/",
+          "lang": "es"
+        },
+        {
+          "title": "Pro Git, en español",
+          "url": "https://git-scm.com/book/es/v2",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "compare-versions",

@@ -5,8 +5,10 @@ import {
   type CType,
   type Declaration,
   type Expression,
+  type Init,
   type ScalarName,
   type Statement,
+  type StructType,
 } from './types'
 
 type Token = { kind: 'number' | 'name' | 'string' | 'char' | 'symbol' | 'end'; text: string; line: number }
@@ -47,15 +49,15 @@ function tokenize(source: string): Token[] {
         continue
       }
       const number = /^(0x[0-9a-f]+|0b[01]+|\d+\.\d*|\.\d+|\d+)([ulf]*)/i.exec(rest)
-      const name = /^[A-Za-z_]\w*(\s*\.\s*[A-Za-z_]\w*)?/.exec(rest)
+      const name = /^[A-Za-z_]\w*/.exec(rest)
       const string = /^"((?:\\.|[^"\\])*)"/.exec(rest)
       const char = /^'(\\.|[^'\\])'/.exec(rest)
       const symbol = SYMBOLS.find((item) => rest.startsWith(item)) ?? rest[0]
       if (number) found.push({ kind: 'number', text: number[0], line })
-      else if (name) found.push({ kind: 'name', text: name[0].replace(/\s/g, ''), line })
+      else if (name) found.push({ kind: 'name', text: name[0], line })
       else if (string) found.push({ kind: 'string', text: unescape(string[1]), line })
       else if (char) found.push({ kind: 'char', text: unescape(char[1]), line })
-      else if ('+-*/%&|^~!<>=(){}[];,?:'.includes(symbol[0])) found.push({ kind: 'symbol', text: symbol, line })
+      else if ('+-*/%&|^~!<>=(){}[];,?:.'.includes(symbol[0])) found.push({ kind: 'symbol', text: symbol, line })
       else throw new CError('syntax', line, symbol)
       rest = rest.slice((number ?? name ?? string ?? char ?? [symbol])[0].length)
     }
@@ -141,14 +143,14 @@ export function parse(source: string): CProgram {
   }
   const name = () => {
     const token = peek()
-    if (token.kind !== 'name' || token.text.includes('.')) fail()
+    if (token.kind !== 'name') fail()
     at += 1
     return token.text
   }
 
   const isType = (ahead = 0) => {
     const token = peek(ahead)
-    return token.kind === 'name' && (types.has(token.text) || MODIFIERS.has(token.text) || token.text === 'enum')
+    return token.kind === 'name' && (types.has(token.text) || MODIFIERS.has(token.text) || token.text === 'enum' || token.text === 'struct')
   }
 
   function enumBody(): void {
@@ -162,6 +164,22 @@ export function parse(source: string): CProgram {
       constants.set(constant, value)
       value += 1
       if (!isNext('}')) expect(',')
+    }
+  }
+
+  function structBody(type: StructType): void {
+    expect('{')
+    while (!take('}')) {
+      const { type: base } = baseType()
+      do {
+        const { name: field, type: fieldType, line } = declarator(base, false)
+        if (type.fields.some((other) => other.name === field)) throw new CError('duplicate', line, field)
+        // It can hold a pointer to itself, but not itself
+        if (fieldType === type) throw new CError('type', line, type.name)
+        type.fields.push({ name: field, type: fieldType })
+      } while (take(','))
+      if (isNext(':')) fail('unsupported') // bit fields
+      expect(';')
     }
   }
 
@@ -191,6 +209,17 @@ export function parse(source: string): CProgram {
         if (peek().kind === 'name') types.set(name(), INT)
         if (isNext('{')) enumBody()
         base = INT
+      } else if (text === 'struct') {
+        const tag = peek().kind === 'name' ? name() : ''
+        if (isNext('{')) {
+          const type: StructType = { kind: 'struct', name: tag || 'struct', fields: [] }
+          if (tag) types.set(tag, type)
+          structBody(type)
+          base = type
+        } else {
+          base = types.get(tag)
+          if (base?.kind !== 'struct') throw new CError('unknown', peek(-1).line, tag)
+        }
       } else if (MODIFIERS.has(text)) words.add(text)
       else base = types.get(text)
     }
@@ -225,34 +254,31 @@ export function parse(source: string): CProgram {
       const size = isNext(']') ? undefined : constantValue(ternary())
       expect(']')
       if (isNext('[')) fail('unsupported')
-      let values: Expression[] | undefined
-      if (take('=')) {
-        const text = peek()
-        if (text.kind === 'string') {
-          at += 1
-          values = [...text.text, '\0'].map((char) => ({
-            kind: 'number', value: char.charCodeAt(0), type: CHAR, line: text.line,
-          }))
-        } else values = list()
-      }
-      const count = size ?? values?.length
+      const init = take('=') ? initializer() : undefined
+      const given = init?.kind === 'list' ? init.items.length : init?.kind === 'string' ? init.value.length + 1 : undefined
+      const count = size ?? given
       if (count === undefined || count < 1 || count > 1024) throw new CError('syntax', line, item.name)
-      if (values && values.length > count) throw new CError('bounds', line, item.name)
-      return { ...item, type: { kind: 'array', of: type, size: count }, init: values }
+      return { ...item, type: { kind: 'array', of: type, size: count }, init }
     }
     if (type.kind === 'void') throw new CError('type', line, 'void')
-    if (take('=')) item.init = assignment()
+    if (take('=')) item.init = initializer()
     return item
   }
 
-  function list(): Expression[] {
-    const values: Expression[] = []
-    expect('{')
+  function initializer(): Init {
+    const { line } = peek()
+    if (!take('{')) return assignment()
+    const items: Array<{ field?: string; value: Init }> = []
     while (!take('}')) {
-      values.push(assignment())
+      let field: string | undefined
+      if (take('.')) {
+        field = name()
+        expect('=')
+      }
+      items.push({ field, value: initializer() })
       if (!isNext('}')) expect(',')
     }
-    return values
+    return { kind: 'list', items, line }
   }
 
   function declarations(): Declaration[] {
@@ -275,7 +301,7 @@ export function parse(source: string): CProgram {
     const target = ternary()
     const { text, line, kind } = peek()
     if (kind !== 'symbol' || !ASSIGN.has(text)) return target
-    if (target.kind !== 'name' && target.kind !== 'index' && !(target.kind === 'unary' && target.op === '*')) fail()
+    if (target.kind !== 'name' && target.kind !== 'index' && target.kind !== 'member' && !(target.kind === 'unary' && target.op === '*')) fail()
     at += 1
     return { kind: 'assign', op: text.slice(0, -1), target, value: assignment(), line }
   }
@@ -337,6 +363,9 @@ export function parse(source: string): CProgram {
       if (take('[')) {
         value = { kind: 'index', base: value, index: expression(), line }
         expect(']')
+      } else if (isNext('.') || isNext('->')) {
+        at += 1
+        value = { kind: 'member', base: value, name: name(), isPointer: text === '->', line }
       } else if (isNext('++') || isNext('--')) {
         at += 1
         value = { kind: 'step', op: text as '++' | '--', prefix: false, target: value, line }
@@ -372,13 +401,16 @@ export function parse(source: string): CProgram {
         return { kind: 'string', value, line }
       }
       case 'name': {
-        if (!take('(')) return { kind: 'name', name: text, line }
+        // Serial.print is one function here, not a member of an object
+        let called = text
+        if (text === 'Serial' && take('.')) called = `Serial.${name()}`
+        if (!take('(')) return { kind: 'name', name: called, line }
         const args: Expression[] = []
         while (!take(')')) {
           args.push(assignment())
           if (!isNext(')')) expect(',')
         }
-        return { kind: 'call', name: text, args, line }
+        return { kind: 'call', name: called, args, line }
       }
       default:
         if (text === '(') {
@@ -467,7 +499,7 @@ export function parse(source: string): CProgram {
         expect(';')
         return { kind: text, line }
       }
-      if (text === 'struct' || text === 'union' || text === 'goto') fail('unsupported')
+      if (text === 'union' || text === 'goto') fail('unsupported')
       if (isType()) return { kind: 'declare', items: declarations(), line }
     }
     const value = expression()
@@ -480,11 +512,13 @@ export function parse(source: string): CProgram {
 
   while (peek().kind !== 'end') {
     const { line, text } = peek()
-    if (text === 'struct' || text === 'union') fail('unsupported')
+    if (text === 'union') fail('unsupported')
     if (take('typedef')) {
-      if (isNext('struct') || isNext('union')) fail('unsupported')
+      if (isNext('union')) fail('unsupported')
       const { type } = baseType()
-      types.set(name(), type)
+      const alias = name()
+      if (type.kind === 'struct' && type.name === 'struct') type.name = alias
+      types.set(alias, type)
       expect(';')
       continue
     }
@@ -492,7 +526,7 @@ export function parse(source: string): CProgram {
     const start = at
     const known = new Map(constants)
     const { type } = baseType()
-    if (text === 'enum' && take(';')) continue // only names constants
+    if ((text === 'enum' || text === 'struct') && take(';')) continue // only gives names
     const returns = pointers(type)
     if (peek().kind === 'name' && isNext('(', 1)) {
       const functionName = name()

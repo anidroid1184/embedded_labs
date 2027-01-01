@@ -57,6 +57,26 @@
         "es": "Guardar pistas de un fallo en RAM.",
         "en": "Keep clues of a failure in RAM."
       }
+    },
+    {
+      "title": "Debugging ill-defined problems",
+      "url": "https://interrupt.memfault.com/blog/debugging-steps",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Un método para problemas que no sabes ni describir.",
+        "en": "A method for problems you cannot even describe."
+      }
+    },
+    {
+      "title": "Tracking Firmware Code Size",
+      "url": "https://interrupt.memfault.com/blog/code-size-deltas",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Cómo medir el tamaño del programa en cada cambio.",
+        "en": "How to measure the size of the program on every change."
+      }
     }
   ]
 }

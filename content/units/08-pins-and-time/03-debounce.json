@@ -24,7 +24,24 @@
       "narration": {
         "es": "Al presionar, los contactos chocan y se separan varias veces durante unos milisegundos. El micro es tan rápido que ve cada choque como una pulsación distinta.",
         "en": "When you press, the contacts hit and separate several times for a few milliseconds. The micro is so fast that it sees each hit as a separate press."
-      }
+      },
+      "experiment": "bounce",
+      "more": {
+        "es": "Jack Ganssle midió 18 interruptores distintos presionándolos cientos de veces. La mayoría rebotaba menos de 10 ms, pero uno llegó a 157 ms. También encontró pulsos tan cortos que solo los veía el osciloscopio. Por eso conviene probar el botón real, y no conectar uno con rebote directo a una interrupción sin filtrarlo.",
+        "en": "Jack Ganssle measured 18 different switches, pressing them hundreds of times. Most bounced for under 10 ms, but one reached 157 ms. He also found pulses so short that only the oscilloscope saw them. So it pays to test the real button, and not to wire a bouncing one straight to an interrupt without filtering it."
+      },
+      "sources": [
+        {
+          "title": "A Guide to Debouncing (Jack Ganssle)",
+          "url": "https://www.ganssle.com/debouncing.htm",
+          "lang": "en"
+        },
+        {
+          "title": "Pulsador con interrupciones y debounce",
+          "url": "https://www.luisllamas.es/debounce-interrupciones-arduino/",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "history",
@@ -180,6 +197,95 @@
           "es": "El rebote dura unos milisegundos. Con 20 ms el pin ya está quieto y nadie nota la espera.",
           "en": "The bounce lasts a few milliseconds. After 20 ms the pin is steady, and nobody notices the wait."
         }
+      }
+    },
+    {
+      "id": "struct-button",
+      "kind": "code",
+      "title": {
+        "es": "Un botón que se cuida solo",
+        "en": "A button that looks after itself"
+      },
+      "narration": {
+        "es": "Guarda en un struct lo que necesita cada botón. Completa update(): si la lectura cambió, anota la hora; si lleva 20 ms quieta y es nueva, acéptala y cuenta la pulsación. Son 2 pulsaciones con rebotes.",
+        "en": "Keep in a struct what each button needs. Complete update(): if the reading changed, note the time; if it has been still for 20 ms and is new, accept it and count the press. There are 2 presses with bounces."
+      },
+      "program": {
+        "source": "struct Button {\n  uint8_t pin;\n  int last;          // last reading\n  int stable;        // accepted level\n  unsigned long at;  // when the reading changed\n};\n\nstruct Button start = {4, HIGH, HIGH, 0};\nint presses = 0;\n\nvoid update(struct Button *b) {\n  int now = digitalRead(b->pin);\n  if (now != b->last) {\n    b->last = now;\n    // note the time\n  }\n  if (now != b->stable) {  // and still for 20 ms\n    b->stable = now;\n    if (now == LOW) presses++;\n  }\n}\n\nvoid setup() {\n  pinMode(start.pin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  update(&start);\n  delay(1);\n}",
+        "board": "uno",
+        "inputs": [
+          {
+            "at": 100,
+            "pin": 4,
+            "value": 0
+          },
+          {
+            "at": 103,
+            "pin": 4,
+            "value": 1
+          },
+          {
+            "at": 107,
+            "pin": 4,
+            "value": 0
+          },
+          {
+            "at": 112,
+            "pin": 4,
+            "value": 1
+          },
+          {
+            "at": 115,
+            "pin": 4,
+            "value": 0
+          },
+          {
+            "at": 300,
+            "pin": 4,
+            "value": 1
+          },
+          {
+            "at": 304,
+            "pin": 4,
+            "value": 0
+          },
+          {
+            "at": 309,
+            "pin": 4,
+            "value": 1
+          },
+          {
+            "at": 500,
+            "pin": 4,
+            "value": 0
+          },
+          {
+            "at": 504,
+            "pin": 4,
+            "value": 1
+          },
+          {
+            "at": 508,
+            "pin": 4,
+            "value": 0
+          },
+          {
+            "at": 700,
+            "pin": 4,
+            "value": 1
+          }
+        ],
+        "runMs": 900,
+        "goal": {
+          "vars": {
+            "presses": 2
+          }
+        },
+        "hint": {
+          "es": "Guarda millis() en b->at cuando cambia, y exige también millis() - b->at >= 20.",
+          "en": "Store millis() in b->at when it changes, and also require millis() - b->at >= 20."
+        },
+        "solution": "struct Button {\n  uint8_t pin;\n  int last;          // last reading\n  int stable;        // accepted level\n  unsigned long at;  // when the reading changed\n};\n\nstruct Button start = {4, HIGH, HIGH, 0};\nint presses = 0;\n\nvoid update(struct Button *b) {\n  int now = digitalRead(b->pin);\n  if (now != b->last) {\n    b->last = now;\n    b->at = millis();\n  }\n  if (now != b->stable && millis() - b->at >= 20) {\n    b->stable = now;\n    if (now == LOW) presses++;\n  }\n}\n\nvoid setup() {\n  pinMode(start.pin, INPUT_PULLUP);\n}\n\nvoid loop() {\n  update(&start);\n  delay(1);\n}"
       }
     }
   ]

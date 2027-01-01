@@ -24,7 +24,8 @@
       "narration": {
         "es": "bl salta a la función y anota en lr la dirección de la siguiente línea. bx lr vuelve ahí. Es todo lo que hay detrás de una llamada en C.",
         "en": "bl jumps to the function and writes the address of the next line in lr. bx lr goes back there. That is all there is behind a C call."
-      }
+      },
+      "experiment": "stack"
     },
     {
       "id": "convention",
@@ -71,7 +72,23 @@
             }
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "El acuerdo se llama AAPCS. r0 a r3 llevan los argumentos y r0 devuelve el resultado. r4 a r11 debes dejarlos como estaban. La pila se alinea a 8 bytes al llamar. Gracias a eso una función en ensamblador puede llamar a otra escrita en C y compilada hace diez años.",
+        "en": "The agreement is called AAPCS. r0 to r3 carry the arguments and r0 returns the result. r4 to r11 must be left as they were. The stack is aligned to 8 bytes at each call. Thanks to that, an assembly function can call another one written in C and compiled ten years ago."
+      },
+      "sources": [
+        {
+          "title": "Procedure Call Standard for Arm (AAPCS32)",
+          "url": "https://github.com/ARM-software/abi-aa/blob/main/aapcs32/aapcs32.rst",
+          "lang": "en"
+        },
+        {
+          "title": "Introducción a la arquitectura de computadores con ARM (UJI)",
+          "url": "https://lorca.act.uji.es/libro/introARM/introARM_ebook_2017.pdf",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "double-fn",

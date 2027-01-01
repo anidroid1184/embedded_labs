@@ -114,7 +114,23 @@
       "code": {
         "language": "c",
         "source": "uint32_t x = 1U << 31;  // ok\nuint32_t y = 1U << 32;  // undefined with 32-bit int"
-      }
+      },
+      "more": {
+        "es": "Otra trampa: desplazar tantos lugares como bits tiene el tipo, o más, no da cero. C no define el resultado. En ARM una variable de 32 bits desplazada 32 lugares puede dar 0, y en un PC da el mismo número, porque cada procesador mira distinto la cantidad. Comprueba antes de desplazar.",
+        "en": "Another trap: shifting by as many places as the type has bits, or more, does not give zero. C does not define the result. On ARM a 32-bit variable shifted 32 places may give 0, and on a PC it gives the same number, because each processor treats the amount differently. Check before shifting."
+      },
+      "sources": [
+        {
+          "title": "Bitwise Practice (Stanford CS107)",
+          "url": "https://web.stanford.edu/class/cs107/resources/bits-practice",
+          "lang": "en"
+        },
+        {
+          "title": "INT02-C: integer conversion rules (SEI CERT)",
+          "url": "https://wiki.sei.cmu.edu/confluence/spaces/c/pages/87152206/INT02-C.+Understand+integer+conversion+rules",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "shift-quiz",

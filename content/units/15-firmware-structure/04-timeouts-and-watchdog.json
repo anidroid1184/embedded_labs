@@ -44,7 +44,24 @@
       "tip": {
         "es": "No lo recargues dentro de una interrupción: seguiría corriendo aunque el programa principal esté colgado.",
         "en": "Do not reload it inside an interrupt: it would keep running even with the main program stuck."
-      }
+      },
+      "experiment": "watchdog",
+      "more": {
+        "es": "El error clásico es alimentar el watchdog desde la interrupción de un timer: el programa puede estar colgado y la interrupción sigue corriendo. Aliméntalo en un solo lugar, cuando todas las tareas importantes hayan avisado que están vivas. Y al arrancar, lee la causa del reinicio y guárdala: es tu única pista.",
+        "en": "The classic mistake is feeding the watchdog from a timer interrupt: the program can be hung while the interrupt keeps running. Feed it in a single place, once all the important tasks have reported that they are alive. And at startup, read the reset cause and save it: it is your only clue."
+      },
+      "sources": [
+        {
+          "title": "Watchdogs (ESP-IDF)",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html",
+          "lang": "en"
+        },
+        {
+          "title": "Keep data across resets",
+          "url": "https://interrupt.memfault.com/blog/noinit-memory",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "reset-cause",
@@ -102,6 +119,31 @@
           "es": "Así demuestra que el programa completo sigue avanzando.",
           "en": "That proves the whole program is still moving."
         }
+      }
+    },
+    {
+      "id": "give-up",
+      "kind": "code",
+      "title": {
+        "es": "Aprende a rendirte",
+        "en": "Learn to give up"
+      },
+      "narration": {
+        "es": "El sensor del pin 7 está desconectado y el programa se queda en el while para siempre. Haz que se rinda a los 200 ms e imprima \"timeout\".",
+        "en": "The sensor on pin 7 is unplugged and the program stays in the while forever. Make it give up after 200 ms and print \"timeout\"."
+      },
+      "program": {
+        "source": "bool wait_ready(unsigned long limit) {\n  unsigned long start = millis();\n  while (digitalRead(7) == LOW) {\n    // too long?\n  }\n  return true;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(7, INPUT);\n  if (wait_ready(200)) Serial.println(\"ready\");\n  else Serial.println(\"timeout\");\n}\n\nvoid loop() {\n  delay(100);\n}",
+        "board": "uno",
+        "runMs": 1000,
+        "goal": {
+          "output": "timeout"
+        },
+        "hint": {
+          "es": "Dentro del while, si millis() - start >= limit, devuelve false.",
+          "en": "Inside the while, if millis() - start >= limit, return false."
+        },
+        "solution": "bool wait_ready(unsigned long limit) {\n  unsigned long start = millis();\n  while (digitalRead(7) == LOW) {\n    if (millis() - start >= limit) return false;\n  }\n  return true;\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(7, INPUT);\n  if (wait_ready(200)) Serial.println(\"ready\");\n  else Serial.println(\"timeout\");\n}\n\nvoid loop() {\n  delay(100);\n}"
       }
     }
   ]

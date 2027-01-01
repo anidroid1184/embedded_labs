@@ -40,7 +40,23 @@
       "code": {
         "language": "c",
         "source": "if (millis() - last >= 500) {\n  last = millis();\n  // it is time\n}"
-      }
+      },
+      "more": {
+        "es": "millis() vuelve a 0 después de unos 49.7 días, cuando se llena su variable de 32 bits. La resta ahora − antes sigue dando bien, porque sin signo también da la vuelta. Lo que falla es comparar fechas, como millis() > proximo. Escribe siempre la condición como una diferencia.",
+        "en": "millis() goes back to 0 after about 49.7 days, when its 32-bit variable fills up. The subtraction now − before still works, because unsigned numbers wrap around too. What fails is comparing dates, like millis() > next. Always write the condition as a difference."
+      },
+      "sources": [
+        {
+          "title": "Blink Without Delay",
+          "url": "https://docs.arduino.cc/built-in-examples/digital/BlinkWithoutDelay/",
+          "lang": "en"
+        },
+        {
+          "title": "Built-in Examples (Arduino)",
+          "url": "https://docs.arduino.cc/built-in-examples/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "no-delay",

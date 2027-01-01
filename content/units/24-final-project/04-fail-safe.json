@@ -28,7 +28,23 @@
       "code": {
         "language": "c",
         "source": "if (sensor_read(&temp) != OK || temp < -4000 || temp > 8500) {\n    heater_set(false);\n    status |= ALARM;\n    return;\n}"
-      }
+      },
+      "more": {
+        "es": "Entre 1985 y 1987 la máquina de radioterapia Therac-25 dio a varios pacientes dosis enormes. El modelo anterior tenía protecciones mecánicas. El nuevo las quitó y confió en el software, que tenía una condición de carrera. La lección sigue en pie: lo que puede hacer daño lleva una protección que no dependa del programa.",
+        "en": "Between 1985 and 1987 the Therac-25 radiotherapy machine gave several patients massive doses. The earlier model had mechanical protections. The new one removed them and trusted the software, which had a race condition. The lesson still stands: whatever can hurt someone needs a protection that does not depend on the program."
+      },
+      "sources": [
+        {
+          "title": "Therac-25: case study (UT Austin)",
+          "url": "https://ethicsunwrapped.utexas.edu/case-study/therac-25",
+          "lang": "en"
+        },
+        {
+          "title": "Awesome Embedded Systems",
+          "url": "https://github.com/embedded-boston/awesome-embedded-systems",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "alarm-state",
@@ -66,7 +82,8 @@
       "tip": {
         "es": "Si construyes algo conectado a la red eléctrica, usa módulos certificados y pide ayuda a alguien con experiencia.",
         "en": "If you build something connected to mains power, use certified modules and get help from someone experienced."
-      }
+      },
+      "experiment": "watchdog"
     },
     {
       "id": "safe-quiz",
@@ -103,6 +120,45 @@
           "es": "Es un valor imposible en una casa: es el sensor el que falla, no el clima.",
           "en": "It is impossible inside a house: the sensor is failing, not the weather."
         }
+      }
+    },
+    {
+      "id": "safe-heater",
+      "kind": "code",
+      "title": {
+        "es": "Ante la duda, apaga",
+        "en": "When in doubt, switch off"
+      },
+      "narration": {
+        "es": "El calefactor sigue encendido aunque el sensor se desconecte y lea 0. Una lectura por debajo de 50 o por encima de 950 no es creíble: apaga el pin 9 en ese caso.",
+        "en": "The heater stays on even if the sensor comes loose and reads 0. A reading under 50 or over 950 is not believable: switch pin 9 off in that case."
+      },
+      "program": {
+        "source": "const int HEATER = 9;\n\nvoid setup() {\n  pinMode(HEATER, OUTPUT);\n}\n\nvoid loop() {\n  int reading = analogRead(A0);\n  bool cold = reading < 400;\n  digitalWrite(HEATER, cold);\n  delay(50);\n}",
+        "board": "uno",
+        "inputs": [
+          {
+            "at": 0,
+            "pin": 14,
+            "value": 300
+          },
+          {
+            "at": 500,
+            "pin": 14,
+            "value": 0
+          }
+        ],
+        "runMs": 1000,
+        "goal": {
+          "pins": {
+            "9": 0
+          }
+        },
+        "hint": {
+          "es": "Crea bool ok = reading >= 50 && reading <= 950, y enciende solo si cold y ok.",
+          "en": "Make bool ok = reading >= 50 && reading <= 950, and switch on only if cold and ok."
+        },
+        "solution": "const int HEATER = 9;\n\nvoid setup() {\n  pinMode(HEATER, OUTPUT);\n}\n\nvoid loop() {\n  int reading = analogRead(A0);\n  bool ok = reading >= 50 && reading <= 950;\n  bool cold = reading < 400;\n  digitalWrite(HEATER, ok && cold);\n  delay(50);\n}"
       }
     }
   ]

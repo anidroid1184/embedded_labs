@@ -79,7 +79,24 @@
       "code": {
         "language": "c",
         "source": "uint8_t crc8(const uint8_t *p, size_t n) {\n    uint8_t crc = 0;\n    while (n--) {\n        crc ^= *p++;\n        for (int i = 0; i < 8; i++)\n            crc = (crc & 0x80) ? (crc << 1) ^ 0x07 : crc << 1;\n    }\n    return crc;\n}"
-      }
+      },
+      "experiment": "crc",
+      "more": {
+        "es": "Un CRC detecta accidentes, no ataques: cualquiera puede cambiar el mensaje y recalcularlo. Para saber quién lo envió hace falta un HMAC o una firma. Otra cosa que confunde: «CRC-16» no es uno solo. Cambian el polinomio, el valor inicial y el orden de los bits. Comprueba siempre con el texto 123456789 y el resultado publicado.",
+        "en": "A CRC detects accidents, not attacks: anyone can change the message and compute it again. To know who sent it you need an HMAC or a signature. Another source of confusion: \"CRC-16\" is not just one. The polynomial, the initial value and the bit order all vary. Always check with the text 123456789 and the published result."
+      },
+      "sources": [
+        {
+          "title": "A Painless Guide to CRC",
+          "url": "https://pic.hallikainen.org/techref/method/math/crcguide.html",
+          "lang": "en"
+        },
+        {
+          "title": "Brief tutorial on CRC (Linux kernel)",
+          "url": "https://docs.kernel.org/staging/crc32.html",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "crc-quiz",

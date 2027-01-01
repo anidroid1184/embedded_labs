@@ -74,7 +74,8 @@
             "CLOSED"
           ]
         ]
-      }
+      },
+      "experiment": "door"
     },
     {
       "id": "enum-switch",
@@ -90,7 +91,23 @@
       "code": {
         "language": "c",
         "source": "typedef enum { CLOSED, OPENING, OPEN, CLOSING } door_t;\nstatic door_t state = CLOSED;\n\nvoid door_step(void) {\n    switch (state) {\n    case CLOSED:\n        if (person_near()) { motor_up(); state = OPENING; }\n        break;\n    case OPENING:\n        if (top_reached()) { motor_stop(); state = OPEN; }\n        break;\n    /* ... */\n    }\n}"
-      }
+      },
+      "more": {
+        "es": "Otra forma de escribirla es una tabla: cada fila dice estado, evento, estado siguiente y acción. El código que la recorre son cinco líneas y no cambia nunca. Añadir un caso es añadir una fila, y se puede revisar de un vistazo. Cuando hay muchos estados parecidos, se usan máquinas jerárquicas, con estados dentro de otros.",
+        "en": "Another way to write it is a table: each row says state, event, next state and action. The code that walks it is five lines and never changes. Adding a case means adding a row, and you can review it at a glance. When many states look alike, people use hierarchical machines, with states inside others."
+      },
+      "sources": [
+        {
+          "title": "State machines (Quantum Leaps)",
+          "url": "https://www.state-machine.com/qpc/sds_sm.html",
+          "lang": "en"
+        },
+        {
+          "title": "Modern Embedded Programming (video)",
+          "url": "https://www.state-machine.com/video-course",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "door-order",

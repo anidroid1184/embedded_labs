@@ -57,7 +57,23 @@
             "HardFault_Handler"
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "En Cortex-M la primera palabra de la flash no es código: es el valor inicial de la pila. La segunda es la dirección de Reset_Handler. El hardware carga las dos solo, y por eso se puede escribir todo el arranque en C. En un procesador clásico hacen falta unas líneas de ensamblador para preparar la pila.",
+        "en": "On Cortex-M the first word of flash is not code: it is the initial value of the stack. The second is the address of Reset_Handler. The hardware loads both by itself, so the whole startup can be written in C. A classic processor needs a few lines of assembly to prepare the stack."
+      },
+      "sources": [
+        {
+          "title": "From Zero to main()",
+          "url": "https://interrupt.memfault.com/blog/zero-to-main-1",
+          "lang": "en"
+        },
+        {
+          "title": "Zero to main(): the series",
+          "url": "https://interrupt.memfault.com/tag/zero-to-main/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "boot-order",
@@ -146,6 +162,29 @@
           "es": "Su valor inicial vive en Flash y nadie lo llevó a la RAM.",
           "en": "Their initial value lives in Flash and nobody brought it to RAM."
         }
+      }
+    },
+    {
+      "id": "startup-copy",
+      "kind": "code",
+      "title": {
+        "es": "Haz tú el arranque",
+        "en": "Do the startup yourself"
+      },
+      "narration": {
+        "es": "Antes de main(), el código de arranque copia los valores iniciales de la flash a la RAM y pone en cero el resto. Escribe esos dos bucles.",
+        "en": "Before main(), the startup code copies the initial values from flash to RAM and sets the rest to zero. Write those two loops."
+      },
+      "program": {
+        "source": "const uint8_t flash[4] = {10, 20, 30, 40};\nuint8_t ram[8] = {9, 9, 9, 9, 9, 9, 9, 9};  // garbage at power-on\n\n#define DATA 4   // first bytes: copied from flash\n#define TOTAL 8  // the others: .bss, all zero\n\nvoid startup(void) {\n  // 1. copy .data\n\n  // 2. clear .bss\n}\n\nint main(void) {\n  startup();\n  for (int i = 0; i < TOTAL; i++) printf(\"%d \", ram[i]);\n  return 0;\n}",
+        "goal": {
+          "output": "10 20 30 40 0 0 0 0"
+        },
+        "hint": {
+          "es": "Un for de 0 a DATA que copia flash[i], y otro de DATA a TOTAL que escribe 0.",
+          "en": "One for from 0 to DATA that copies flash[i], and another from DATA to TOTAL that writes 0."
+        },
+        "solution": "const uint8_t flash[4] = {10, 20, 30, 40};\nuint8_t ram[8] = {9, 9, 9, 9, 9, 9, 9, 9};  // garbage at power-on\n\n#define DATA 4   // first bytes: copied from flash\n#define TOTAL 8  // the others: .bss, all zero\n\nvoid startup(void) {\n  for (int i = 0; i < DATA; i++) ram[i] = flash[i];\n  for (int i = DATA; i < TOTAL; i++) ram[i] = 0;\n}\n\nint main(void) {\n  startup();\n  for (int i = 0; i < TOTAL; i++) printf(\"%d \", ram[i]);\n  return 0;\n}"
       }
     }
   ]

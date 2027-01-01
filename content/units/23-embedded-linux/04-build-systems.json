@@ -133,7 +133,23 @@
       "narration": {
         "es": "A un aparato le quitan la energía sin avisar. Monta el sistema en solo lectura, guarda los datos en otra partición y actualiza con dos copias, como en la unidad de seguridad. Así un apagón nunca lo deja sin arrancar.",
         "en": "A device gets unplugged without warning. Mount the system read-only, keep the data on another partition and update with two copies, as in the security unit. That way a power cut never leaves it unable to start."
-      }
+      },
+      "more": {
+        "es": "Con una raíz de solo lectura, los datos van a otra partición. Para actualizar se usan dos raíces completas y se cambia de una a otra, como en un microcontrolador. RAUC, SWUpdate y Mender hacen ese trabajo. Prueba lo más feo: corta la luz cien veces seguidas durante una actualización y mira si sigue arrancando.",
+        "en": "With a read-only root, data goes to another partition. To update you keep two full roots and switch from one to the other, as on a microcontroller. RAUC, SWUpdate and Mender do that job. Test the ugliest case: cut the power a hundred times in a row during an update and see if it still boots."
+      },
+      "sources": [
+        {
+          "title": "OTA for embedded Linux devices",
+          "url": "https://interrupt.memfault.com/blog/ota-for-embedded-linux-devices",
+          "lang": "en"
+        },
+        {
+          "title": "Yocto Project: Overview",
+          "url": "https://docs.yoctoproject.org/overview-manual/intro.html",
+          "lang": "en"
+        }
+      ]
     }
   ]
 }

@@ -24,7 +24,23 @@
       "narration": {
         "es": "Tiene 12 bits: cuatro veces más pasos que el UNO. Pero no es muy lineal en los extremos, y los pines del ADC2 dejan de funcionar mientras usas Wi-Fi. Para medir con la radio encendida, usa el ADC1: GPIO 32 a 39.",
         "en": "It has 12 bits: four times more steps than the UNO. But it is not very linear near the ends, and the ADC2 pins stop working while you use Wi-Fi. To measure with the radio on, use ADC1: GPIO 32 to 39."
-      }
+      },
+      "more": {
+        "es": "El ADC del ESP32 no es muy lineal, sobre todo cerca de los extremos. analogReadMilliVolts() aplica la calibración grabada en fábrica y da milivoltios. Y hay una limitación: los pines del ADC2 no se pueden leer mientras el Wi-Fi está en uso. Para sensores analógicos usa los del ADC1, del 32 al 39.",
+        "en": "The ESP32's ADC is not very linear, especially near the ends. analogReadMilliVolts() applies the calibration stored at the factory and gives millivolts. And there is a limitation: ADC2 pins cannot be read while Wi-Fi is in use. For analog sensors use the ADC1 ones, 32 to 39."
+      },
+      "sources": [
+        {
+          "title": "ESP32 con Arduino (Luis Llamas)",
+          "url": "https://www.luisllamas.es/en/programming-guide-for-esp32-in-arduino-environment",
+          "lang": "en"
+        },
+        {
+          "title": "250+ ESP32 Projects",
+          "url": "https://randomnerdtutorials.com/projects-esp32/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "port-dimmer",

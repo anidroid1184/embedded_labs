@@ -28,7 +28,24 @@
       "tip": {
         "es": "Así se leen un potenciómetro, una fotorresistencia o un termistor: cambian de resistencia y el punto medio se mueve.",
         "en": "That is how you read a potentiometer, a light sensor or a thermistor: their resistance changes and the middle point moves."
-      }
+      },
+      "experiment": "divider",
+      "more": {
+        "es": "Un divisor sirve para medir o adaptar señales, no para alimentar. Lo que conectes a la salida queda en paralelo con R2 y baja el voltaje. Si le pones un motor, se hunde. La regla práctica: lo que conectes debe tener una resistencia al menos diez veces mayor que R2.",
+        "en": "A divider is for measuring or adapting signals, not for powering things. Whatever you connect to the output sits in parallel with R2 and lowers the voltage. Connect a motor and it collapses. Rule of thumb: what you connect should have a resistance at least ten times that of R2."
+      },
+      "sources": [
+        {
+          "title": "Resistores en serie y en paralelo (OpenStax)",
+          "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-2-resistores-en-serie-y-en-paralelo",
+          "lang": "es"
+        },
+        {
+          "title": "Pull-up Resistors",
+          "url": "https://learn.sparkfun.com/tutorials/pull-up-resistors/all",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "read-divider",
@@ -88,7 +105,8 @@
       "narration": {
         "es": "Una entrada sin nada conectado no vale 0: capta ruido y cambia sola. Una resistencia de unos 10 kΩ a 3,3 V (pull-up) o a tierra (pull-down) le da un valor de reposo. El botón gana cuando se pulsa, porque su camino casi no tiene resistencia.",
         "en": "An input with nothing connected is not 0: it picks up noise and changes by itself. A resistor of about 10 kΩ to 3.3 V (pull-up) or to ground (pull-down) gives it a resting value. The button wins when pressed, because its path has almost no resistance."
-      }
+      },
+      "experiment": "pull-up"
     },
     {
       "id": "pullup-bug",

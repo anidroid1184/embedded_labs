@@ -66,7 +66,23 @@
             }
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "Las condiciones vienen en dos familias. Para números con signo se usan GT, GE, LT y LE. Para números sin signo, HI, HS, LO y LS. Comparar 0xFFFFFFFF con 1 da «mayor» en una y «menor» en la otra. El compilador elige según tus tipos en C: ahí se nota un unsigned puesto por error.",
+        "en": "Conditions come in two families. Signed numbers use GT, GE, LT and LE. Unsigned numbers use HI, HS, LO and LS. Comparing 0xFFFFFFFF with 1 gives \"greater\" in one and \"less\" in the other. The compiler chooses by your C types: that is where an unsigned put there by mistake shows."
+      },
+      "sources": [
+        {
+          "title": "Worksheet: conditional branches",
+          "url": "https://www.cse.scu.edu/~dlewis/book3/worksheets/6-ConditionalBranch.pdf",
+          "lang": "en"
+        },
+        {
+          "title": "Assembly Basics Cheatsheet",
+          "url": "https://azeria-labs.com/assembly-basics-cheatsheet/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "if-asm",

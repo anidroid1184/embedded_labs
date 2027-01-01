@@ -56,7 +56,23 @@
           "es": "Un límite de 100 mA en la fuente convierte un desastre en un susto.",
           "en": "A 100 mA limit on the supply turns a disaster into a scare."
         }
-      }
+      },
+      "more": {
+        "es": "Usa una fuente con límite de corriente, y empieza en 50 o 100 mA. Si hay un corto, la fuente se defiende y no quemas nada. Toca los chips con el dedo: el que arde está mal puesto o mal alimentado. Y monta al menos tres placas. Con una sola nunca sabrás si falla el diseño o la soldadura.",
+        "en": "Use a supply with a current limit, and start at 50 or 100 mA. If there is a short, the supply protects itself and nothing burns. Touch the chips with your finger: the one that is hot is mounted or powered wrong. And assemble at least three boards. With only one you will never know if the design or the soldering is at fault."
+      },
+      "sources": [
+        {
+          "title": "Decoupling capacitors guide",
+          "url": "https://jlcpcb.com/blog/decoupling-capacitors-guide",
+          "lang": "en"
+        },
+        {
+          "title": "Errores de principiante en el diseño de PCB (Altium)",
+          "url": "https://resources.altium.com/es/p/top-5-pcb-design-mistakes-and-how-fix-them",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "instruments",

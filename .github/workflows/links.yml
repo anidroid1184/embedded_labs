@@ -1,0 +1,32 @@
+name: Links
+
+# Pages disappear. This opens every external link of the course once a week,
+# and whenever the content changes.
+on:
+  schedule:
+    - cron: '0 12 * * 1'
+  push:
+    paths: ['content/units/**', 'apps/frontend/scripts/check-links.mjs', '.github/workflows/links.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: apps/frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:links

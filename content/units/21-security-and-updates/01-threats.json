@@ -24,7 +24,23 @@
       "narration": {
         "es": "En 2016, Mirai tomó cientos de miles de cámaras y routers probando unas 60 contraseñas de fábrica, como admin/admin. Con ellos tumbó servicios de medio internet. El fallo no era de código: era una contraseña igual para todos.",
         "en": "In 2016, Mirai took over hundreds of thousands of cameras and routers by trying some 60 factory passwords, such as admin/admin. With them it brought down services across half the internet. The flaw was not in the code: it was one password shared by all."
-      }
+      },
+      "more": {
+        "es": "En 2016 la red Mirai tomó cientos de miles de cámaras y routers probando unas 60 contraseñas de fábrica, y tumbó servicios enormes de Internet. Después llegaron las normas: el estándar europeo EN 303 645 empieza justo por ahí, sin contraseñas universales. La segunda pide una forma de recibir reportes de fallos, y la tercera, actualizaciones.",
+        "en": "In 2016 the Mirai network took over hundreds of thousands of cameras and routers by trying about 60 factory passwords, and brought down huge Internet services. Rules followed: the European standard EN 303 645 starts right there, with no universal passwords. The second asks for a way to receive vulnerability reports, and the third for updates."
+      },
+      "sources": [
+        {
+          "title": "Consumer IoT security (ETSI)",
+          "url": "https://www.etsi.org/technologies/consumer-iot-security",
+          "lang": "en"
+        },
+        {
+          "title": "Seguridad en el IoT: principales amenazas (INCIBE)",
+          "url": "https://www.incibe.es/incibe-cert/blog/importancia-seguridad-iot-principales-amenazas",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "surface",

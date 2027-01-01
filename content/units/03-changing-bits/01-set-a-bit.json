@@ -79,7 +79,23 @@
       "code": {
         "language": "c",
         "source": "reg |= (1U << 2);               // set bit 2\nreg |= (1U << 2) | (1U << 5);   // set bits 2 and 5"
-      }
+      },
+      "more": {
+        "es": "Leer, cambiar y escribir son tres pasos. Si una interrupción cambia el mismo registro entre el primero y el último, su cambio se pierde. Por eso muchos chips traen registros especiales, como BSRR en STM32: escribes un 1 en la posición que quieres y los demás bits no se tocan, todo en un paso.",
+        "en": "Read, change and write are three steps. If an interrupt changes the same register between the first and the last, its change is lost. So many chips offer special registers, like BSRR on STM32: you write a 1 at the position you want and the other bits are not touched, all in one step."
+      },
+      "sources": [
+        {
+          "title": "Bit Twiddling Hacks",
+          "url": "https://graphics.stanford.edu/~seander/bithacks.html",
+          "lang": "en"
+        },
+        {
+          "title": "Embedded Systems (Valvano, UT Austin)",
+          "url": "https://users.ece.utexas.edu/~valvano/embed/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "set-bit-5",

@@ -24,7 +24,23 @@
       "narration": {
         "es": "Un bit solo puede valer 0 o 1. Dentro del chip es un voltaje: bajo se lee como 0 y alto como 1. Todo lo que hace un microcontrolador, desde encender un LED hasta enviar un mensaje, termina siendo una lista de bits.",
         "en": "A bit can only be 0 or 1. Inside the chip it is a voltage: low reads as 0, high reads as 1. Everything a microcontroller does, from lighting an LED to sending a message, ends up as a list of bits."
-      }
+      },
+      "more": {
+        "es": "Dentro del chip un bit es un voltaje. Cerca de 0 V se lee como 0 y cerca del voltaje de alimentación se lee como 1. En medio hay una zona que no se garantiza. Esa separación es la gracia de lo digital: un poco de ruido no cambia el dato, mientras que en una señal analógica cualquier ruido se queda para siempre.",
+        "en": "Inside the chip a bit is a voltage. Near 0 V it reads as 0 and near the supply voltage it reads as 1. In between there is a zone with no guarantee. That gap is the point of digital: a little noise does not change the data, while in an analog signal any noise stays forever."
+      },
+      "sources": [
+        {
+          "title": "Analog vs. Digital",
+          "url": "https://learn.sparkfun.com/tutorials/analog-vs-digital/all",
+          "lang": "en"
+        },
+        {
+          "title": "Logic Levels",
+          "url": "https://learn.sparkfun.com/tutorials/logic-levels/all",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "byte-anatomy",

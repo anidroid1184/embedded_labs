@@ -564,6 +564,89 @@
               "description": "Id of the part, as in the web app."
             }
           }
+        },
+        "experiment": {
+          "enum": [
+            "wrap",
+            "widths",
+            "pointer",
+            "endian",
+            "volatile",
+            "stack",
+            "sections",
+            "flash-wear",
+            "ohm",
+            "divider",
+            "pull-up",
+            "decoupling",
+            "bounce",
+            "pwm",
+            "adc",
+            "average",
+            "timer",
+            "irq",
+            "clock-tree",
+            "uart",
+            "spi",
+            "i2c",
+            "crc",
+            "dma",
+            "h-bridge",
+            "servo",
+            "hysteresis",
+            "pid",
+            "door",
+            "ring-buffer",
+            "watchdog",
+            "scheduler",
+            "race",
+            "battery",
+            "mqtt",
+            "advertise",
+            "packet",
+            "spill",
+            "hash",
+            "ota",
+            "secure-boot",
+            "batch",
+            "linux-boot"
+          ],
+          "description": "An animated experiment from apps/frontend/src/features/explore."
+        },
+        "more": {
+          "$ref": "#/$defs/localized",
+          "description": "Optional reading for whoever wants to go deeper."
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "description": "Where this step can be checked or read at length.",
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "url",
+              "lang"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://"
+              },
+              "lang": {
+                "enum": [
+                  "es",
+                  "en"
+                ]
+              }
+            }
+          }
         }
       },
       "allOf": [

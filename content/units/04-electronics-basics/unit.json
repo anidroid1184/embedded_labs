@@ -40,7 +40,7 @@
     },
     {
       "title": "Logic Levels",
-      "url": "https://learn.sparkfun.com/tutorials/logic-levels/all.pdf",
+      "url": "https://learn.sparkfun.com/tutorials/logic-levels/all",
       "kind": "doc",
       "lang": "en",
       "note": {
@@ -56,6 +56,36 @@
       "note": {
         "es": "Encapsulados, pines y qué hay dentro de un chip.",
         "en": "Packages, pins and what is inside a chip."
+      }
+    },
+    {
+      "title": "¿Qué es la ley de Ohm? (Fluke)",
+      "url": "https://www.fluke.com/es-es/informacion/blog/electrica/que-es-la-ley-de-ohm",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "La ley de Ohm con ejemplos de medición reales.",
+        "en": "Ohm's law with examples of real measurements, in Spanish."
+      }
+    },
+    {
+      "title": "Cómo seleccionar una resistencia para un LED (DigiKey)",
+      "url": "https://www.digikey.com/es/blog/atm-how-to-select-a-resistor-for-an-led",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "Cómo elegir la resistencia de un LED, con la cuenta completa.",
+        "en": "How to choose the resistor for an LED, with the full sum. In Spanish."
+      }
+    },
+    {
+      "title": "Simulador de circuitos de Falstad",
+      "url": "https://www.falstad.com/circuit/",
+      "kind": "tool",
+      "lang": "en",
+      "note": {
+        "es": "Dibuja un circuito y mira moverse la corriente.",
+        "en": "Draw a circuit and watch the current move."
       }
     }
   ]

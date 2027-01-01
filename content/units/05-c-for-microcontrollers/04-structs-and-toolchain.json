@@ -28,7 +28,23 @@
       "code": {
         "language": "c",
         "source": "typedef struct {\n    uint8_t  pin;\n    uint16_t last;\n    bool     alarm;\n} sensor_t;\n\nsensor_t door = { .pin = 4 };\n\nvoid sensor_read(sensor_t *s) {\n    s->last = adc_read(s->pin);   // -> : field through a pointer\n}"
-      }
+      },
+      "more": {
+        "es": "El orden de los campos cambia el tamaño. En un chip de 32 bits, un uint8_t seguido de un uint32_t deja 3 bytes vacíos en medio, para que el grande empiece en una dirección múltiplo de 4. Ordenar de mayor a menor casi siempre quita los huecos. Con cien structs, son cientos de bytes de RAM.",
+        "en": "The order of the fields changes the size. On a 32-bit chip, a uint8_t followed by a uint32_t leaves 3 empty bytes in between, so the big one starts at an address that is a multiple of 4. Sorting from largest to smallest almost always removes the gaps. With a hundred structs, that is hundreds of bytes of RAM."
+      },
+      "sources": [
+        {
+          "title": "The Lost Art of Structure Packing",
+          "url": "https://www.catb.org/esr/structure-packing/",
+          "lang": "en"
+        },
+        {
+          "title": "Beej's Guide to C",
+          "url": "https://beej.us/guide/bgc",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "struct-registers",
@@ -149,6 +165,53 @@
           "es": "El compilador confió en la declaración. El enlazador buscó el cuerpo y no lo encontró.",
           "en": "The compiler trusted the declaration. The linker looked for the body and did not find it."
         }
+      }
+    },
+    {
+      "id": "struct-pointer",
+      "kind": "code",
+      "title": {
+        "es": "Cambia el original",
+        "en": "Change the original"
+      },
+      "narration": {
+        "es": "sensor_read debe guardar el valor en el sensor que recibe. Ahora recibe una copia, así que el cambio se pierde. Usa un puntero y ->.",
+        "en": "sensor_read must store the value in the sensor it gets. Right now it gets a copy, so the change is lost. Use a pointer and ->."
+      },
+      "program": {
+        "source": "typedef struct {\n  uint8_t pin;\n  uint16_t last;\n} sensor_t;\n\nsensor_t door = {.pin = 4};\n\nvoid sensor_read(sensor_t s) {\n  s.last = 700;\n}\n\nint main(void) {\n  sensor_read(door);\n  printf(\"pin %d: %d\", door.pin, door.last);\n  return 0;\n}",
+        "goal": {
+          "output": "pin 4: 700"
+        },
+        "hint": {
+          "es": "La función pide sensor_t *s, escribe en s->last, y al llamarla le das &door.",
+          "en": "The function takes sensor_t *s, writes to s->last, and you call it with &door."
+        },
+        "solution": "typedef struct {\n  uint8_t pin;\n  uint16_t last;\n} sensor_t;\n\nsensor_t door = {.pin = 4};\n\nvoid sensor_read(sensor_t *s) {\n  s->last = 700;\n}\n\nint main(void) {\n  sensor_read(&door);\n  printf(\"pin %d: %d\", door.pin, door.last);\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "struct-padding",
+      "kind": "code",
+      "title": {
+        "es": "Huecos invisibles",
+        "en": "Invisible gaps"
+      },
+      "narration": {
+        "es": "En un chip de 32 bits cada campo empieza en una dirección múltiplo de su tamaño, y quedan huecos. Este struct ocupa 12 bytes para guardar 6. Cambia el orden de los campos para que ocupe 8.",
+        "en": "On a 32-bit chip each field starts at an address that is a multiple of its size, and that leaves gaps. This struct takes 12 bytes to hold 6. Reorder its fields so that it takes 8."
+      },
+      "program": {
+        "source": "typedef struct {\n  uint8_t id;\n  uint32_t time;\n  uint8_t state;\n} event_t;\n\nint main(void) {\n  printf(\"%d bytes\", sizeof(event_t));\n  return 0;\n}",
+        "board": "esp32",
+        "goal": {
+          "output": "8 bytes"
+        },
+        "hint": {
+          "es": "Pon primero el campo más grande.",
+          "en": "Put the biggest field first."
+        },
+        "solution": "typedef struct {\n  uint32_t time;\n  uint8_t id;\n  uint8_t state;\n} event_t;\n\nint main(void) {\n  printf(\"%d bytes\", sizeof(event_t));\n  return 0;\n}"
       }
     }
   ]

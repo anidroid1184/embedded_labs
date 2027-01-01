@@ -24,7 +24,23 @@
       "narration": {
         "es": "Grabar la placa y mirar un LED tarda minutos. Una función que solo calcula se puede compilar en tu computador y probar mil veces por segundo. Separa los cálculos del hardware y casi todo tu firmware será así.",
         "en": "Flashing the board and watching an LED takes minutes. A function that only computes can be compiled on your computer and tested a thousand times a second. Keep the computing apart from the hardware, and most of your firmware will be like that."
-      }
+      },
+      "more": {
+        "es": "Un arreglo sin prueba puede volver a romperse. Por eso muchos equipos siguen un orden: llega un error, escribes una prueba que falla por ese error, lo corriges, y la prueba se queda para siempre. Con los años esa colección cuenta mejor que nadie qué cosas raras ocurren en la vida real.",
+        "en": "A fix without a test can break again. So many teams follow an order: a bug comes in, you write a test that fails because of it, you fix it, and the test stays forever. Over the years that collection tells better than anyone which odd things happen in real life."
+      },
+      "sources": [
+        {
+          "title": "Embedded C/C++ Unit Testing Basics",
+          "url": "https://interrupt.memfault.com/blog/unit-testing-basics",
+          "lang": "en"
+        },
+        {
+          "title": "Unity",
+          "url": "https://www.throwtheswitch.org/unity",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "tiny-framework",

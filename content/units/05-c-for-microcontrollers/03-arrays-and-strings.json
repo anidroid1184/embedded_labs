@@ -87,7 +87,23 @@
       "narration": {
         "es": "\"OK\" ocupa tres bytes: 'O', 'K' y un 0 que marca el final. Por eso el arreglo necesita un lugar más que las letras, y por eso se recorre hasta encontrar el 0.",
         "en": "\"OK\" takes three bytes: 'O', 'K' and a 0 that marks the end. That is why the array needs one place more than the letters, and why you walk it until you find the 0."
-      }
+      },
+      "more": {
+        "es": "Funciones como strcpy y strcat no saben cuánto espacio hay en el destino. snprintf sí: le das el tamaño, nunca escribe de más y siempre pone el cero final. También devuelve cuántos caracteres habría necesitado, así que puedes saber si el texto quedó cortado.",
+        "en": "Functions like strcpy and strcat do not know how much room the destination has. snprintf does: you give it the size, it never writes past it and it always adds the final zero. It also returns how many characters it would have needed, so you can tell if the text was cut."
+      },
+      "sources": [
+        {
+          "title": "Beej's Guide to C",
+          "url": "https://beej.us/guide/bgc",
+          "lang": "en"
+        },
+        {
+          "title": "Libro para principiantes de C (freeCodeCamp)",
+          "url": "https://www.freecodecamp.org/espanol/news/el-libro-para-principiantes-c-aprende-las-bases-del-lenguaje-de-programacion-c-en-solo-unas-horas/",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "length",

@@ -57,6 +57,26 @@
         "es": "Ensamblador en un microcontrolador real, muy detallado.",
         "en": "Assembly on a real microcontroller, in great detail."
       }
+    },
+    {
+      "title": "Introducción a la arquitectura de computadores con ARM (UJI)",
+      "url": "https://lorca.act.uji.es/libro/introARM/introARM_ebook_2017.pdf",
+      "kind": "book",
+      "lang": "es",
+      "note": {
+        "es": "Un libro gratuito en español para aprender ARM desde cero.",
+        "en": "A free book in Spanish to learn ARM from zero."
+      }
+    },
+    {
+      "title": "Prácticas de ensamblador en Raspberry Pi (U. de Málaga)",
+      "url": "https://riuma.uma.es/xmlui/bitstream/handle/10630/10214/LibroDePracticas.pdf?sequence=1",
+      "kind": "book",
+      "lang": "es",
+      "note": {
+        "es": "Prácticas de ensamblador ARM con una Raspberry Pi.",
+        "en": "ARM assembly practice with a Raspberry Pi. In Spanish."
+      }
     }
   ]
 }

@@ -57,6 +57,36 @@
         "es": "Prueba sensores sin comprarlos.",
         "en": "Try sensors without buying them."
       }
+    },
+    {
+      "title": "A Painless Guide to CRC",
+      "url": "https://pic.hallikainen.org/techref/method/math/crcguide.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "La explicación más citada de cómo funciona un CRC.",
+        "en": "The most quoted explanation of how a CRC works."
+      }
+    },
+    {
+      "title": "littlefs: how it is designed",
+      "url": "https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Cómo se diseña un sistema de archivos que soporta cortes de luz.",
+        "en": "How to design a file system that survives power cuts."
+      }
+    },
+    {
+      "title": "El bus I2C en Arduino",
+      "url": "https://www.luisllamas.es/arduino-i2c/",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "I2C en Arduino, con un escáner de direcciones.",
+        "en": "I2C on Arduino, with an address scanner. In Spanish."
+      }
     }
   ]
 }

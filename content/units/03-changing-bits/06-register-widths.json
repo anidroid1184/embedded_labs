@@ -61,7 +61,8 @@
             "8"
           ]
         ]
-      }
+      },
+      "experiment": "widths"
     },
     {
       "id": "sixteen",
@@ -95,7 +96,23 @@
       "code": {
         "language": "c",
         "source": "uint16_t reading = 0x0241;\nuint8_t  small   = reading;   // 0x41: the 0x02 is gone"
-      }
+      },
+      "more": {
+        "es": "En 1996 el primer cohete Ariane 5 se destruyó unos 40 segundos después de despegar. Un valor de 64 bits se convirtió a un entero de 16 bits con signo, no cupo, y el sistema de guía se apagó. El código venía del Ariane 4, donde ese número nunca llegaba a ser tan grande.",
+        "en": "In 1996 the first Ariane 5 rocket was destroyed about 40 seconds after launch. A 64-bit value was converted to a 16-bit signed integer, it did not fit, and the guidance system shut down. The code came from Ariane 4, where that number never got that big."
+      },
+      "sources": [
+        {
+          "title": "Ariane 5 failure report",
+          "url": "https://www-users.cse.umn.edu/~arnold/disasters/ariane5rep.html",
+          "lang": "en"
+        },
+        {
+          "title": "INT02-C: integer conversion rules (SEI CERT)",
+          "url": "https://wiki.sei.cmu.edu/confluence/spaces/c/pages/87152206/INT02-C.+Understand+integer+conversion+rules",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "bit-12",

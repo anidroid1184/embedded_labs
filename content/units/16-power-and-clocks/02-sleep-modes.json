@@ -28,7 +28,23 @@
       "code": {
         "language": "c",
         "source": "while (1) {\n    if (work_pending()) do_work();\n    else __WFI();   // wait for interrupt\n}"
-      }
+      },
+      "more": {
+        "es": "La energía de un trabajo casi no depende de la velocidad, así que suele ganar terminar rápido y dormirse. Los ingenieros lo llaman race to sleep. Otro truco: muchos periféricos siguen vivos en los modos ligeros. El ADC mide, el DMA guarda, y el procesador solo despierta cuando hay un bloque completo.",
+        "en": "The energy of a job hardly depends on the speed, so finishing fast and going to sleep usually wins. Engineers call it race to sleep. Another trick: many peripherals stay alive in the light modes. The ADC measures, the DMA stores, and the processor only wakes up when there is a full block."
+      },
+      "sources": [
+        {
+          "title": "Introduction to low power with STM32",
+          "url": "https://wiki.st.com/stm32mcu/wiki/Introduction_to_Low_power_with_STM32",
+          "lang": "en"
+        },
+        {
+          "title": "STM32 Low Power Modes",
+          "url": "https://deepbluembedded.com/stm32-low-power-modes-ultimate-guide/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "modes",
@@ -90,7 +106,8 @@
             "1 µA"
           ]
         ]
-      }
+      },
+      "experiment": "battery"
     },
     {
       "id": "choose-mode",

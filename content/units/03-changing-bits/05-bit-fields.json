@@ -61,7 +61,23 @@
       "code": {
         "language": "c",
         "source": "reg &= ~(0x3U << 4);   // 1. clear MODE\nreg |=  (0x1U << 4);   // 2. write 01"
-      }
+      },
+      "more": {
+        "es": "C también tiene campos de bits dentro de un struct, como unsigned modo : 3. Se leen muy bien, pero el orden de los bits depende del compilador. Por eso no sirven para describir un registro en código que deba funcionar con otro. Los fabricantes dan macros de máscara y posición, como MODE_Msk y MODE_Pos.",
+        "en": "C also has bit fields inside a struct, like unsigned mode : 3. They read very well, but the order of the bits depends on the compiler. So they are a poor way to describe a register in code that must work with another one. Vendors give you mask and position macros, like MODE_Msk and MODE_Pos."
+      },
+      "sources": [
+        {
+          "title": "Bitwise Operations (Illinois CS340)",
+          "url": "https://courses.grainger.illinois.edu/cs340/fa2025/text/bitwise.html",
+          "lang": "en"
+        },
+        {
+          "title": "Embedded Systems (Valvano, UT Austin)",
+          "url": "https://users.ece.utexas.edu/~valvano/embed/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "clear-field",

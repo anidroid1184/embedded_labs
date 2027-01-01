@@ -91,7 +91,24 @@
       "tip": {
         "es": "Con voltios y kilohmios, el resultado sale directamente en miliamperios.",
         "en": "With volts and kilohms, the result comes out directly in milliamps."
-      }
+      },
+      "experiment": "ohm",
+      "more": {
+        "es": "La potencia dice cuánto se calienta algo: P = V × I. Una resistencia común soporta un cuarto de vatio. Con 5 V y 10 Ω pasan 500 mA y son 2.5 vatios: se quema. Por eso hay dos cosas que calcular siempre, la corriente y el calor.",
+        "en": "Power says how hot something gets: P = V × I. A common resistor handles a quarter of a watt. With 5 V and 10 Ω, 500 mA flow and that is 2.5 watts: it burns. So there are always two things to work out, the current and the heat."
+      },
+      "sources": [
+        {
+          "title": "¿Qué es la ley de Ohm? (Fluke)",
+          "url": "https://www.fluke.com/es-es/informacion/blog/electrica/que-es-la-ley-de-ohm",
+          "lang": "es"
+        },
+        {
+          "title": "Ley de Ohm, con experimento (LibreTexts)",
+          "url": "https://espanol.libretexts.org/Bookshelves/Vocacional/Tecnologia_Electronica/Libro%3A_Circuitos_Electricos_VI_-_Experimentos_(Kuphaldt)/02%3A_Conceptos_b%C3%A1sicos_y_equipos_de_prueba/2.05%3A_Ley_de_Ohm",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "ohm-code",

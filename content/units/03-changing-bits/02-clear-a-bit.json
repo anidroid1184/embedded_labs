@@ -28,7 +28,23 @@
       "code": {
         "language": "c",
         "source": "reg &= ~(1U << 6);   // clear bit 6"
-      }
+      },
+      "more": {
+        "es": "~ convierte primero a int, así que ~(1 << 2) sobre un registro de 8 bits tiene 32 bits con casi todos en 1. Al hacer & con el registro no pasa nada malo, porque se recorta. Con uint64_t sí: ~(1U << 2) solo cubre 32 bits y borra la mitad alta. Ahí usa 1ULL.",
+        "en": "~ converts to int first, so ~(1 << 2) over an 8-bit register has 32 bits, almost all of them 1. Using & with the register does no harm, because it gets cut. With uint64_t it does: ~(1U << 2) only covers 32 bits and clears the top half. Use 1ULL there."
+      },
+      "sources": [
+        {
+          "title": "Bit Twiddling Hacks",
+          "url": "https://graphics.stanford.edu/~seander/bithacks.html",
+          "lang": "en"
+        },
+        {
+          "title": "Summary of C/C++ integer rules",
+          "url": "https://www.nayuki.io/page/summary-of-c-cpp-integer-rules",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "invert-mask",

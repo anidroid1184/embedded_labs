@@ -24,7 +24,24 @@
       "narration": {
         "es": "Si copias sin mirar el tamaño, lo que sobra pisa la memoria de al lado: otra variable, o la dirección de retorno en la pila. Un atacante elige con cuidado esos bytes y el chip ejecuta lo suyo.",
         "en": "If you copy without checking the size, what is left over runs into the memory next door: another variable, or the return address on the stack. An attacker picks those bytes with care and the chip runs theirs."
-      }
+      },
+      "experiment": "spill",
+      "more": {
+        "es": "La regla es validar antes de usar: la longitud primero, luego el contenido, y solo entonces copiar. Desconfía en especial de un número que viene en el mensaje y dice cuánto mide el resto. Para buscar lo que se te escapó existe el fuzzing: un programa envía millones de mensajes deformes a tu función en el PC hasta que algo se rompe.",
+        "en": "The rule is to validate before using: first the length, then the content, and only then copy. Be especially wary of a number in the message that says how long the rest is. To find what you missed there is fuzzing: a program throws millions of malformed messages at your function on the PC until something breaks."
+      },
+      "sources": [
+        {
+          "title": "OWASP Internet of Things",
+          "url": "https://owasp.org/www-project-internet-of-things/",
+          "lang": "en"
+        },
+        {
+          "title": "Guía de seguridad IoT (INCIBE)",
+          "url": "https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia-de-seguridad-iot.pdf",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "overflow-bug",

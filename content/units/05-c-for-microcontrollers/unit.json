@@ -47,6 +47,36 @@
         "es": "Curso en video que va de C al ensamblador y al RTOS.",
         "en": "Video course that goes from C to assembly and the RTOS."
       }
+    },
+    {
+      "title": "Libro para principiantes de C (freeCodeCamp)",
+      "url": "https://www.freecodecamp.org/espanol/news/el-libro-para-principiantes-c-aprende-las-bases-del-lenguaje-de-programacion-c-en-solo-unas-horas/",
+      "kind": "book",
+      "lang": "es",
+      "note": {
+        "es": "Un curso de C completo y gratuito en español.",
+        "en": "A complete free C course, in Spanish."
+      }
+    },
+    {
+      "title": "Punteros y arreglos en C (CIMAT)",
+      "url": "https://www.cimat.mx/~alram/cpa/pointersC.pdf",
+      "kind": "book",
+      "lang": "es",
+      "note": {
+        "es": "Un tutorial clásico de punteros, traducido al español.",
+        "en": "A classic pointer tutorial, translated into Spanish."
+      }
+    },
+    {
+      "title": "The Lost Art of Structure Packing",
+      "url": "https://www.catb.org/esr/structure-packing/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Por qué un struct ocupa más de lo que suman sus campos.",
+        "en": "Why a struct takes more than its fields add up to."
+      }
     }
   ]
 }

@@ -24,7 +24,8 @@
       "narration": {
         "es": "Una Flash borrada lee 0xFF. Escribir solo puede pasar bits de 1 a 0. Para volver a 1 hay que borrar un sector completo.",
         "en": "Erased Flash reads 0xFF. Writing can only turn bits from 1 to 0. To get back to 1 you must erase a whole sector."
-      }
+      },
+      "experiment": "flash-wear"
     },
     {
       "id": "write-over",
@@ -58,7 +59,23 @@
       "narration": {
         "es": "Un sector aguanta un número limitado de borrados, a menudo 10 000 o 100 000. Si guardas cada segundo, 10 000 borrados se gastan en menos de 3 horas. Guarda solo cuando algo cambie y reparte las escrituras.",
         "en": "A sector survives a limited number of erases, often 10,000 or 100,000. Saving every second burns 10,000 erases in under 3 hours. Save only when something changes, and spread the writes."
-      }
+      },
+      "more": {
+        "es": "Repartir las escrituras tiene nombre: wear leveling. En vez de borrar siempre la misma página, vas añadiendo copias nuevas una tras otra y solo borras cuando se llena. Con espacio para 100 copias, la memoria dura 100 veces más. Bibliotecas como littlefs o NVS de Espressif ya lo hacen, y soportan un corte de luz.",
+        "en": "Spreading the writes has a name: wear leveling. Instead of erasing the same page every time, you add new copies one after another and only erase when it is full. With room for 100 copies, the memory lasts 100 times longer. Libraries like littlefs or Espressif's NVS already do it, and survive a power cut."
+      },
+      "sources": [
+        {
+          "title": "littlefs: how it is designed",
+          "url": "https://github.com/littlefs-project/littlefs/blob/master/DESIGN.md",
+          "lang": "en"
+        },
+        {
+          "title": "Non-volatile storage (ESP-IDF)",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/storage/nvs_flash.html",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "save-order",

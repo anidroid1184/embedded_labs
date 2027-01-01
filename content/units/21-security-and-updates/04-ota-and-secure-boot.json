@@ -24,7 +24,24 @@
       "narration": {
         "es": "El firmware nuevo se escribe en el espacio que no está en uso. Solo cuando está completo y comprobado se cambia el interruptor. Si se va la luz a mitad, el viejo sigue intacto.",
         "en": "The new firmware is written to the slot not in use. Only when it is complete and checked does the switch change. If the power goes out halfway, the old one is still intact."
-      }
+      },
+      "experiment": "ota",
+      "more": {
+        "es": "Para no reinventarlo, mira MCUboot, el bootloader libre que usan Zephyr y muchos fabricantes. Firma las imágenes, las intercambia entre los dos espacios aunque se corte la luz, y vuelve atrás si la nueva no se confirma. Publica primero para el 1 % de los aparatos, espera un día, y luego sigue con el resto.",
+        "en": "To avoid reinventing it, look at MCUboot, the open bootloader used by Zephyr and many vendors. It signs images, swaps them between the two slots even if the power is cut, and goes back if the new one is not confirmed. Release first to 1 % of the devices, wait a day, then go on with the rest."
+      },
+      "sources": [
+        {
+          "title": "MCUboot walkthrough",
+          "url": "https://interrupt.memfault.com/blog/mcuboot-overview",
+          "lang": "en"
+        },
+        {
+          "title": "Device Firmware Update Cookbook",
+          "url": "https://interrupt.memfault.com/blog/device-firmware-update-cookbook",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "ota-order",
@@ -103,7 +120,8 @@
       "narration": {
         "es": "Arranque seguro: el código grabado de fábrica en el chip, que nadie puede cambiar, comprueba la firma del cargador. El cargador comprueba la del programa. Si alguna falla, no arranca. Ojo: activarlo suele quemar fusibles y no tiene marcha atrás. Practica en una placa que puedas perder.",
         "en": "Secure boot: the code written into the chip at the factory, which nobody can change, checks the signature of the bootloader. The bootloader checks that of the program. If any fails, it does not start. Careful: turning it on usually burns fuses and cannot be undone. Practice on a board you can afford to lose."
-      }
+      },
+      "experiment": "secure-boot"
     },
     {
       "id": "downgrade",
@@ -140,6 +158,29 @@
           "es": "Se llama protección contra retroceso (anti-rollback).",
           "en": "It is called anti-rollback protection."
         }
+      }
+    },
+    {
+      "id": "pick-slot",
+      "kind": "code",
+      "title": {
+        "es": "Elige con qué arrancar",
+        "en": "Choose what to boot"
+      },
+      "narration": {
+        "es": "Eres el bootloader. Arranca el slot válido con la versión más alta. Si ninguno es válido, devuelve −1 para entrar en modo de recuperación.",
+        "en": "You are the bootloader. Boot the valid slot with the highest version. If none is valid, return −1 to enter recovery mode."
+      },
+      "program": {
+        "source": "typedef struct {\n  int version;\n  bool valid;\n} slot_t;\n\nint choose(const slot_t *slots, int count) {\n  return 0;\n}\n\nint main(void) {\n  slot_t normal[2] = {{4, true}, {5, true}};\n  slot_t broken[2] = {{4, true}, {6, false}};\n  slot_t dead[2] = {{1, false}, {2, false}};\n  printf(\"%d %d %d\", choose(normal, 2), choose(broken, 2), choose(dead, 2));\n  return 0;\n}",
+        "goal": {
+          "output": "1 0 -1"
+        },
+        "hint": {
+          "es": "Empieza con best = -1. Recorre los slots y cambia best solo si es válido y best es -1 o su versión es menor.",
+          "en": "Start with best = -1. Go through the slots and change best only if the slot is valid and best is -1 or has a lower version."
+        },
+        "solution": "typedef struct {\n  int version;\n  bool valid;\n} slot_t;\n\nint choose(const slot_t *slots, int count) {\n  int best = -1;\n  for (int i = 0; i < count; i++) {\n    if (!slots[i].valid) continue;\n    if (best < 0 || slots[i].version > slots[best].version) best = i;\n  }\n  return best;\n}\n\nint main(void) {\n  slot_t normal[2] = {{4, true}, {5, true}};\n  slot_t broken[2] = {{4, true}, {6, false}};\n  slot_t dead[2] = {{1, false}, {2, false}};\n  printf(\"%d %d %d\", choose(normal, 2), choose(broken, 2), choose(dead, 2));\n  return 0;\n}"
       }
     }
   ]

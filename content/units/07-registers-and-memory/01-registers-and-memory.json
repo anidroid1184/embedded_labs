@@ -53,7 +53,23 @@
             "0x4000 0000"
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "Los fabricantes publican el mapa de cada chip en un archivo SVD, con cada registro, su dirección y sus campos. El depurador lo usa para mostrarte GPIOA_ODR en vez de un número, y hay herramientas que generan las cabeceras de C o de Rust a partir de él.",
+        "en": "Vendors publish the map of each chip in an SVD file, with every register, its address and its fields. The debugger uses it to show you GPIOA_ODR instead of a number, and there are tools that generate the C or Rust headers from it."
+      },
+      "sources": [
+        {
+          "title": "Peeking inside CMSIS-Packs",
+          "url": "https://interrupt.memfault.com/blog/cmsis-packs",
+          "lang": "en"
+        },
+        {
+          "title": "Embedded Systems (Valvano, UT Austin)",
+          "url": "https://users.ece.utexas.edu/~valvano/embed/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "base-offset",

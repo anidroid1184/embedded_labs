@@ -78,7 +78,23 @@
       "code": {
         "language": "c",
         "source": "DEBUG_PIN_HIGH();\nprocess_packet();\nDEBUG_PIN_LOW();"
-      }
+      },
+      "more": {
+        "es": "Un depurador se conecta con dos cables, SWDIO y SWCLK, y puede parar el procesador o poner breakpoints en hardware. Hay pocos: entre cuatro y ocho. Para mirar sin parar existe SWO, un tercer cable que saca mensajes casi gratis. Y RTT, que deja el texto en la RAM para que el depurador lo recoja.",
+        "en": "A debugger connects with two wires, SWDIO and SWCLK, and can stop the processor or set hardware breakpoints. There are few: between four and eight. To look without stopping there is SWO, a third wire that sends out messages almost for free. And RTT, which leaves the text in RAM for the debugger to pick up."
+      },
+      "sources": [
+        {
+          "title": "How breakpoints work",
+          "url": "https://interrupt.memfault.com/blog/cortex-m-breakpoints",
+          "lang": "en"
+        },
+        {
+          "title": "Debugging ill-defined problems",
+          "url": "https://interrupt.memfault.com/blog/debugging-steps",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "method",

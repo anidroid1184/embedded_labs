@@ -24,7 +24,23 @@
       "narration": {
         "es": "Casi nunca escribirás un programa entero en ensamblador. Pero lo leerás: al depurar un HardFault, al ver qué hizo el compilador o al entender el arranque del chip. Aquí usamos ARM, el de la Pico y los STM32.",
         "en": "You will almost never write a whole program in assembly. But you will read it: when debugging a HardFault, when checking what the compiler did, or when understanding how the chip starts. Here we use ARM, as in the Pico and the STM32."
-      }
+      },
+      "more": {
+        "es": "Hoy casi nadie escribe programas enteros en ensamblador. Se lee. Cuando un aparato se cuelga en la calle, el informe trae una dirección y unos registros, y hay que entender qué hacía el procesador. También aparece en el arranque, en el cambio de tareas de un RTOS y en rutinas de audio o criptografía.",
+        "en": "Hardly anyone writes whole programs in assembly today. People read it. When a device hangs out in the field, the report brings an address and some registers, and you have to understand what the processor was doing. It also shows up in startup code, in the task switch of an RTOS and in audio or cryptography routines."
+      },
+      "sources": [
+        {
+          "title": "Writing ARM Assembly",
+          "url": "https://azeria-labs.com/writing-arm-assembly-part-1/",
+          "lang": "en"
+        },
+        {
+          "title": "Introducción a la arquitectura de computadores con ARM (UJI)",
+          "url": "https://lorca.act.uji.es/libro/introARM/introARM_ebook_2017.pdf",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "sixteen",

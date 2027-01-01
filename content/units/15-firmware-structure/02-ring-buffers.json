@@ -24,7 +24,8 @@
       "narration": {
         "es": "La interrupción de la UART recibe bytes cuando quiere. El programa los procesa cuando puede. El búfer circular los separa: la ISR avanza head al escribir y el programa avanza tail al leer.",
         "en": "The UART interrupt receives bytes whenever they come. The program handles them whenever it can. The ring buffer keeps them apart: the ISR moves head when it writes and the program moves tail when it reads."
-      }
+      },
+      "experiment": "ring-buffer"
     },
     {
       "id": "wrap-mask",
@@ -40,7 +41,23 @@
       "code": {
         "language": "c",
         "source": "#define SIZE 16            // power of two\nstatic volatile uint8_t head, tail;\nstatic uint8_t data[SIZE];\n\nbool push(uint8_t byte) {\n    uint8_t next = (head + 1) & (SIZE - 1);\n    if (next == tail) return false;   // full\n    data[head] = byte;\n    head = next;\n    return true;\n}"
-      }
+      },
+      "more": {
+        "es": "Funciona sin apagar interrupciones porque cada índice tiene un solo dueño: la ISR mueve head y el programa mueve tail. Si dos tareas escriben, esa garantía se rompe y necesitas protección. En un chip con varios núcleos tampoco basta: hacen falta barreras de memoria para que el dato se vea antes que el índice.",
+        "en": "It works without turning interrupts off because each index has a single owner: the ISR moves head and the program moves tail. If two tasks write, that guarantee breaks and you need protection. On a chip with several cores it is not enough either: you need memory barriers so that the data is seen before the index."
+      },
+      "sources": [
+        {
+          "title": "Awesome Embedded",
+          "url": "https://github.com/memfault/awesome-embedded",
+          "lang": "en"
+        },
+        {
+          "title": "Embedded Systems (Valvano, UT Austin)",
+          "url": "https://users.ece.utexas.edu/~valvano/embed/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "wrap",

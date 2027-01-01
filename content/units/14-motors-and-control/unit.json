@@ -67,6 +67,36 @@
         "es": "El texto de referencia para ir al fondo.",
         "en": "The reference text to go deep."
       }
+    },
+    {
+      "title": "PID Without a PhD",
+      "url": "https://www.embeddedrelated.com/showabstract/200.php",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "El texto clásico para ajustar un PID sin matemáticas pesadas.",
+        "en": "The classic text on tuning a PID without heavy math."
+      }
+    },
+    {
+      "title": "Controlador PID (U. de Valladolid)",
+      "url": "https://www.eii.uva.es/~prada/Pid.pdf",
+      "kind": "course",
+      "lang": "es",
+      "note": {
+        "es": "Apuntes de PID de la Universidad de Valladolid.",
+        "en": "PID notes from the University of Valladolid, in Spanish."
+      }
+    },
+    {
+      "title": "Cambiar la frecuencia del PWM",
+      "url": "https://www.luisllamas.es/como-cambiar-la-frecuencia-de-un-pwm-en-arduino/",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "Cómo cambiar la frecuencia del PWM en Arduino.",
+        "en": "How to change the PWM frequency on Arduino. In Spanish."
+      }
     }
   ]
 }

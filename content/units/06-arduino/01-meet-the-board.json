@@ -88,7 +88,23 @@
       "code": {
         "language": "c",
         "source": "int main(void) {\n    init();          // timers, ADC\n    setup();\n    for (;;) {\n        loop();\n    }\n}"
-      }
+      },
+      "more": {
+        "es": "También hay código antes de setup(). El núcleo de Arduino configura un timer para millis(), enciende el ADC y prepara el PWM. Por eso un programa vacío ya ocupa unos cientos de bytes. Todo está en archivos que puedes abrir: busca main.cpp y wiring.c en la carpeta del núcleo.",
+        "en": "There is also code before setup(). The Arduino core sets up a timer for millis(), turns on the ADC and prepares PWM. That is why an empty program already takes a few hundred bytes. It is all in files you can open: look for main.cpp and wiring.c in the core folder."
+      },
+      "sources": [
+        {
+          "title": "ArduinoCore-avr",
+          "url": "https://github.com/arduino/ArduinoCore-avr/tree/master/cores/arduino",
+          "lang": "en"
+        },
+        {
+          "title": "Arduino UNO R3",
+          "url": "https://docs.arduino.cc/hardware/uno-rev3/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "led-builtin",

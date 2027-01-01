@@ -74,7 +74,8 @@
             "1"
           ]
         ]
-      }
+      },
+      "experiment": "uart"
     },
     {
       "id": "baud",
@@ -86,7 +87,23 @@
       "narration": {
         "es": "A 115 200 baudios salen 115 200 bits por segundo. Con 10 bits por byte son 11 520 bytes por segundo. Si ves caracteres sin sentido, lo primero es revisar que los dos lados usen la misma velocidad.",
         "en": "At 115,200 baud, 115,200 bits leave per second. With 10 bits per byte that is 11,520 bytes per second. If you see garbage characters, first check that both sides use the same speed."
-      }
+      },
+      "more": {
+        "es": "UART define los tiempos, no los voltajes. Un pin saca 0 y 3.3 V. RS-232, el de los conectores antiguos, usa voltajes positivos y negativos de varios voltios e invertidos: conectarlo directo daña el pin. RS-485 usa dos cables en oposición, llega a cientos de metros y es el más usado en la industria.",
+        "en": "UART defines the timing, not the voltages. A pin puts out 0 and 3.3 V. RS-232, the one on old connectors, uses positive and negative levels of several volts, inverted: wiring it straight in damages the pin. RS-485 uses two opposing wires, reaches hundreds of meters and is the most common one in industry."
+      },
+      "sources": [
+        {
+          "title": "Serial Communication",
+          "url": "https://learn.sparkfun.com/tutorials/serial-communication/all",
+          "lang": "en"
+        },
+        {
+          "title": "Protocolos de comunicación serial (Altium)",
+          "url": "https://resources.altium.com/es/p/serial-communications-protocols-introduction",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "letter-a",
@@ -163,6 +180,29 @@
           "es": "9600 / 10 = 960.",
           "en": "9600 / 10 = 960."
         }
+      }
+    },
+    {
+      "id": "parse-command",
+      "kind": "code",
+      "title": {
+        "es": "Entiende una orden",
+        "en": "Understand a command"
+      },
+      "narration": {
+        "es": "Por el puerto serie llega el texto \"P180\": la letra dice qué cambiar y los dígitos el valor. Convierte los caracteres en un número.",
+        "en": "The text \"P180\" arrives over the serial port: the letter says what to change and the digits say the value. Turn the characters into a number."
+      },
+      "program": {
+        "source": "int read_number(const char *text) {\n  int value = 0;\n  while (*text >= '0' && *text <= '9') {\n    // add one digit\n    text++;\n  }\n  return value;\n}\n\nint main(void) {\n  char line[] = \"P180\";\n  printf(\"%c = %d\", line[0], read_number(&line[1]));\n  return 0;\n}",
+        "goal": {
+          "output": "P = 180"
+        },
+        "hint": {
+          "es": "El carácter '7' menos '0' da 7. Antes de sumar cada dígito, multiplica lo que llevas por 10.",
+          "en": "The character '7' minus '0' is 7. Before adding each digit, multiply what you have by 10."
+        },
+        "solution": "int read_number(const char *text) {\n  int value = 0;\n  while (*text >= '0' && *text <= '9') {\n    value = value * 10 + (*text - '0');\n    text++;\n  }\n  return value;\n}\n\nint main(void) {\n  char line[] = \"P180\";\n  printf(\"%c = %d\", line[0], read_number(&line[1]));\n  return 0;\n}"
       }
     }
   ]

@@ -57,6 +57,26 @@
         "es": "Visto desde un fabricante de placas.",
         "en": "Seen from a board manufacturer."
       }
+    },
+    {
+      "title": "Errores de principiante en el diseño de PCB (Altium)",
+      "url": "https://resources.altium.com/es/p/top-5-pcb-design-mistakes-and-how-fix-them",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "Los cinco errores de PCB más comunes, y cómo evitarlos.",
+        "en": "The five most common PCB mistakes, and how to avoid them. In Spanish."
+      }
+    },
+    {
+      "title": "Conceptos básicos del diseño de PCB (Altium)",
+      "url": "https://resources.altium.com/es/p/pcb-design-basics-new-designers",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "El proceso completo de diseño de una PCB, en español.",
+        "en": "The whole PCB design process, in Spanish."
+      }
     }
   ]
 }

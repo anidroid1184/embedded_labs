@@ -48,7 +48,23 @@
             "ldr r1, [r0], #4"
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "Una instrucción de 16 bits no puede llevar dentro una dirección de 32. Por eso verás LDR r0, =0x40020000: el ensamblador guarda el número cerca del código, en una zona llamada literal pool, y la instrucción lo lee relativo a PC. Si depuras y ves datos raros después de una función, son esos.",
+        "en": "A 16-bit instruction cannot carry a 32-bit address inside. That is why you see LDR r0, =0x40020000: the assembler stores the number near the code, in an area called the literal pool, and the instruction reads it relative to PC. If you are debugging and see odd data after a function, that is it."
+      },
+      "sources": [
+        {
+          "title": "Writing ARM Assembly",
+          "url": "https://azeria-labs.com/writing-arm-assembly-part-1/",
+          "lang": "en"
+        },
+        {
+          "title": "Prácticas de ensamblador en Raspberry Pi (U. de Málaga)",
+          "url": "https://riuma.uma.es/xmlui/bitstream/handle/10630/10214/LibroDePracticas.pdf?sequence=1",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "counter-mem",

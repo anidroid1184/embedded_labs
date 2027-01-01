@@ -95,7 +95,23 @@
             "low": 0
           }
         ]
-      }
+      },
+      "more": {
+        "es": "También existe la base 8, con tres bits por dígito. Encajaba en computadores con palabras de 12, 24 o 36 bits. Cuando el byte de 8 bits se volvió la norma, el hexadecimal ganó porque un byte son exactamente dos dígitos. En C queda un recuerdo peligroso: un número que empieza en 0 se lee en base 8, así que 010 vale 8.",
+        "en": "Base 8 exists too, with three bits per digit. It suited computers with 12, 24 or 36-bit words. When the 8-bit byte became the norm, hexadecimal won because a byte is exactly two digits. C keeps a dangerous souvenir: a number that starts with 0 is read in base 8, so 010 is worth 8."
+      },
+      "sources": [
+        {
+          "title": "Numeración octal y hexadecimal (LibreTexts)",
+          "url": "https://espanol.libretexts.org/Bookshelves/Vocacional/Tecnologia_Electronica/Libro%3A_Circuitos_Electricos_IV_-_Circuitos_Digitales_(Kuphaldt)/01%3A_Sistemas_de_numeraci%C3%B3n/1.04%3A_Numeraci%C3%B3n_octal_y_hexadecimal",
+          "lang": "es"
+        },
+        {
+          "title": "Bitwise Practice (Stanford CS107)",
+          "url": "https://web.stanford.edu/class/cs107/resources/bits-practice",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "c-prefixes",

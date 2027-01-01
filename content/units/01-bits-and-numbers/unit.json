@@ -47,6 +47,36 @@
         "es": "El mapa completo de la profesión, para ver a dónde llega esta ruta.",
         "en": "The full map of the profession, to see where this path leads."
       }
+    },
+    {
+      "title": "Binario, base 2 (LibreTexts)",
+      "url": "https://espanol.libretexts.org/Bookshelves/Matematicas/Combinatoria_y_Matematicas_Discretas/Un_paseo_fresco_a_paso_a_trav%C3%A9s_de_las_matem%C3%A1ticas_discretas_(Davies)/07%3A_N%C3%BAmeros/7.4%3A_Binario_(base_2)",
+      "kind": "book",
+      "lang": "es",
+      "note": {
+        "es": "El sistema binario explicado paso a paso, en español.",
+        "en": "Binary explained step by step, in Spanish."
+      }
+    },
+    {
+      "title": "Números binarios (CS Unplugged)",
+      "url": "https://www.csunplugged.org/es/topics/binary-numbers/",
+      "kind": "course",
+      "lang": "es",
+      "note": {
+        "es": "Actividades para aprender binario con tarjetas, sin computador.",
+        "en": "Activities to learn binary with cards, no computer needed."
+      }
+    },
+    {
+      "title": "Bits and arithmetic (University of Bristol)",
+      "url": "https://www.cs.bris.ac.uk/~ian/COMS10008/lectures/bits/",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "Cómo suma y resta un procesador, con ejemplos pequeños.",
+        "en": "How a processor adds and subtracts, with small examples."
+      }
     }
   ]
 }

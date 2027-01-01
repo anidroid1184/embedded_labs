@@ -68,7 +68,8 @@
             }
           ]
         ]
-      }
+      },
+      "experiment": "h-bridge"
     },
     {
       "id": "shoot-through",
@@ -80,7 +81,23 @@
       "narration": {
         "es": "Si los dos transistores de un mismo lado se abren a la vez, la fuente queda en corto y el puente se quema. Los módulos añaden un «tiempo muerto» entre uno y otro para evitarlo.",
         "en": "If both transistors on the same side open at once, the supply is shorted and the bridge burns. Modules add a “dead time” between one and the other to prevent it."
-      }
+      },
+      "more": {
+        "es": "Un transistor tarda en apagarse. Si enciendes el de abajo en el mismo instante en que apagas el de arriba, por un momento conducen los dos. Los controladores dejan una pausa, el tiempo muerto, de cientos de nanosegundos. Los timers avanzados la generan solos. En un circuito integrado como el DRV8833 ya viene resuelto.",
+        "en": "A transistor takes time to switch off. If you turn on the bottom one at the very moment you turn off the top one, both conduct for an instant. Controllers leave a pause, the dead time, of hundreds of nanoseconds. Advanced timers generate it by themselves. In an integrated circuit like the DRV8833 it is already taken care of."
+      },
+      "sources": [
+        {
+          "title": "Puente H para motores DC",
+          "url": "https://www.luisllamas.es/en/h-bridge-dc-motor-direction-control/",
+          "lang": "en"
+        },
+        {
+          "title": "Robótica con Arduino (CATEDU)",
+          "url": "https://libros.catedu.es/books/programa-arduino-mediante-codigo/chapter/5-robotica/export/pdf",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "drive",

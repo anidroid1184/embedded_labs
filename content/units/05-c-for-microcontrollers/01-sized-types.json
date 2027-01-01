@@ -76,7 +76,23 @@
             "4 294 967 295"
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "int mide 16 bits en un Arduino UNO y 32 en un ESP32. Un contador que funcionaba en uno se desborda en el otro. stdint.h también trae uint_fast8_t, que significa «al menos 8 bits, lo que sea más rápido aquí». En un procesador de 32 bits suele ser una variable de 32.",
+        "en": "int is 16 bits on an Arduino UNO and 32 on an ESP32. A counter that worked on one overflows on the other. stdint.h also offers uint_fast8_t, which means \"at least 8 bits, whatever is fastest here\". On a 32-bit processor it is usually a 32-bit variable."
+      },
+      "sources": [
+        {
+          "title": "Beej's Guide to C",
+          "url": "https://beej.us/guide/bgc",
+          "lang": "en"
+        },
+        {
+          "title": "INT02-C: integer conversion rules (SEI CERT)",
+          "url": "https://wiki.sei.cmu.edu/confluence/spaces/c/pages/87152206/INT02-C.+Understand+integer+conversion+rules",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "wrap",

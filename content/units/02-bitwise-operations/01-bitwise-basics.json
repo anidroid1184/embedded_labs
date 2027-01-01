@@ -30,7 +30,23 @@
         "operator": "AND",
         "a": 203,
         "b": 60
-      }
+      },
+      "more": {
+        "es": "Cada operación de bits sale de unos pocos transistores: una puerta AND, OR, XOR o NOT por cada bit. Por eso el procesador opera los 32 bits a la vez y en un solo ciclo. La suma también se arma con ellas: XOR da el bit del resultado y AND da lo que se lleva.",
+        "en": "Each bit operation comes from a few transistors: one AND, OR, XOR or NOT gate per bit. That is why the processor works on all 32 bits at once, in a single cycle. Addition is built from them too: XOR gives the bit of the result and AND gives the carry."
+      },
+      "sources": [
+        {
+          "title": "Build an 8-bit computer (Ben Eater)",
+          "url": "https://eater.net/8bit/",
+          "lang": "en"
+        },
+        {
+          "title": "Nand to Tetris",
+          "url": "https://www.nand2tetris.org/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "step-or",

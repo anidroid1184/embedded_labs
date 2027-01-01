@@ -52,7 +52,23 @@
             "GPIOx_ODR"
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "Cada pin suele tener más ajustes que entrada o salida. La velocidad del flanco: rápida da más ruido eléctrico, así que usa la más lenta que te sirva. Y el tipo de salida: push-pull empuja a 0 y a 1, y open-drain solo baja la línea, que es lo que necesita I2C.",
+        "en": "Each pin usually has more settings than input or output. The edge speed: a fast one makes more electrical noise, so use the slowest that works for you. And the output type: push-pull drives both 0 and 1, and open-drain only pulls the line low, which is what I2C needs."
+      },
+      "sources": [
+        {
+          "title": "ESP32 GPIO",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html",
+          "lang": "en"
+        },
+        {
+          "title": "Logic Levels",
+          "url": "https://learn.sparkfun.com/tutorials/logic-levels/all",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "blink",

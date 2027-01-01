@@ -72,7 +72,24 @@
       "code": {
         "language": "c",
         "source": "&i2c1 {\n    status = \"okay\";\n\n    temperature@48 {\n        compatible = \"ti,tmp102\";   // picks the driver\n        reg = <0x48>;               // I2C address\n    };\n};"
-      }
+      },
+      "experiment": "linux-boot",
+      "more": {
+        "es": "La cadena completa en una placa típica: la ROM del chip carga el SPL, que cabe en la RAM interna y enciende la memoria grande. El SPL carga U-Boot. U-Boot carga el kernel y el device tree. El kernel monta la raíz y arranca init. Cada etapa existe porque la anterior no tenía memoria o drivers para hacerlo todo.",
+        "en": "The full chain on a typical board: the chip's ROM loads the SPL, which fits in internal RAM and turns on the big memory. The SPL loads U-Boot. U-Boot loads the kernel and the device tree. The kernel mounts the root and starts init. Each stage exists because the one before lacked the memory or drivers to do it all."
+      },
+      "sources": [
+        {
+          "title": "Devicetree in U-Boot",
+          "url": "https://docs.u-boot.org/en/latest/develop/devicetree/index.html",
+          "lang": "en"
+        },
+        {
+          "title": "Booting from TPL/SPL (U-Boot)",
+          "url": "https://docs.u-boot.org/en/latest/usage/spl_boot.html",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "dt-quiz",

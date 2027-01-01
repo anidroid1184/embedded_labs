@@ -28,7 +28,23 @@
       "code": {
         "language": "c",
         "source": "typedef struct {\n    void (*run)(void);\n    uint32_t period;\n    uint32_t last;\n} task_t;\n\nfor (int i = 0; i < TASKS; i++) {\n    if (millis() - tasks[i].last >= tasks[i].period) {\n        tasks[i].last += tasks[i].period;\n        tasks[i].run();\n    }\n}"
-      }
+      },
+      "more": {
+        "es": "Para saber si cabe todo, suma tiempo ÷ periodo de cada tarea. Si una tarda 2 ms cada 10 y otra 15 ms cada 100, son 20 % + 15 % = 35 % del procesador. Por debajo de un 70 % se respira. Pero mira también la más larga: aunque sobre procesador, nadie puede responder antes de que ella termine.",
+        "en": "To know whether it all fits, add up time ÷ period for each task. If one takes 2 ms every 10 and another 15 ms every 100, that is 20 % + 15 % = 35 % of the processor. Under about 70 % you can breathe. But look at the longest one too: even with spare processor, nobody can respond before it finishes."
+      },
+      "sources": [
+        {
+          "title": "Embedded Systems Roadmap",
+          "url": "https://interrupt.memfault.com/blog/embedded-systems-roadmap-bridging-the-gap",
+          "lang": "en"
+        },
+        {
+          "title": "Embedded Systems (Valvano, UT Austin)",
+          "url": "https://users.ece.utexas.edu/~valvano/embed/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "slowest-task",
@@ -40,7 +56,8 @@
       "narration": {
         "es": "Mientras una tarea corre, las demás esperan. Si imprimir tarda 40 ms, un botón que lees cada 5 ms se leerá tarde. Parte el trabajo largo en trozos.",
         "en": "While one task runs, the others wait. If printing takes 40 ms, a button you read every 5 ms will be read late. Split long work into pieces."
-      }
+      },
+      "experiment": "scheduler"
     },
     {
       "id": "periods",
@@ -114,6 +131,35 @@
           "es": "Es cooperativo: nadie puede quitarle el turno a una tarea.",
           "en": "It is cooperative: nobody can take the turn away from a task."
         }
+      }
+    },
+    {
+      "id": "two-rhythms",
+      "kind": "code",
+      "title": {
+        "es": "Dos ritmos a la vez",
+        "en": "Two rhythms at once"
+      },
+      "narration": {
+        "es": "Dos LEDs con periodos distintos y ningún delay. Cada tarea guarda su propio reloj en el struct. Completa el bucle.",
+        "en": "Two LEDs with different periods and no delay. Each task keeps its own clock in the struct. Complete the loop."
+      },
+      "program": {
+        "source": "struct Blink {\n  uint8_t pin;\n  unsigned long period;\n  unsigned long last;\n  bool on;\n};\n\nstruct Blink tasks[2] = {{8, 100, 0, false}, {9, 250, 0, false}};\n\nvoid setup() {\n  for (int i = 0; i < 2; i++) pinMode(tasks[i].pin, OUTPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i < 2; i++) {\n    struct Blink *t = &tasks[i];\n    // if its period has passed: move last forward, flip on, write the pin\n  }\n}",
+        "board": "uno",
+        "runMs": 1600,
+        "goal": {
+          "blink": {
+            "pin": 9,
+            "on": 250,
+            "off": 250
+          }
+        },
+        "hint": {
+          "es": "if (millis() - t->last >= t->period). Suma el periodo a t->last, cambia t->on y escríbelo en t->pin.",
+          "en": "if (millis() - t->last >= t->period). Add the period to t->last, flip t->on and write it to t->pin."
+        },
+        "solution": "struct Blink {\n  uint8_t pin;\n  unsigned long period;\n  unsigned long last;\n  bool on;\n};\n\nstruct Blink tasks[2] = {{8, 100, 0, false}, {9, 250, 0, false}};\n\nvoid setup() {\n  for (int i = 0; i < 2; i++) pinMode(tasks[i].pin, OUTPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i < 2; i++) {\n    struct Blink *t = &tasks[i];\n    if (millis() - t->last >= t->period) {\n      t->last += t->period;\n      t->on = !t->on;\n      digitalWrite(t->pin, t->on);\n    }\n  }\n}"
       }
     }
   ]

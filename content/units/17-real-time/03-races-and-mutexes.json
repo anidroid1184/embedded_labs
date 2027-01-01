@@ -63,7 +63,8 @@
             "8"
           ]
         ]
-      }
+      },
+      "experiment": "race"
     },
     {
       "id": "mutex",
@@ -127,7 +128,23 @@
       "narration": {
         "es": "A tiene la llave 1 y espera la 2. B tiene la 2 y espera la 1. Nadie avanza nunca. La cura: todos toman las llaves siempre en el mismo orden.",
         "en": "A holds key 1 and waits for key 2. B holds key 2 and waits for key 1. Nobody ever moves. The cure: everyone takes the keys in the same order."
-      }
+      },
+      "more": {
+        "es": "Hay reglas que lo evitan casi siempre. Toma los mutex siempre en el mismo orden. No llames a código ajeno mientras tienes uno. Espera con un límite de tiempo. Y mejor aún: que una sola tarea sea dueña del recurso y las demás le envíen mensajes. Sin recurso compartido no hay nada que bloquear.",
+        "en": "A few rules avoid it almost always. Always take mutexes in the same order. Do not call someone else's code while you hold one. Wait with a time limit. And better still: let a single task own the resource and have the others send it messages. With nothing shared there is nothing to lock."
+      },
+      "sources": [
+        {
+          "title": "FreeRTOS book: managing shared resources",
+          "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch08.md",
+          "lang": "en"
+        },
+        {
+          "title": "FreeRTOS Cheatsheet",
+          "url": "https://www.luisllamas.es/freertos-cheatsheet/",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "mutex-quiz",

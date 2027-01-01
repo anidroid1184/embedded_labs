@@ -28,7 +28,24 @@
       "code": {
         "language": "c",
         "source": "int x = 7;\nint *p = &x;   // p holds the address of x\n*p = 9;        // now x is 9"
-      }
+      },
+      "experiment": "pointer",
+      "more": {
+        "es": "Un puntero a una función guarda la dirección de un código. Así funcionan las tablas de interrupciones, los callbacks y los menús: eliges qué función llamar mientras el programa corre. Se declara void (*hacer)(void), y se llama hacer(). Los paréntesis alrededor de *hacer son obligatorios.",
+        "en": "A pointer to a function holds the address of some code. Interrupt tables, callbacks and menus work this way: you choose which function to call while the program runs. It is declared void (*action)(void), and called action(). The parentheses around *action are required."
+      },
+      "sources": [
+        {
+          "title": "Punteros y arreglos en C (CIMAT)",
+          "url": "https://www.cimat.mx/~alram/cpa/pointersC.pdf",
+          "lang": "es"
+        },
+        {
+          "title": "Beej's Guide to C",
+          "url": "https://beej.us/guide/bgc",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "watch-pointer",

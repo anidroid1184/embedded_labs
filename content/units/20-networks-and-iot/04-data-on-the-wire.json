@@ -24,7 +24,24 @@
       "narration": {
         "es": "{\"t\":21.5,\"h\":48} son 17 bytes y cualquiera lo entiende. En binario caben en 3, pero los dos lados deben conocer el formato. Con Wi-Fi, JSON suele bastar. Con LoRa, donde cada byte cuesta, binario.",
         "en": "{\"t\":21.5,\"h\":48} is 17 bytes and anyone understands it. In binary it fits in 3, but both sides must know the format. Over Wi-Fi, JSON is usually enough. Over LoRa, where every byte costs, binary."
-      }
+      },
+      "experiment": "packet",
+      "more": {
+        "es": "Hay un punto medio: CBOR y MessagePack guardan lo mismo que JSON en binario, con nombres y tipos, y ocupan bastante menos. Protocol Buffers va más lejos, con un archivo que describe los datos para los dos lados. Elijas lo que elijas, envía siempre un número de versión al principio: lo vas a cambiar.",
+        "en": "There is a middle ground: CBOR and MessagePack hold the same as JSON in binary, with names and types, and take quite a bit less. Protocol Buffers goes further, with a file that describes the data for both sides. Whatever you choose, always send a version number first: you will change it."
+      },
+      "sources": [
+        {
+          "title": "CBOR",
+          "url": "https://cbor.io/",
+          "lang": "en"
+        },
+        {
+          "title": "MQTT Essentials",
+          "url": "https://www.hivemq.com/blog/mqtt-essentials-part-1-introducing-mqtt",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "pack-reading",

@@ -24,7 +24,8 @@
       "narration": {
         "es": "Cada vez que el chip cambia miles de transistores pide un golpe de corriente de nanosegundos. La fuente está lejos y llega tarde. El condensador de 100 nF, pegado a cada pin de alimentación, la entrega al instante.",
         "en": "Every time the chip switches thousands of transistors it asks for a nanosecond burst of current. The supply is far away and arrives late. The 100 nF capacitor, right next to each supply pin, delivers it at once."
-      }
+      },
+      "experiment": "decoupling"
     },
     {
       "id": "return-path",
@@ -36,7 +37,23 @@
       "narration": {
         "es": "A alta frecuencia, la corriente vuelve por la tierra justo debajo de la pista. Si cortas ese plano, da un rodeo y esa vuelta se convierte en antena. Por eso se reserva una capa entera para tierra.",
         "en": "At high frequency, the current returns through the ground right under the track. Cut that plane and it takes a detour, and that loop becomes an antenna. That is why a whole layer is kept for ground."
-      }
+      },
+      "more": {
+        "es": "A baja frecuencia la corriente vuelve por el camino de menor resistencia. Por encima de unos cientos de kilohercios vuelve justo debajo de la pista, por el plano de tierra. Si el plano tiene un corte ahí, da un rodeo, y ese rodeo es una antena. Por eso se recomienda una capa de tierra entera, sin pistas que la partan.",
+        "en": "At low frequency the current returns along the path of least resistance. Above a few hundred kilohertz it returns right under the trace, through the ground plane. If the plane has a cut there, it takes a detour, and that detour is an antenna. Hence the advice: a whole ground layer, with no traces splitting it."
+      },
+      "sources": [
+        {
+          "title": "Errores de principiante en el diseño de PCB (Altium)",
+          "url": "https://resources.altium.com/es/p/top-5-pcb-design-mistakes-and-how-fix-them",
+          "lang": "es"
+        },
+        {
+          "title": "Decoupling capacitor placement",
+          "url": "https://resources.altium.com/p/bypass-and-decoupling-capacitor-placement-guidelines",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "rules",

@@ -4,12 +4,13 @@ import { useSearchParams } from 'react-router-dom'
 import { useLocale } from '@/shared/i18n'
 import { localize } from '@/shared/i18n/localize'
 import { BoardExplorer } from '@/features/board/BoardExplorer'
+import { ExperimentList } from '@/features/explore/ExperimentList'
 import { AsmRunner } from './AsmRunner'
 import { CodeRunner } from './CodeRunner'
 import { ASM_EXAMPLES, CODE_EXAMPLES } from './examples'
 import type { BoardId } from '@/shared/minic'
 
-const TABS = ['code', 'asm', 'boards'] as const
+const TABS = ['code', 'asm', 'boards', 'experiments'] as const
 type Tab = (typeof TABS)[number]
 
 const savedKey = (tab: Tab) => `embedded_labs_lab_${tab}`
@@ -110,7 +111,9 @@ export function LabPage() {
           </button>
         ))}
       </div>
-      {tab === 'boards' ? <BoardExplorer /> : <Workbench key={tab} tab={tab} />}
+      {tab === 'boards' ? <BoardExplorer /> : null}
+      {tab === 'experiments' ? <ExperimentList /> : null}
+      {tab === 'code' || tab === 'asm' ? <Workbench key={tab} tab={tab} /> : null}
     </main>
   )
 }

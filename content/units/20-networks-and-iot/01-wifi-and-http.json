@@ -125,30 +125,23 @@
       "narration": {
         "es": "No «si», sino «cuándo». Reintenta con esperas crecientes: 1 s, 2 s, 4 s… hasta un tope. Si mil aparatos reintentan a la vez cada segundo, son ellos los que tumban el servidor.",
         "en": "Not “if” but “when”. Retry with growing waits: 1 s, 2 s, 4 s… up to a limit. If a thousand devices retry every second at once, they are the ones that bring the server down."
-      }
-    },
-    {
-      "id": "backoff",
-      "kind": "code",
-      "title": {
-        "es": "Espera creciente",
-        "en": "Growing wait"
       },
-      "narration": {
-        "es": "Completa next_wait: duplica la espera, sin pasar de 30. Debe imprimir 1 2 4 8 16 30 30.",
-        "en": "Complete next_wait: it doubles the wait, never above 30. It must print 1 2 4 8 16 30 30."
+      "more": {
+        "es": "Un HTTPS nuevo es caro: varias idas y vueltas y unas cuentas que al ESP32 le toman cientos de milisegundos con la radio encendida. Si envías seguido, deja la conexión abierta y reutilízala. Y añade un poco de azar a cada espera, para que mil aparatos no vuelvan a la vez después de un corte de luz.",
+        "en": "A new HTTPS connection is expensive: several round trips and some math that takes the ESP32 hundreds of milliseconds with the radio on. If you send often, keep the connection open and reuse it. And add a little randomness to each wait, so a thousand devices do not come back at once after a power cut."
       },
-      "program": {
-        "source": "#include <stdio.h>\n\nint next_wait(int seconds) {\n  return seconds;\n}\n\nint main(void) {\n  int wait = 1;\n  for (int i = 0; i < 7; i++) {\n    printf(\"%d \", wait);\n    wait = next_wait(wait);\n  }\n  return 0;\n}",
-        "goal": {
-          "output": "1 2 4 8 16 30 30"
+      "sources": [
+        {
+          "title": "250+ ESP32 Projects",
+          "url": "https://randomnerdtutorials.com/projects-esp32/",
+          "lang": "en"
         },
-        "hint": {
-          "es": "Duplica, compara con 30 y devuelve el menor.",
-          "en": "Double it, compare with 30 and return the smaller one."
-        },
-        "solution": "#include <stdio.h>\n\nint next_wait(int seconds) {\n  return min(seconds * 2, 30);\n}\n\nint main(void) {\n  int wait = 1;\n  for (int i = 0; i < 7; i++) {\n    printf(\"%d \", wait);\n    wait = next_wait(wait);\n  }\n  return 0;\n}"
-      }
+        {
+          "title": "ESP32 con Arduino (Luis Llamas)",
+          "url": "https://www.luisllamas.es/en/programming-guide-for-esp32-in-arduino-environment",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "status",
@@ -185,6 +178,29 @@
           "es": "503 dice que el servidor está ocupado. Insistir lo empeora.",
           "en": "503 says the server is busy. Insisting makes it worse."
         }
+      }
+    },
+    {
+      "id": "backoff",
+      "kind": "code",
+      "title": {
+        "es": "Reintenta sin molestar",
+        "en": "Retry politely"
+      },
+      "narration": {
+        "es": "Si se cae el router, mil aparatos que reintentan cada segundo no lo dejan levantarse. Duplica la espera en cada intento, con un tope de 30 segundos.",
+        "en": "If the router goes down, a thousand devices retrying every second will not let it recover. Double the wait on each try, up to 30 seconds."
+      },
+      "program": {
+        "source": "int next_wait(int wait) {\n  return wait;\n}\n\nint main(void) {\n  int wait = 1;\n  for (int i = 0; i < 7; i++) {\n    printf(\"%d \", wait);\n    wait = next_wait(wait);\n  }\n  return 0;\n}",
+        "goal": {
+          "output": "1 2 4 8 16 30 30"
+        },
+        "hint": {
+          "es": "Multiplica por 2 y usa min() con 30, o un if.",
+          "en": "Multiply by 2 and use min() with 30, or an if."
+        },
+        "solution": "int next_wait(int wait) {\n  wait = wait * 2;\n  return wait > 30 ? 30 : wait;\n}\n\nint main(void) {\n  int wait = 1;\n  for (int i = 0; i < 7; i++) {\n    printf(\"%d \", wait);\n    wait = next_wait(wait);\n  }\n  return 0;\n}"
       }
     }
   ]

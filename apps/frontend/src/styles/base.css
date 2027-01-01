@@ -14,8 +14,8 @@
   --z-base: 10;
   --z-panel: 20;
   --z-overlay: 30;
-  --font-sans: 'IBM Plex Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'IBM Plex Sans Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur: 220ms;
   font-family: var(--font-sans);

@@ -24,7 +24,23 @@
       "narration": {
         "es": "En Compiler Explorer pegas una función de C y ves su ensamblador al instante. Elige «ARM GCC» y las opciones -mcpu=cortex-m0plus -O2. Tienes el link en la biblioteca de esta unidad.",
         "en": "In Compiler Explorer you paste a C function and see its assembly right away. Choose “ARM GCC” and the options -mcpu=cortex-m0plus -O2. The link is in the library of this unit."
-      }
+      },
+      "more": {
+        "es": "Prueba la misma función con -O0, -O2 y -Os. Con -O0 cada variable va a la pila y vuelve, útil para depurar. -Os busca que ocupe poco, y es lo habitual en firmware. Si algo funciona con -O0 y falla con -Os, casi nunca es culpa del compilador: suele faltar un volatile o hay comportamiento indefinido.",
+        "en": "Try the same function with -O0, -O2 and -Os. With -O0 every variable goes to the stack and back, which helps debugging. -Os aims for small size, and is the usual choice in firmware. If something works with -O0 and fails with -Os, the compiler is almost never to blame: usually a volatile is missing or there is undefined behavior."
+      },
+      "sources": [
+        {
+          "title": "Compiler Explorer",
+          "url": "https://godbolt.org",
+          "lang": "en"
+        },
+        {
+          "title": "Tracking Firmware Code Size",
+          "url": "https://interrupt.memfault.com/blog/code-size-deltas",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "recognize",

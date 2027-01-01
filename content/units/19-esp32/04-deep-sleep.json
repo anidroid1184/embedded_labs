@@ -24,7 +24,8 @@
       "narration": {
         "es": "Con la radio transmitiendo, el ESP32 puede pedir más de 200 mA. En sueño profundo el chip baja a unos 10 µA. Tu aparato a batería debe dormir casi siempre. Ojo: una placa de desarrollo gasta más, por su regulador y su LED.",
         "en": "While the radio transmits, the ESP32 can ask for more than 200 mA. In deep sleep the chip goes down to about 10 µA. Your battery device must sleep nearly all the time. Careful: a development board uses more, because of its regulator and its LED."
-      }
+      },
+      "experiment": "battery"
     },
     {
       "id": "wake",
@@ -40,7 +41,23 @@
       "code": {
         "language": "c",
         "source": "RTC_DATA_ATTR int boots = 0;   // survives deep sleep\n\nvoid setup() {\n  boots++;\n  measure_and_send();\n  esp_sleep_enable_timer_wakeup(15 * 60 * 1000000ULL);  // 15 min, in us\n  esp_deep_sleep_start();      // never returns\n}"
-      }
+      },
+      "more": {
+        "es": "Al despertar del deep sleep, el programa empieza desde setup() como si acabara de encenderse. Solo sobrevive lo marcado con RTC_DATA_ATTR. Muchas placas de desarrollo no bajan de 1 o 2 mA aunque el chip gaste 10 µA: los culpables son el regulador y el conversor USB. Para medir de verdad hace falta una placa pensada para ello.",
+        "en": "When it wakes from deep sleep, the program starts from setup() as if it had just been turned on. Only what is marked with RTC_DATA_ATTR survives. Many development boards never go below 1 or 2 mA even if the chip uses 10 µA: the regulator and the USB converter are to blame. A real measurement needs a board designed for it."
+      },
+      "sources": [
+        {
+          "title": "Deep Sleep en el ESP32",
+          "url": "https://www.luisllamas.es/esp32-deep-sleep/",
+          "lang": "es"
+        },
+        {
+          "title": "Modos de bajo consumo del ESP32",
+          "url": "https://www.luisllamas.es/en/esp32-sleep-modes/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "battery-days",

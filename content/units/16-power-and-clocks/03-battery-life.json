@@ -24,7 +24,8 @@
       "narration": {
         "es": "Un sensor gasta 10 mA cuando mide y 10 µA dormido. Si está despierto el 1 % del tiempo: 10 × 0,01 + 0,01 × 0,99 ≈ 0,11 mA de promedio. ¡Casi cien veces menos!",
         "en": "A sensor draws 10 mA when measuring and 10 µA asleep. Awake 1% of the time: 10 × 0.01 + 0.01 × 0.99 ≈ 0.11 mA on average. Almost a hundred times less!"
-      }
+      },
+      "experiment": "battery"
     },
     {
       "id": "hours",
@@ -71,7 +72,23 @@
             }
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "La capacidad impresa se mide en condiciones amables. Con frío baja bastante, y con pulsos grandes de corriente una pila de botón se hunde: una CR2032 sufre con más de unos 15 mA. Un condensador al lado ayuda en el pulso de radio. Añade también la autodescarga y deja un margen del 30 %.",
+        "en": "The printed capacity is measured in gentle conditions. Cold lowers it quite a bit, and big current pulses make a coin cell sag: a CR2032 struggles above about 15 mA. A capacitor next to it helps during the radio pulse. Add self-discharge too, and leave a 30 % margin."
+      },
+      "sources": [
+        {
+          "title": "Deep Sleep en el ESP32",
+          "url": "https://www.luisllamas.es/esp32-deep-sleep/",
+          "lang": "es"
+        },
+        {
+          "title": "STM32 Low Power Modes",
+          "url": "https://deepbluembedded.com/stm32-low-power-modes-ultimate-guide/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "budget-order",

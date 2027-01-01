@@ -75,7 +75,23 @@
             "1"
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "Hay otro camino sin buscar potencias: divide entre 2 una y otra vez y anota los restos. El primero es el bit 0. Para 13: 13÷2 da 6 y sobra 1, 6÷2 da 3 y sobra 0, 3÷2 da 1 y sobra 1, 1÷2 da 0 y sobra 1. Leído de abajo hacia arriba: 1101. Así lo hace una función que imprime números.",
+        "en": "There is another way that needs no powers: divide by 2 again and again and note the remainders. The first one is bit 0. For 13: 13÷2 is 6 remainder 1, 6÷2 is 3 remainder 0, 3÷2 is 1 remainder 1, 1÷2 is 0 remainder 1. Read from the bottom up: 1101. A function that prints numbers works this way."
+      },
+      "sources": [
+        {
+          "title": "Binario, base 2 (LibreTexts)",
+          "url": "https://espanol.libretexts.org/Bookshelves/Matematicas/Combinatoria_y_Matematicas_Discretas/Un_paseo_fresco_a_paso_a_trav%C3%A9s_de_las_matem%C3%A1ticas_discretas_(Davies)/07%3A_N%C3%BAmeros/7.4%3A_Binario_(base_2)",
+          "lang": "es"
+        },
+        {
+          "title": "Números binarios (CS Unplugged)",
+          "url": "https://www.csunplugged.org/es/topics/binary-numbers/",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "bin-to-hex",

@@ -158,6 +158,30 @@
           "en": "It goes in .bss, which start-up code sets to zero."
         }
       }
+    },
+    {
+      "id": "address-of",
+      "kind": "code",
+      "title": {
+        "es": "Calcula la dirección",
+        "en": "Work out the address"
+      },
+      "narration": {
+        "es": "Los puertos GPIO están uno detrás de otro: el primero en 0x40010800 y cada uno ocupa 0x400. Dentro de cada puerto, ODR está en 0x0C. Completa la función para que dé la dirección del ODR del puerto que pidas.",
+        "en": "The GPIO ports sit one after another: the first at 0x40010800 and each one takes 0x400. Inside each port, ODR is at 0x0C. Complete the function so that it gives the ODR address of the port you ask for."
+      },
+      "program": {
+        "source": "#define GPIO_BASE 0x40010800UL\n#define PORT_SIZE 0x400UL\n#define ODR 0x0CUL\n\nuint32_t odr_of(int port) {\n  return GPIO_BASE;\n}\n\nint main(void) {\n  printf(\"A %lX\\n\", odr_of(0));\n  printf(\"C %lX\\n\", odr_of(2));\n  return 0;\n}",
+        "board": "esp32",
+        "goal": {
+          "output": "A 4001080C\nC 4001100C"
+        },
+        "hint": {
+          "es": "Base + puerto × tamaño + desplazamiento.",
+          "en": "Base + port × size + offset."
+        },
+        "solution": "#define GPIO_BASE 0x40010800UL\n#define PORT_SIZE 0x400UL\n#define ODR 0x0CUL\n\nuint32_t odr_of(int port) {\n  return GPIO_BASE + port * PORT_SIZE + ODR;\n}\n\nint main(void) {\n  printf(\"A %lX\\n\", odr_of(0));\n  printf(\"C %lX\\n\", odr_of(2));\n  return 0;\n}"
+      }
     }
   ]
 }

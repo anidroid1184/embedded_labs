@@ -158,7 +158,23 @@
             }
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "La familia creció. El ESP32-S3 añade USB e instrucciones para redes neuronales. El C3 es más barato, con un solo núcleo RISC-V. El C6 trae Wi-Fi 6 y radio para Zigbee y Thread. Los pines que hay que evitar cambian en cada uno, así que busca siempre «strapping pins» en la hoja de datos del tuyo.",
+        "en": "The family has grown. The ESP32-S3 adds USB and instructions for neural networks. The C3 is cheaper, with a single RISC-V core. The C6 brings Wi-Fi 6 and a radio for Zigbee and Thread. The pins to avoid change on each one, so always look for \"strapping pins\" in the datasheet of yours."
+      },
+      "sources": [
+        {
+          "title": "ESP32-DevKitC",
+          "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+          "lang": "en"
+        },
+        {
+          "title": "ESP32 Cheatsheet",
+          "url": "https://www.luisllamas.es/esp32-cheatsheet/",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "input-only",

@@ -64,7 +64,23 @@
       "code": {
         "language": "c",
         "source": "while (!(STATUS & READY)) {\n    // waiting\n}"
-      }
+      },
+      "more": {
+        "es": "Una espera sin límite es una apuesta. Si el reloj del periférico está apagado o el cable suelto, el bit no llega nunca y el aparato se congela. En código serio toda espera tiene un tiempo máximo y una salida: reintentar, avisar o reiniciar. Lo verás en la lección de timeouts.",
+        "en": "A wait with no limit is a bet. If the peripheral clock is off or the wire is loose, the bit never comes and the device freezes. In serious code every wait has a time limit and a way out: retry, report or reset. You will see it in the timeouts lesson."
+      },
+      "sources": [
+        {
+          "title": "Defensive programming",
+          "url": "https://interrupt.memfault.com/blog/defensive-and-offensive-programming",
+          "lang": "en"
+        },
+        {
+          "title": "Bitwise Operations (Illinois CS340)",
+          "url": "https://courses.grainger.illinois.edu/cs340/fa2025/text/bitwise.html",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "four-moves",

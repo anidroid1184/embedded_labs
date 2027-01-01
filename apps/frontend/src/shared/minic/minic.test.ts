@@ -165,7 +165,7 @@ describe('errors', () => {
     expect(failure('int main() { return 1 / 0; }')).toEqual(['zero', 1])
     expect(failure('int f(int a) { return a; }\nint main() { f(); }')).toEqual(['arguments', 2])
     expect(failure('void f() { f(); }\nint main() { f(); }')).toEqual(['recursion', 1])
-    expect(failure('struct a { int b; };')).toEqual(['unsupported', 1])
+    expect(failure('union a { int b; };')).toEqual(['unsupported', 1])
     expect(failure('int a;')).toEqual(['main', 1])
     expect(failure('void setup() { pinMode(99, OUTPUT); } void loop() { }')).toEqual(['pin', 1])
   })
@@ -174,5 +174,89 @@ describe('errors', () => {
     expect(failure('int main() { while (1); }')).toBeNull()
     expect(failure('int main() { while (1) { } }')).toBeNull()
     expect(() => parse('int main() { /* open')).toThrow(CError)
+  })
+})
+
+describe('structs', () => {
+  const POINT = 'struct Point { int x; int y; };\n'
+
+  it('read, write and copy their fields', () => {
+    expect(print('b.x * 100 + a.x', `${POINT}struct Point a = {1, 2}; struct Point b;`)).toBe('1')
+    expect(output(`${POINT}int main() { struct Point a = {1, 2}; struct Point b = a; b.x = 9; printf("%d %d %d", a.x, b.x, b.y); }`)).toBe('1 9 2')
+  })
+
+  it('work through pointers, arrays and functions', () => {
+    const source = `typedef struct { uint8_t id; float last[3]; char name[4]; } Sensor;
+Sensor list[2] = {{1, {1.5, 2.5}, "ab"}, {.name = "cd", .id = 7}};
+void mark(Sensor *s) { s->last[2] = 4.5; s->id++; }
+Sensor make(int id) { Sensor s = {0}; s.id = id; return s; }
+int main() {
+  for (Sensor *s = list; s < list + 2; s++) mark(s);
+  printf("%d %d %.1f %s %d", list[0].id, (*(list + 1)).id, list[1].last[2], list[1].name, make(5).id);
+}`
+    expect(output(source)).toBe('2 8 4.5 cd 5')
+  })
+
+  it('can point to themselves', () => {
+    const source = `struct Node { int value; struct Node *next; };
+int main() {
+  struct Node b = {2, NULL};
+  struct Node a = {1, &b};
+  int sum = 0;
+  for (struct Node *n = &a; n != NULL; n = n->next) sum += n->value;
+  printf("%d", sum);
+}`
+    expect(output(source)).toBe('3')
+  })
+
+  it('have gaps on a 32-bit chip and not on the Uno', () => {
+    const before = 'struct S { uint8_t a; uint32_t b; uint8_t c; };'
+    expect(print('sizeof(struct S)', before)).toBe('12')
+    expect(print('sizeof(struct S)', before, 'uno')).toBe('6')
+  })
+
+  it('say what is wrong', () => {
+    expect(failure(`${POINT}int main() { struct Point a; a.z = 1; }`)).toEqual(['unknown', 2])
+    expect(failure(`${POINT}int main() { struct Point a; return a.x; }`)).toEqual(['uninitialized', 2])
+    expect(failure(`${POINT}int main() { struct Point *a = NULL; return a->x; }`)).toEqual(['null', 2])
+    expect(failure(`${POINT}int main() { struct Point a[2]; a[2].x = 1; }`)).toEqual(['bounds', 2])
+    expect(failure('int main() { int a = 1; return a.x; }')).toEqual(['type', 1])
+  })
+
+  it('show their fields to the student', () => {
+    const machine = new Machine(parse(`${POINT}struct Point a = {1, 2};\nint main() { a.x = 5; return 0; }`))
+    while (machine.next().kind !== 'end');
+    expect(machine.view().at(-1)!.variables[0]).toMatchObject({ name: 'a', type: 'Point', value: '{x: 5, y: 2}' })
+  })
+})
+
+describe('interrupts', () => {
+  const sketch = (loop: string, isr = 'count++;', mode = 'FALLING') => `volatile int count = 0;
+void onPress() { ${isr} }
+void setup() {
+  pinMode(2, INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(2), onPress, ${mode});
+}
+void loop() { ${loop} }`
+  const press: InputEvent[] = [{ at: 100, pin: 2, value: 0 }, { at: 110, pin: 2, value: 1 }, { at: 700, pin: 2, value: 0 }, { at: 705, pin: 2, value: 1 }]
+  const count = (source: string, board: BoardId = 'uno') => checkProgram({ source, board, inputs: press, goal: {}, runMs: 1500 }).machine?.global('count')
+
+  it('run even while the program waits', () => {
+    expect(count(sketch('delay(1000);'))).toBe(2)
+    expect(count(sketch('delay(1000);', 'count++;', 'CHANGE'), 'esp32')).toBe(4)
+  })
+
+  it('wait while they are turned off, and remember one change', () => {
+    expect(count(sketch('noInterrupts(); delay(1200); interrupts(); delay(1000);'))).toBe(1)
+  })
+
+  it('leave the delay as long as it was', () => {
+    const source = sketch('digitalWrite(13, !digitalRead(13)); delay(500);').replace('pinMode(2,', 'pinMode(13, OUTPUT); pinMode(2,')
+    expect(checkProgram({ source, inputs: press, goal: { blink: { pin: 13, on: 500, off: 500 } } }).ok).toBe(true)
+  })
+
+  it('cannot use delay, nor pins without one', () => {
+    expect(checkProgram({ source: sketch('delay(1000);', 'delay(5);'), inputs: press, goal: {} }).error?.code).toBe('isr')
+    expect(checkProgram({ source: sketch('').replaceAll('(2', '(5'), goal: {} }).error?.code).toBe('pin')
   })
 })

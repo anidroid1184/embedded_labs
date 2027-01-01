@@ -1,0 +1,279 @@
+/* Experiments: drawings that answer to the student */
+.experiment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 2px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--bg);
+}
+
+.experiment > .eyebrow,
+.experiment h3 {
+  margin: 0;
+}
+
+.experiment__loading {
+  min-height: 20rem;
+  color: var(--muted);
+}
+
+.explore {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0.9rem 1.25rem;
+  align-items: start;
+}
+
+.explore__stage {
+  display: grid;
+  gap: 0.5rem;
+  align-self: center;
+}
+
+.explore__stage svg {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  font-family: var(--font-sans);
+}
+
+.explore__stage .is-mono {
+  font-family: var(--font-mono);
+}
+
+.explore__controls {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.explore__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.explore__row > span {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.explore__act {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.4rem 0.8rem;
+  border: 2px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg-panel);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.explore__act:hover:not(:disabled) {
+  border-color: var(--cyan);
+}
+
+.explore__act:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.explore__act[aria-pressed='true'] {
+  border-color: var(--cyan);
+  background: #0a2a33;
+}
+
+.explore__slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 0.75rem;
+}
+
+.explore__slider output {
+  font-family: var(--font-mono);
+  color: var(--cyan);
+}
+
+.explore__slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.explore__field label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.explore__field input {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 0.35rem;
+  padding: 0 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg-panel);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.explore__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.explore__facts div {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--bg-panel);
+}
+
+.explore__facts dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.explore__facts dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Two lines of room, so the page does not jump while a slider moves */
+.explore__note {
+  min-height: 4.7em;
+  margin: 0;
+}
+
+.explore__note.is-bad {
+  color: #ffb3b3;
+}
+
+.explore__goal {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  border: 2px dashed var(--amber);
+  border-radius: 0.5rem;
+}
+
+.explore__goal strong {
+  margin-right: 0.35rem;
+  color: var(--amber);
+}
+
+.explore__goal.is-done {
+  border-style: solid;
+  border-color: var(--primary);
+  background: #0a2413;
+}
+
+.explore__goal.is-done strong {
+  color: var(--primary);
+}
+
+.explore__bits {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.explore__bits button {
+  min-height: 44px;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--bg-elevated);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.explore__bits button.is-on {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.explore__bits button.is-wrong {
+  border-color: #ff6b6b;
+  background: #4a1515;
+  color: #ffb3b3;
+}
+
+.explore__slide {
+  transition: transform 320ms var(--ease-out);
+}
+
+.explore__bar {
+  transition: height 160ms linear, width 160ms linear, y 160ms linear, fill 160ms linear;
+}
+
+.examples button[aria-pressed='true'] {
+  border-color: var(--cyan);
+  background: #0a2a33;
+}
+
+.deep-dive {
+  margin: 1rem 0;
+  padding: 0 1rem;
+  border: 2px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.deep-dive summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cyan);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.deep-dive summary::before {
+  content: '+';
+  width: 1.25rem;
+  font-family: var(--font-mono);
+}
+
+.deep-dive[open] summary::before {
+  content: '−';
+}
+
+.deep-dive p {
+  max-width: 65ch;
+  margin: 0 0 0.9rem;
+}
+
+.deep-dive ul {
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+}
+
+.deep-dive li {
+  padding-block: 0.35rem;
+}
+
+.deep-dive a {
+  color: var(--cyan);
+  text-decoration: underline;
+}
+
+.deep-dive li span {
+  color: var(--muted);
+}

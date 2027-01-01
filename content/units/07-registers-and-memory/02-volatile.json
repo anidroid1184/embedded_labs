@@ -28,7 +28,8 @@
       "code": {
         "language": "c",
         "source": "uint32_t *status = (uint32_t *)0x40011000;\nwhile ((*status & 1U) == 0) { }\n// optimized: reads once, may loop forever"
-      }
+      },
+      "experiment": "volatile"
     },
     {
       "id": "volatile-fix",
@@ -101,7 +102,23 @@
             }
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "volatile solo obliga a leer y escribir la memoria. No hace que una variable de 32 bits se lea de una vez en un chip de 8: la interrupción puede entrar entre un byte y otro. Tampoco ordena el acceso respecto a variables normales. Para compartir datos necesitas además apagar interrupciones un instante, o tipos atómicos.",
+        "en": "volatile only forces the memory to be read and written. It does not make a 32-bit variable read in one go on an 8-bit chip: the interrupt can slip in between one byte and the next. Nor does it order the access with respect to normal variables. To share data you also need to turn interrupts off for an instant, or atomic types."
+      },
+      "sources": [
+        {
+          "title": "Nine ways to break your code using volatile",
+          "url": "https://blog.regehr.org/archives/28",
+          "lang": "en"
+        },
+        {
+          "title": "Why volatile should not be used (Linux kernel)",
+          "url": "https://docs.kernel.org/process/volatile-considered-harmful.html",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "volatile-quiz",

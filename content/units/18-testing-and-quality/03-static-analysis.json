@@ -64,7 +64,23 @@
       "narration": {
         "es": "MISRA C es una lista de reglas que prohíbe las partes peligrosas de C: conversiones silenciosas, recursión, memoria dinámica o un switch sin default. La industria del automóvil la exige. Herramientas como Cppcheck o clang-tidy comprueban parte de ella.",
         "en": "MISRA C is a list of rules that forbids the dangerous parts of C: silent conversions, recursion, dynamic memory or a switch with no default. The car industry requires it. Tools such as Cppcheck or clang-tidy check part of it."
-      }
+      },
+      "more": {
+        "es": "Empieza por lo que ya tienes: -Wall -Wextra -Werror. El siguiente paso son -fsanitize=address,undefined al compilar tus pruebas en el PC: se detienen justo en la línea que lee fuera de un arreglo o desborda un entero. Muchos errores que costarían una semana en la placa aparecen así en un segundo.",
+        "en": "Start with what you already have: -Wall -Wextra -Werror. The next step is -fsanitize=address,undefined when you compile your tests on the PC: they stop right at the line that reads outside an array or overflows an integer. Many bugs that would cost a week on the board show up this way in a second."
+      },
+      "sources": [
+        {
+          "title": "What is MISRA C?",
+          "url": "https://www.mathworks.com/discovery/misra-c.html",
+          "lang": "en"
+        },
+        {
+          "title": "INT02-C: integer conversion rules (SEI CERT)",
+          "url": "https://wiki.sei.cmu.edu/confluence/spaces/c/pages/87152206/INT02-C.+Understand+integer+conversion+rules",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "misra-quiz",

@@ -28,7 +28,24 @@
       "code": {
         "language": "c",
         "source": "$ arm-none-eabi-size firmware.elf\n   text    data     bss\n  12400     200    3000"
-      }
+      },
+      "experiment": "sections",
+      "more": {
+        "es": "Cuando el programa crece sin que sepas por qué, compara el .map de hoy con el de ayer. Sospechosos habituales: printf con decimales, que arrastra varios kilobytes; una tabla sin const; y las excepciones de C++. Hay equipos que miden el tamaño en cada cambio y frenan el que sube demasiado.",
+        "en": "When the program grows and you do not know why, compare today's .map with yesterday's. Usual suspects: printf with decimals, which drags in several kilobytes; a table without const; and C++ exceptions. Some teams measure the size on every change and stop the one that grows it too much."
+      },
+      "sources": [
+        {
+          "title": "Tracking Firmware Code Size",
+          "url": "https://interrupt.memfault.com/blog/code-size-deltas",
+          "lang": "en"
+        },
+        {
+          "title": "From Zero to main()",
+          "url": "https://interrupt.memfault.com/blog/zero-to-main-1",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "flash-used",

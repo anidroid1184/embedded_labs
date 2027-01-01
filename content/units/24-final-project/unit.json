@@ -47,6 +47,26 @@
         "es": "Arma tu proyecto final y compártelo con un link.",
         "en": "Build your final project and share it with a link."
       }
+    },
+    {
+      "title": "Embedded Systems Roadmap",
+      "url": "https://interrupt.memfault.com/blog/embedded-systems-roadmap-bridging-the-gap",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Qué aprender después, ordenado por nivel.",
+        "en": "What to learn next, sorted by level."
+      }
+    },
+    {
+      "title": "Embedded Artistry: Beginners",
+      "url": "https://embeddedartistry.com/beginners/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Artículos para pasar de aficionado a profesional.",
+        "en": "Articles to go from hobbyist to professional."
+      }
     }
   ]
 }

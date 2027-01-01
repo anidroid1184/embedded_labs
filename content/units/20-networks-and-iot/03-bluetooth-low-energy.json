@@ -24,7 +24,8 @@
       "narration": {
         "es": "Un aparato BLE se anuncia cada cierto tiempo con un paquete diminuto y duerme entre uno y otro. El teléfono escucha y se conecta si le interesa. Por eso una baliza dura años con una pila de botón.",
         "en": "A BLE device advertises itself every so often with a tiny packet, and sleeps in between. The phone listens and connects if interested. That is why a beacon lasts years on a coin cell."
-      }
+      },
+      "experiment": "advertise"
     },
     {
       "id": "gatt",
@@ -68,7 +69,23 @@
             }
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "Cada paquete normal lleva pocos datos: 20 bytes útiles por defecto. Los dos lados pueden acordar más al conectarse, hasta 244 cómodos con Bluetooth 4.2 o posterior. Por eso una característica suele ser un número pequeño en binario y no un JSON. El teléfono ve los nombres de los servicios estándar porque sus números están publicados.",
+        "en": "A normal packet carries little data: 20 useful bytes by default. Both sides can agree on more when they connect, up to a comfortable 244 with Bluetooth 4.2 or later. So a characteristic is usually a small binary number and not a JSON. The phone knows the names of standard services because their numbers are published."
+      },
+      "sources": [
+        {
+          "title": "BLE: GATT",
+          "url": "https://learn.adafruit.com/introduction-to-bluetooth-low-energy/gatt",
+          "lang": "en"
+        },
+        {
+          "title": "BLE on ESP32",
+          "url": "https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32/api-guides/ble/get-started/ble-introduction.html",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "notify",

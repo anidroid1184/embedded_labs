@@ -57,6 +57,36 @@
         "es": "Qué puedes llamar desde una interrupción.",
         "en": "What you can call from an interrupt."
       }
+    },
+    {
+      "title": "Fundamentos del kernel de FreeRTOS (AWS)",
+      "url": "https://docs.aws.amazon.com/es_es/freertos/latest/userguide/dev-guide-freertos-kernel.html",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "Los conceptos del kernel de FreeRTOS, en español.",
+        "en": "FreeRTOS kernel concepts, in Spanish."
+      }
+    },
+    {
+      "title": "FreeRTOS Cheatsheet",
+      "url": "https://www.luisllamas.es/freertos-cheatsheet/",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "Las funciones de FreeRTOS en una sola hoja.",
+        "en": "The FreeRTOS functions on a single sheet. In Spanish."
+      }
+    },
+    {
+      "title": "FreeRTOS book: managing shared resources",
+      "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/ch08.md",
+      "kind": "book",
+      "lang": "en",
+      "note": {
+        "es": "El capítulo del libro oficial sobre recursos compartidos.",
+        "en": "The chapter of the official book on shared resources."
+      }
     }
   ]
 }

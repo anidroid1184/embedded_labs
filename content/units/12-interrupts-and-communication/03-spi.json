@@ -70,7 +70,8 @@
             }
           ]
         ]
-      }
+      },
+      "experiment": "spi"
     },
     {
       "id": "bitbang",
@@ -148,7 +149,23 @@
             "1"
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "El nombre de los pines está cambiando. Verás MOSI y MISO en lo antiguo, y COPI y CIPO, o SDO y SDI, en lo nuevo. En los sensores, SDO es la salida del sensor y va a la entrada del micro. Ante la duda, mira en el diagrama de tiempos quién mueve la línea, no el nombre.",
+        "en": "Pin names are changing. You will see MOSI and MISO in older material, and COPI and CIPO, or SDO and SDI, in newer parts. On sensors, SDO is the output of the sensor and goes to the input of the micro. When in doubt, look at the timing diagram to see who drives the line, not at the name."
+      },
+      "sources": [
+        {
+          "title": "SPI",
+          "url": "https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi/all",
+          "lang": "en"
+        },
+        {
+          "title": "I2C y SPI (U. Politécnica de Madrid)",
+          "url": "https://www.datsi.fi.upm.es/docencia/DMC/I2C_SPI.pdf",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "spi-quiz",
@@ -185,6 +202,29 @@
           "es": "Comparten reloj y datos, pero cada uno tiene su CS.",
           "en": "They share clock and data, but each has its own CS."
         }
+      }
+    },
+    {
+      "id": "shift-out",
+      "kind": "code",
+      "title": {
+        "es": "Envía los bits a mano",
+        "en": "Send the bits by hand"
+      },
+      "narration": {
+        "es": "Escribe el orden de salida de los bits en SPI: primero el de más peso. Aquí cada bit se imprime en vez de ir al pin MOSI.",
+        "en": "Write the order in which SPI sends the bits: the highest one first. Here each bit is printed instead of going to the MOSI pin."
+      },
+      "program": {
+        "source": "void spi_send(uint8_t data) {\n  for (int i = 0; i < 8; i++) {\n    int mosi = data & 1;\n    printf(\"%d\", mosi);\n    data >>= 1;\n  }\n}\n\nint main(void) {\n  spi_send(0xD2);\n  return 0;\n}",
+        "goal": {
+          "output": "11010010"
+        },
+        "hint": {
+          "es": "Mira el bit 7 con una máscara y desplaza hacia la izquierda.",
+          "en": "Look at bit 7 with a mask and shift to the left."
+        },
+        "solution": "void spi_send(uint8_t data) {\n  for (int i = 0; i < 8; i++) {\n    int mosi = (data & 0x80) ? 1 : 0;\n    printf(\"%d\", mosi);\n    data <<= 1;\n  }\n}\n\nint main(void) {\n  spi_send(0xD2);\n  return 0;\n}"
       }
     }
   ]

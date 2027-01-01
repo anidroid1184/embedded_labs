@@ -75,7 +75,8 @@
             }
           ]
         ]
-      }
+      },
+      "experiment": "pid"
     },
     {
       "id": "p-only",
@@ -153,7 +154,23 @@
       "narration": {
         "es": "Empieza con I y D en 0. Sube P hasta que responda rápido y oscile un poco. Baja P a la mitad. Sube I hasta que el error desaparezca. Añade D solo si se pasa. Y limita la suma: si el motor ya está al máximo, seguir acumulando solo retrasa la frenada.",
         "en": "Start with I and D at 0. Raise P until it responds fast and oscillates a little. Halve P. Raise I until the error goes away. Add D only if it overshoots. And limit the sum: if the motor is already at maximum, building up more only delays the braking."
-      }
+      },
+      "more": {
+        "es": "Dos detalles que los ejemplos olvidan. Si la salida ya está al 100 %, el término I sigue acumulando y luego tarda en soltarse: se llama windup y se evita dejando de sumar. Y D amplifica el ruido del sensor, así que se calcula sobre la medida, no sobre el error, y con un filtro.",
+        "en": "Two details that examples forget. If the output is already at 100 %, the I term keeps piling up and then takes long to let go: that is called windup, and you avoid it by no longer adding. And D amplifies sensor noise, so it is computed on the measurement, not on the error, and with a filter."
+      },
+      "sources": [
+        {
+          "title": "PID Without a PhD",
+          "url": "https://www.embeddedrelated.com/showabstract/200.php",
+          "lang": "en"
+        },
+        {
+          "title": "Improving the Beginner's PID",
+          "url": "https://www.datsi.fi.upm.es/docencia/DMC/guia_pid/improving-the-beginners-pid-introduction",
+          "lang": "en"
+        }
+      ]
     }
   ]
 }

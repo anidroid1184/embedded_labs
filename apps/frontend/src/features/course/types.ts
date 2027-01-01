@@ -1,5 +1,6 @@
 import type { AsmGoal } from '@/shared/asm'
 import type { BitVisual } from '@/shared/bit-engine'
+import type { ExperimentId } from '@/features/explore/catalog'
 import type { BoardId, CGoal, InputEvent } from '@/shared/minic'
 
 /** Mirrors content/schema/lesson.schema.json, with the texts in one language. */
@@ -76,6 +77,8 @@ export type DebugTask = CProgramSetup & { goal: CGoal; line: number; fixes: stri
 
 export type BoardTask = { board: BoardId; part: string }
 
+export type Source = { title: string; url: string; lang: 'es' | 'en' }
+
 type StepBase = {
   id: string
   title: string
@@ -84,6 +87,10 @@ type StepBase = {
   code?: { language: 'c'; source: string }
   table?: StepTable
   register?: StepRegister
+  experiment?: ExperimentId
+  /** Optional reading for whoever wants to go deeper. */
+  more?: string
+  sources?: Source[]
 }
 
 export type LessonStep = StepBase &

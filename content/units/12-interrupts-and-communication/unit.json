@@ -30,7 +30,7 @@
     },
     {
       "title": "SPI",
-      "url": "https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi/all.pdf",
+      "url": "https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi/all",
       "kind": "doc",
       "lang": "en",
       "note": {
@@ -40,7 +40,7 @@
     },
     {
       "title": "Serial Communication",
-      "url": "https://learn.sparkfun.com/tutorials/serial-communication/all.pdf",
+      "url": "https://learn.sparkfun.com/tutorials/serial-communication/all",
       "kind": "doc",
       "lang": "en",
       "note": {
@@ -56,6 +56,36 @@
       "note": {
         "es": "Interrupciones en Arduino y lo que no debes hacer dentro.",
         "en": "Interrupts on Arduino, and what not to do inside them."
+      }
+    },
+    {
+      "title": "I2C y SPI (U. Politécnica de Madrid)",
+      "url": "https://www.datsi.fi.upm.es/docencia/DMC/I2C_SPI.pdf",
+      "kind": "course",
+      "lang": "es",
+      "note": {
+        "es": "Apuntes de I2C y SPI de la Politécnica de Madrid.",
+        "en": "Notes on I2C and SPI from the Technical University of Madrid, in Spanish."
+      }
+    },
+    {
+      "title": "Qué son y cómo usar interrupciones en Arduino",
+      "url": "https://www.luisllamas.es/que-son-y-como-usar-interrupciones-en-arduino/",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "Interrupciones en Arduino, paso a paso.",
+        "en": "Arduino interrupts, step by step. In Spanish."
+      }
+    },
+    {
+      "title": "Protocolos de comunicación serial (Altium)",
+      "url": "https://resources.altium.com/es/p/serial-communications-protocols-introduction",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "Comparación de los protocolos serie más usados.",
+        "en": "A comparison of the most used serial protocols. In Spanish."
       }
     }
   ]

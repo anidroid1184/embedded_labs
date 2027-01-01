@@ -100,7 +100,24 @@
             "0–255"
           ]
         ]
-      }
+      },
+      "experiment": "pwm",
+      "more": {
+        "es": "En el UNO, analogWrite() solo funciona en los pines 3, 5, 6, 9, 10 y 11, los que tienen una ~ impresa. Cada par comparte un timer: el de 5 y 6 también lleva la cuenta de millis(). Si cambias su prescaler para otra frecuencia de PWM, delay() y millis() dejan de dar la hora buena.",
+        "en": "On the UNO, analogWrite() only works on pins 3, 5, 6, 9, 10 and 11, the ones with a ~ printed next to them. Each pair shares a timer: the one for 5 and 6 also keeps count for millis(). Change its prescaler for another PWM frequency and delay() and millis() stop telling the right time."
+      },
+      "sources": [
+        {
+          "title": "Salidas analógicas PWM en Arduino",
+          "url": "https://www.luisllamas.es/salidas-analogicas-pwm-en-arduino/",
+          "lang": "es"
+        },
+        {
+          "title": "Analog to Digital Conversion",
+          "url": "https://learn.sparkfun.com/tutorials/analog-to-digital-conversion/all",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "dimmer",

@@ -57,6 +57,26 @@
         "es": "Otra hoja, sobre máscaras en ensamblador.",
         "en": "Another worksheet, on masks in assembly."
       }
+    },
+    {
+      "title": "Procedure Call Standard for Arm (AAPCS32)",
+      "url": "https://github.com/ARM-software/abi-aa/blob/main/aapcs32/aapcs32.rst",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "La norma oficial que sigue toda función de ARM.",
+        "en": "The official standard every ARM function follows."
+      }
+    },
+    {
+      "title": "Introducción a la arquitectura de computadores con ARM (UJI)",
+      "url": "https://lorca.act.uji.es/libro/introARM/introARM_ebook_2017.pdf",
+      "kind": "book",
+      "lang": "es",
+      "note": {
+        "es": "Los capítulos de subrutinas y pila, en español.",
+        "en": "The chapters on subroutines and the stack, in Spanish."
+      }
     }
   ]
 }

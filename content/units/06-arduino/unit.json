@@ -67,6 +67,36 @@
         "es": "Simula circuitos completos con Arduino y ESP32 en el navegador.",
         "en": "Simulate full circuits with Arduino and ESP32 in the browser."
       }
+    },
+    {
+      "title": "Salidas analógicas PWM en Arduino",
+      "url": "https://www.luisllamas.es/salidas-analogicas-pwm-en-arduino/",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "Qué hace analogWrite por dentro, y en qué pines funciona.",
+        "en": "What analogWrite does inside, and on which pins it works. In Spanish."
+      }
+    },
+    {
+      "title": "Built-in Examples (Arduino)",
+      "url": "https://docs.arduino.cc/built-in-examples/",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "Los ejemplos oficiales, desde el primer LED.",
+        "en": "The official examples, from the first LED."
+      }
+    },
+    {
+      "title": "ArduinoCore-avr",
+      "url": "https://github.com/arduino/ArduinoCore-avr/tree/master/cores/arduino",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "El código real de pinMode, digitalWrite y millis.",
+        "en": "The real code of pinMode, digitalWrite and millis."
+      }
     }
   ]
 }

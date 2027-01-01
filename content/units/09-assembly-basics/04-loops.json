@@ -27,7 +27,23 @@
       },
       "asm": {
         "source": "main:\n    mov  r0, #0        @ laps\n    mov  r1, #4        @ counter\nagain:\n    add  r0, r0, #1\n    subs r1, r1, #1\n    bne  again         @ while r1 is not 0"
-      }
+      },
+      "more": {
+        "es": "Contar hacia abajo suele ser más corto. SUBS ya actualiza las banderas, así que BNE puede ir justo detrás, sin un CMP. El compilador hace este cambio solo cuando puede. Por eso el bucle que ves en el depurador a veces va al revés del que escribiste.",
+        "en": "Counting down is often shorter. SUBS already updates the flags, so BNE can follow right away, without a CMP. The compiler makes this change by itself when it can. That is why the loop you see in the debugger sometimes runs backwards from the one you wrote."
+      },
+      "sources": [
+        {
+          "title": "Writing ARM Assembly",
+          "url": "https://azeria-labs.com/writing-arm-assembly-part-1/",
+          "lang": "en"
+        },
+        {
+          "title": "CPUlator",
+          "url": "https://ecse324.ece.mcgill.ca/simulator/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "sum-loop",

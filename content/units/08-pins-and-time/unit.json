@@ -57,6 +57,46 @@
         "es": "Cómo lo hace un chip moderno.",
         "en": "How a modern chip does it."
       }
+    },
+    {
+      "title": "A Guide to Debouncing (Jack Ganssle)",
+      "url": "https://www.ganssle.com/debouncing.htm",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Mediciones reales de cuánto rebotan 18 interruptores.",
+        "en": "Real measurements of how long 18 switches bounce."
+      }
+    },
+    {
+      "title": "Pulsador con interrupciones y debounce",
+      "url": "https://www.luisllamas.es/debounce-interrupciones-arduino/",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "Un pulsador con interrupciones y filtro de rebote.",
+        "en": "A push button with interrupts and a bounce filter. In Spanish."
+      }
+    },
+    {
+      "title": "Analog to Digital Conversion",
+      "url": "https://learn.sparkfun.com/tutorials/analog-to-digital-conversion/all",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Cómo convierte un ADC y qué significa su resolución.",
+        "en": "How an ADC converts and what its resolution means."
+      }
+    },
+    {
+      "title": "Blink Without Delay",
+      "url": "https://docs.arduino.cc/built-in-examples/digital/BlinkWithoutDelay/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "El ejemplo oficial para parpadear sin detener el programa.",
+        "en": "The official example for blinking without stopping the program."
+      }
     }
   ]
 }

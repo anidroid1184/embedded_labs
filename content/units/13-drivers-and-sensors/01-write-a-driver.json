@@ -28,7 +28,23 @@
       "code": {
         "language": "c",
         "source": "void led_init(void);\nvoid led_set(bool on);\nvoid led_toggle(void);"
-      }
+      },
+      "more": {
+        "es": "Muchos fabricantes dan una capa ya escrita, llamada HAL. Ahorra semanas, pero ata tu programa a esa marca si la llamas desde todas partes. La salida intermedia: tus propias funciones, como led_set(), y dentro la HAL. El día que cambies de chip, reescribes ese archivo y nada más.",
+        "en": "Many vendors provide a ready-made layer, called a HAL. It saves weeks, but it ties your program to that brand if you call it from everywhere. The middle way: your own functions, like led_set(), with the HAL inside. The day you change chips, you rewrite that file and nothing else."
+      },
+      "sources": [
+        {
+          "title": "Embedded Artistry: Beginners",
+          "url": "https://embeddedartistry.com/beginners/",
+          "lang": "en"
+        },
+        {
+          "title": "Peeking inside CMSIS-Packs",
+          "url": "https://interrupt.memfault.com/blog/cmsis-packs",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "struct-overlay",
@@ -141,6 +157,34 @@
           "es": "Quien llama a led_set() no sabe ni le importa qué registro hay debajo.",
           "en": "Whoever calls led_set() neither knows nor cares which register is underneath."
         }
+      }
+    },
+    {
+      "id": "led-driver",
+      "kind": "code",
+      "title": {
+        "es": "Escribe un driver",
+        "en": "Write a driver"
+      },
+      "narration": {
+        "es": "Este LED enciende con un 0. El resto del programa no tiene por qué saberlo: que lo resuelva led_set() con el campo active_low.",
+        "en": "This LED lights up with a 0. The rest of the program does not need to know: let led_set() deal with it, using the active_low field."
+      },
+      "program": {
+        "source": "typedef struct {\n  uint8_t pin;\n  bool active_low;\n} led_t;\n\nconst led_t status = {13, false};\nconst led_t alarm = {8, true};\n\nvoid led_set(const led_t *led, bool on) {\n  digitalWrite(led->pin, on);\n}\n\nvoid setup() {\n  pinMode(status.pin, OUTPUT);\n  pinMode(alarm.pin, OUTPUT);\n  led_set(&status, true);\n  led_set(&alarm, true);\n}\n\nvoid loop() {\n}",
+        "board": "uno",
+        "runMs": 100,
+        "goal": {
+          "pins": {
+            "13": 255,
+            "8": 0
+          }
+        },
+        "hint": {
+          "es": "Si active_low es verdadero, escribe lo contrario de on. Comparar on != led->active_low lo hace en una línea.",
+          "en": "If active_low is true, write the opposite of on. Comparing on != led->active_low does it in one line."
+        },
+        "solution": "typedef struct {\n  uint8_t pin;\n  bool active_low;\n} led_t;\n\nconst led_t status = {13, false};\nconst led_t alarm = {8, true};\n\nvoid led_set(const led_t *led, bool on) {\n  digitalWrite(led->pin, on != led->active_low);\n}\n\nvoid setup() {\n  pinMode(status.pin, OUTPUT);\n  pinMode(alarm.pin, OUTPUT);\n  led_set(&status, true);\n  led_set(&alarm, true);\n}\n\nvoid loop() {\n}"
       }
     }
   ]

@@ -47,6 +47,36 @@
         "es": "Lista de bibliotecas y artículos elegidos.",
         "en": "A list of chosen libraries and articles."
       }
+    },
+    {
+      "title": "State machines (Quantum Leaps)",
+      "url": "https://www.state-machine.com/qpc/sds_sm.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Máquinas de estados jerárquicas explicadas desde la base.",
+        "en": "Hierarchical state machines explained from the ground up."
+      }
+    },
+    {
+      "title": "Watchdogs (ESP-IDF)",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Los watchdogs de un chip real y cómo se configuran.",
+        "en": "The watchdogs of a real chip and how to set them up."
+      }
+    },
+    {
+      "title": "Defensive programming",
+      "url": "https://interrupt.memfault.com/blog/defensive-and-offensive-programming",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Cuándo conviene que el programa falle rápido.",
+        "en": "When it pays to let the program fail fast."
+      }
     }
   ]
 }

@@ -69,7 +69,23 @@
             "65,5 s"
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "Un timer también puede medir. En modo captura, cuando llega un flanco el hardware copia el contador en otro registro, sin que intervenga el programa. Con dos capturas sabes el ancho de un pulso con la precisión del reloj. Así se leen un sensor de distancia ultrasónico o el mando de un dron.",
+        "en": "A timer can also measure. In capture mode, when an edge arrives the hardware copies the counter into another register, without the program stepping in. Two captures give you the width of a pulse as precisely as the clock allows. That is how you read an ultrasonic distance sensor or a drone remote."
+      },
+      "sources": [
+        {
+          "title": "Curso avanzado de Arduino (Luis Llamas)",
+          "url": "https://www.luisllamas.es/en/advanced-arduino-course/",
+          "lang": "en"
+        },
+        {
+          "title": "Embedded Systems (Valvano, UT Austin)",
+          "url": "https://users.ece.utexas.edu/~valvano/embed/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "timer-formula",
@@ -85,7 +101,8 @@
       "code": {
         "language": "c",
         "source": "// f = clock / ((PSC + 1) * (ARR + 1))\nTIM2->PSC = 16000 - 1;   // 1 kHz: one tick per ms\nTIM2->ARR = 500 - 1;     // event every 500 ms"
-      }
+      },
+      "experiment": "timer"
     },
     {
       "id": "non-blocking",

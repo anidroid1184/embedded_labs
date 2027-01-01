@@ -24,7 +24,8 @@
       "narration": {
         "es": "Enviar 1000 bytes por UART interrumpe al procesador 1000 veces. El DMA es un circuito que mueve datos entre memoria y periféricos por su cuenta y avisa una sola vez, al terminar.",
         "en": "Sending 1000 bytes over UART interrupts the processor 1000 times. The DMA is a circuit that moves data between memory and peripherals on its own and reports only once, when it is done."
-      }
+      },
+      "experiment": "dma"
     },
     {
       "id": "dma-config",
@@ -40,7 +41,23 @@
       "code": {
         "language": "c",
         "source": "DMA->SRC   = (uint32_t)message;\nDMA->DST   = (uint32_t)&UART->DATA;\nDMA->COUNT = length;\nDMA->CTRL  = SRC_INC | IRQ_DONE | ENABLE;"
-      }
+      },
+      "more": {
+        "es": "En chips con caché, como Cortex-M7, el DMA y el procesador pueden ver datos distintos: el DMA escribe en la RAM y el procesador lee su copia vieja. Hay que invalidar la caché antes de leer, o poner el buffer en una zona sin caché. Es un error que aparece solo a veces, y por eso vale la pena conocerlo antes.",
+        "en": "On chips with a cache, like Cortex-M7, the DMA and the processor can see different data: the DMA writes to RAM and the processor reads its old copy. You must invalidate the cache before reading, or put the buffer in an area without cache. The bug shows up only sometimes, which makes it worth knowing beforehand."
+      },
+      "sources": [
+        {
+          "title": "Embedded Systems (Valvano, UT Austin)",
+          "url": "https://users.ece.utexas.edu/~valvano/embed/",
+          "lang": "en"
+        },
+        {
+          "title": "Awesome Embedded",
+          "url": "https://github.com/memfault/awesome-embedded",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "dma-ctrl",

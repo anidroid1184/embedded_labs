@@ -24,7 +24,8 @@
       "narration": {
         "es": "Un RTOS te deja escribir cada tarea como si fuera la única. El planificador las alterna: guarda los registros de una, carga los de otra y sigue. Tiempo real no significa rápido, significa a tiempo.",
         "en": "An RTOS lets you write each task as if it were the only one. The scheduler switches between them: it saves one task's registers, loads another's and carries on. Real time does not mean fast, it means on time."
-      }
+      },
+      "experiment": "scheduler"
     },
     {
       "id": "task-code",
@@ -40,7 +41,23 @@
       "code": {
         "language": "c",
         "source": "void blink_task(void *arg) {\n    for (;;) {\n        led_toggle();\n        vTaskDelay(pdMS_TO_TICKS(500));\n    }\n}\n\nxTaskCreate(blink_task, \"blink\", 128, NULL, 1, NULL);\nvTaskStartScheduler();"
-      }
+      },
+      "more": {
+        "es": "Cada tarea tiene su propia pila, y ese es el gasto principal de un RTOS. Diez tareas de 1 kB son 10 kB de RAM. Cambiar de una a otra cuesta menos de lo que parece: guardar y cargar unos registros, pocos microsegundos. Si dos tareas siempre se esperan la una a la otra, probablemente son una sola.",
+        "en": "Each task has its own stack, and that is the main cost of an RTOS. Ten tasks of 1 kB are 10 kB of RAM. Switching between them costs less than it seems: saving and loading a few registers, a few microseconds. If two tasks always wait for each other, they are probably a single one."
+      },
+      "sources": [
+        {
+          "title": "FreeRTOS Kernel Book",
+          "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/toc.md",
+          "lang": "en"
+        },
+        {
+          "title": "The Architecture of FreeRTOS",
+          "url": "https://aosabook.org/en/v2/freertos.html",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "task-states",

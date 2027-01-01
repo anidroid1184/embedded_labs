@@ -24,7 +24,8 @@
       "narration": {
         "es": "Preguntar en un bucle es como abrir la puerta cada minuto por si llegó alguien. Una interrupción es el timbre: el procesador guarda lo que hacía, corre una función corta (la ISR) y sigue donde iba.",
         "en": "Asking in a loop is like opening the door every minute in case someone arrived. An interrupt is the doorbell: the processor saves what it was doing, runs a short function (the ISR) and carries on."
-      }
+      },
+      "experiment": "irq"
     },
     {
       "id": "short-isr",
@@ -40,7 +41,23 @@
       "code": {
         "language": "c",
         "source": "volatile uint8_t pressed = 0;\n\nvoid button_isr(void) {\n    pressed = 1;\n    IRQ_FLAGS = BUTTON;   // acknowledge\n}\n\nint main(void) {\n    while (1) {\n        if (pressed) { pressed = 0; handle_press(); }\n    }\n}"
-      }
+      },
+      "more": {
+        "es": "El tiempo entre la señal y la primera instrucción de tu ISR se llama latencia. En Cortex-M3 y M4 son 12 ciclos si la memoria responde sin esperas. Lo que la alarga es tu código: cada sección con interrupciones apagadas suma su duración completa al peor caso. Mide la más larga que tengas.",
+        "en": "The time between the signal and the first instruction of your ISR is called latency. On Cortex-M3 and M4 it is 12 cycles if the memory answers without waits. What makes it longer is your code: every section with interrupts off adds its full length to the worst case. Measure the longest one you have."
+      },
+      "sources": [
+        {
+          "title": "Qué son y cómo usar interrupciones en Arduino",
+          "url": "https://www.luisllamas.es/que-son-y-como-usar-interrupciones-en-arduino/",
+          "lang": "es"
+        },
+        {
+          "title": "attachInterrupt()",
+          "url": "https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "w1c",
@@ -152,6 +169,109 @@
         "explanation": {
           "es": "Bloquearía el programa y otras interrupciones durante una eternidad.",
           "en": "It would block the program and other interrupts for ages."
+        }
+      }
+    },
+    {
+      "id": "first-isr",
+      "kind": "code",
+      "title": {
+        "es": "Tu primera interrupción",
+        "en": "Your first interrupt"
+      },
+      "narration": {
+        "es": "El loop pasa casi todo el tiempo en un delay de un segundo y se pierde las pulsaciones del pin 2. Cuéntalas con una interrupción, sin quitar el delay. Hay 3.",
+        "en": "The loop spends almost all its time in a one second delay and misses the presses on pin 2. Count them with an interrupt, keeping the delay. There are 3."
+      },
+      "program": {
+        "source": "volatile int presses = 0;\n\nvoid onPress() {\n  // one more press\n}\n\nvoid setup() {\n  pinMode(2, INPUT_PULLUP);\n  // attachInterrupt(digitalPinToInterrupt(pin), function, FALLING);\n}\n\nvoid loop() {\n  delay(1000);\n}",
+        "board": "uno",
+        "inputs": [
+          {
+            "at": 300,
+            "pin": 2,
+            "value": 0
+          },
+          {
+            "at": 340,
+            "pin": 2,
+            "value": 1
+          },
+          {
+            "at": 700,
+            "pin": 2,
+            "value": 0
+          },
+          {
+            "at": 740,
+            "pin": 2,
+            "value": 1
+          },
+          {
+            "at": 1500,
+            "pin": 2,
+            "value": 0
+          },
+          {
+            "at": 1540,
+            "pin": 2,
+            "value": 1
+          }
+        ],
+        "runMs": 2500,
+        "goal": {
+          "vars": {
+            "presses": 3
+          }
+        },
+        "hint": {
+          "es": "Suma 1 en onPress y une el pin 2 con onPress en setup. FALLING es el paso de 1 a 0.",
+          "en": "Add 1 in onPress and tie pin 2 to onPress in setup. FALLING is the change from 1 to 0."
+        },
+        "solution": "volatile int presses = 0;\n\nvoid onPress() {\n  presses++;\n}\n\nvoid setup() {\n  pinMode(2, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(2), onPress, FALLING);\n}\n\nvoid loop() {\n  delay(1000);\n}"
+      }
+    },
+    {
+      "id": "slow-isr",
+      "kind": "debug",
+      "title": {
+        "es": "Una ISR que se pasa de lista",
+        "en": "An ISR that does too much"
+      },
+      "narration": {
+        "es": "El programa se detiene con la primera pulsación. Encuentra la línea que no puede estar en una interrupción. El LED debe terminar encendido.",
+        "en": "The program stops at the first press. Find the line that cannot be in an interrupt. The LED must end up on."
+      },
+      "debug": {
+        "source": "volatile bool pressed = false;\n\nvoid onPress() {\n  delay(50);\n}\n\nvoid setup() {\n  pinMode(2, INPUT_PULLUP);\n  pinMode(13, OUTPUT);\n  attachInterrupt(digitalPinToInterrupt(2), onPress, FALLING);\n}\n\nvoid loop() {\n  if (pressed) {\n    delay(50);\n    digitalWrite(13, HIGH);\n  }\n}",
+        "board": "uno",
+        "inputs": [
+          {
+            "at": 300,
+            "pin": 2,
+            "value": 0
+          },
+          {
+            "at": 340,
+            "pin": 2,
+            "value": 1
+          }
+        ],
+        "runMs": 1500,
+        "goal": {
+          "pins": {
+            "13": 255
+          }
+        },
+        "line": 4,
+        "fixes": [
+          "  pressed = true;",
+          "  delay(5);",
+          "  pressed == true;"
+        ],
+        "explanation": {
+          "es": "delay() cuenta el tiempo con otra interrupción, que no puede correr dentro de esta. La ISR solo levanta el flag, y el loop hace lo lento.",
+          "en": "delay() counts time with another interrupt, which cannot run inside this one. The ISR only raises the flag, and the loop does the slow part."
         }
       }
     }

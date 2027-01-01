@@ -24,7 +24,8 @@
       "narration": {
         "es": "Un servo recibe un pulso cada 20 ms. Lo que dura el pulso dice el ángulo: cerca de 1 ms es un extremo, 1,5 ms el centro y 2 ms el otro. El servo lleva dentro un control que corrige solo.",
         "en": "A servo gets a pulse every 20 ms. How long the pulse lasts sets the angle: about 1 ms is one end, 1.5 ms the center and 2 ms the other. The servo carries a controller inside that corrects by itself."
-      }
+      },
+      "experiment": "servo"
     },
     {
       "id": "angle",
@@ -59,7 +60,23 @@
       "narration": {
         "es": "Un motor paso a paso tiene bobinas que se encienden en orden. El rotor sigue a la que está activa, un paso cada vez. El típico da 200 pasos por vuelta: 1,8 grados cada uno. Cuenta los pasos y sabrás dónde está, sin sensor, mientras no se salte ninguno.",
         "en": "A stepper motor has coils that turn on in order. The rotor follows the active one, one step at a time. The usual one takes 200 steps per turn: 1.8 degrees each. Count the steps and you know where it is, with no sensor, as long as it skips none."
-      }
+      },
+      "more": {
+        "es": "Un motor paso a paso no sabe si se movió. Si la carga es demasiada o aceleras de golpe, pierde pasos y el programa cree que está donde no está. Por eso las impresoras 3D arrancan despacio, van subiendo la velocidad, y al empezar buscan un final de carrera para saber dónde es el cero.",
+        "en": "A stepper motor does not know whether it moved. If the load is too heavy or you speed up suddenly, it loses steps and the program thinks it is somewhere it is not. That is why 3D printers start slowly, ramp up the speed, and begin by looking for an end switch to learn where zero is."
+      },
+      "sources": [
+        {
+          "title": "Stepper Motors (NYU)",
+          "url": "https://itp.nyu.edu/physcomp/lessons/stepper-motors/",
+          "lang": "en"
+        },
+        {
+          "title": "Control of Stepping Motors",
+          "url": "https://homepage.divms.uiowa.edu/~jones/step",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "step-sequence",

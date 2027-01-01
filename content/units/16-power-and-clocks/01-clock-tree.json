@@ -52,7 +52,23 @@
             "±0,005 %"
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "El oscilador interno de un micro suele tener un error de alrededor del 1 %, y cambia con la temperatura. Alcanza para un UART, donde el límite ronda el 2 % por lado. No alcanza para USB, que pide 0.25 %, ni para Ethernet o radio. Ahí hace falta un cristal, que se equivoca unas 20 partes por millón.",
+        "en": "The internal oscillator of a micro usually has an error of around 1 %, and it changes with temperature. That is enough for a UART, where the limit is around 2 % on each side. It is not enough for USB, which asks for 0.25 %, nor for Ethernet or radio. Those need a crystal, which is off by about 20 parts per million."
+      },
+      "sources": [
+        {
+          "title": "Serial Communication",
+          "url": "https://learn.sparkfun.com/tutorials/serial-communication/all",
+          "lang": "en"
+        },
+        {
+          "title": "Introduction to low power with STM32",
+          "url": "https://wiki.st.com/stm32mcu/wiki/Introduction_to_Low_power_with_STM32",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "pll",
@@ -64,7 +80,8 @@
       "narration": {
         "es": "El PLL multiplica una frecuencia baja para obtener una alta. Luego varios divisores la reparten a cada zona del chip. Por ejemplo: cristal de 8 MHz × 9 = 72 MHz para el procesador, y / 2 = 36 MHz para un bus lento.",
         "en": "The PLL multiplies a low frequency into a high one. Then several dividers hand it out to each part of the chip. For example: 8 MHz crystal × 9 = 72 MHz for the processor, and / 2 = 36 MHz for a slow bus."
-      }
+      },
+      "experiment": "clock-tree"
     },
     {
       "id": "enable-clocks",
@@ -122,6 +139,29 @@
           "es": "Sin reloj, el periférico no oye las escrituras. Es el error más común en STM32.",
           "en": "Without a clock the peripheral does not hear writes. It is the most common mistake on STM32."
         }
+      }
+    },
+    {
+      "id": "baud-divider",
+      "kind": "code",
+      "title": {
+        "es": "Calcula el divisor",
+        "en": "Work out the divider"
+      },
+      "narration": {
+        "es": "El divisor de este UART es reloj ÷ (16 × baudios), redondeado al entero más cercano. Al dividir enteros, C corta los decimales: suma la mitad del divisor antes de dividir.",
+        "en": "The divider of this UART is clock ÷ (16 × baud), rounded to the nearest whole number. Integer division in C cuts the decimals: add half of the divisor before dividing."
+      },
+      "program": {
+        "source": "uint32_t divider(uint32_t clock, uint32_t baud) {\n  return clock / (16 * baud);\n}\n\nint main(void) {\n  printf(\"%lu %lu\", divider(36000000, 9600), divider(36000000, 115200));\n  return 0;\n}",
+        "goal": {
+          "output": "234 20"
+        },
+        "hint": {
+          "es": "(clock + 8 * baud) / (16 * baud)",
+          "en": "(clock + 8 * baud) / (16 * baud)"
+        },
+        "solution": "uint32_t divider(uint32_t clock, uint32_t baud) {\n  return (clock + 8 * baud) / (16 * baud);\n}\n\nint main(void) {\n  printf(\"%lu %lu\", divider(36000000, 9600), divider(36000000, 115200));\n  return 0;\n}"
       }
     }
   ]

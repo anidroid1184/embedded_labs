@@ -21,7 +21,7 @@ type CodeRunnerProps = {
   lineActions?: (line: number, clear: () => void) => ReactNode
 }
 
-const KEYS = [';', '{', '}', '(', ')', '=', '<', '>', '&', '|', '!', '#', '"']
+const KEYS = [';', '.', '->', '{', '}', '(', ')', '=', '<', '>', '&', '|', '!', '#', '"']
 
 /** A C program with a debugger: breakpoints, variables, and a board if it has one. */
 export function CodeRunner(props: CodeRunnerProps) {

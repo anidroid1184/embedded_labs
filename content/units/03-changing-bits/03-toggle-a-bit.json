@@ -30,7 +30,18 @@
         "operator": "XOR",
         "a": 4,
         "b": 4
-      }
+      },
+      "more": {
+        "es": "XOR tiene otra propiedad útil: aplicado dos veces deja todo igual. Con eso se comparan dos lecturas: antes ^ ahora tiene un 1 en cada bit que cambió. Una sola operación te dice cuáles de 8 botones se movieron, y un & con la lectura actual separa los que se acaban de encender.",
+        "en": "XOR has another useful property: applied twice, it leaves everything as it was. You can use it to compare two readings: before ^ now has a 1 on every bit that changed. One operation tells you which of 8 buttons moved, and an & with the current reading picks out the ones that just turned on."
+      },
+      "sources": [
+        {
+          "title": "Bit Twiddling Hacks",
+          "url": "https://graphics.stanford.edu/~seander/bithacks.html",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "xor-again",

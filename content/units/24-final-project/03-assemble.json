@@ -64,7 +64,23 @@
       "code": {
         "language": "c",
         "source": "int main(void) {\n    heater_set(false);\n    settings_load();\n    sensor_init();\n    watchdog_start(4000);   // ms\n\n    while (1) {\n        if (due(&control_timer, 2000)) control_step();\n        if (due(&button_timer, 5))     buttons_step();\n        watchdog_reload();\n        __WFI();\n    }\n}"
-      }
+      },
+      "more": {
+        "es": "Cuando todo está junto aparecen los fallos que ninguna parte tenía sola. Para encontrarlos, deja que el aparato te cuente su vida: un registro corto en memoria con la hora, el evento y un dato. Escribir ahí tarda microsegundos. Cuando algo salga mal, lees las últimas cien líneas y ves el orden real de las cosas.",
+        "en": "Once everything is together, failures appear that no part had on its own. To find them, let the device tell you its story: a short log in memory with the time, the event and one value. Writing there takes microseconds. When something goes wrong, you read the last hundred lines and see the real order of things."
+      },
+      "sources": [
+        {
+          "title": "Embedded Systems Roadmap",
+          "url": "https://interrupt.memfault.com/blog/embedded-systems-roadmap-bridging-the-gap",
+          "lang": "en"
+        },
+        {
+          "title": "Awesome Embedded Systems",
+          "url": "https://github.com/embedded-boston/awesome-embedded-systems",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "where-learned",
@@ -145,6 +161,68 @@
           "es": "El tiempo límite del sensor debe ser mucho menor que el del watchdog.",
           "en": "The sensor timeout must be much shorter than the watchdog's."
         }
+      }
+    },
+    {
+      "id": "whole-device",
+      "kind": "code",
+      "title": {
+        "es": "El aparato completo",
+        "en": "The whole device"
+      },
+      "narration": {
+        "es": "Junta todo: lee el sensor, decide con dos límites y mueve el ventilador del pin 9. Enciende por encima de 600 y apaga por debajo de 500. Entre los dos, deja lo que había.",
+        "en": "Put it all together: read the sensor, decide with two limits and drive the fan on pin 9. On above 600 and off below 500. In between, leave it as it was."
+      },
+      "program": {
+        "source": "typedef struct {\n  int on_above;\n  int off_below;\n} config_t;\n\ntypedef struct {\n  config_t config;\n  bool fan;\n  int switches;\n} device_t;\n\ndevice_t device = {{600, 500}, false, 0};\nint switches = 0;\n\nvoid decide(device_t *d, int reading) {\n  bool fan = reading > d->config.on_above;\n  if (fan != d->fan) d->switches++;\n  d->fan = fan;\n}\n\nvoid setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  decide(&device, analogRead(A0));\n  digitalWrite(9, device.fan);\n  switches = device.switches;\n  delay(50);\n}",
+        "board": "uno",
+        "inputs": [
+          {
+            "at": 0,
+            "pin": 14,
+            "value": 400
+          },
+          {
+            "at": 300,
+            "pin": 14,
+            "value": 620
+          },
+          {
+            "at": 600,
+            "pin": 14,
+            "value": 580
+          },
+          {
+            "at": 900,
+            "pin": 14,
+            "value": 610
+          },
+          {
+            "at": 1200,
+            "pin": 14,
+            "value": 560
+          },
+          {
+            "at": 1500,
+            "pin": 14,
+            "value": 450
+          }
+        ],
+        "runMs": 2000,
+        "goal": {
+          "vars": {
+            "switches": 2
+          },
+          "pins": {
+            "9": 0
+          }
+        },
+        "hint": {
+          "es": "Empieza con fan = d->fan. Ponlo en true por encima de on_above y en false por debajo de off_below.",
+          "en": "Start with fan = d->fan. Set it to true above on_above and to false below off_below."
+        },
+        "solution": "typedef struct {\n  int on_above;\n  int off_below;\n} config_t;\n\ntypedef struct {\n  config_t config;\n  bool fan;\n  int switches;\n} device_t;\n\ndevice_t device = {{600, 500}, false, 0};\nint switches = 0;\n\nvoid decide(device_t *d, int reading) {\n  bool fan = d->fan;\n  if (reading > d->config.on_above) fan = true;\n  if (reading < d->config.off_below) fan = false;\n  if (fan != d->fan) d->switches++;\n  d->fan = fan;\n}\n\nvoid setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  decide(&device, analogRead(A0));\n  digitalWrite(9, device.fan);\n  switches = device.switches;\n  delay(50);\n}"
       }
     }
   ]

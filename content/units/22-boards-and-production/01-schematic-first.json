@@ -132,7 +132,23 @@
             }
           ]
         ]
-      }
+      },
+      "more": {
+        "es": "Antes de dibujar, busca la placa de referencia del fabricante: su esquema es público y ya funciona. Copia de ahí la alimentación, el reset y el cristal. Deja también puntos de prueba en la alimentación, en los buses y en el depurador. Cuestan nada y el primer día de pruebas valen oro.",
+        "en": "Before drawing, find the vendor's reference board: its schematic is public and already works. Copy the power, reset and crystal from it. Leave test points too, on the supply, the buses and the debugger. They cost nothing and on the first day of testing they are worth gold."
+      },
+      "sources": [
+        {
+          "title": "Introducción a KiCad",
+          "url": "https://docs.kicad.org/6.0/es/getting_started_in_kicad/getting_started_in_kicad.html",
+          "lang": "es"
+        },
+        {
+          "title": "Conceptos básicos del diseño de PCB (Altium)",
+          "url": "https://resources.altium.com/es/p/pcb-design-basics-new-designers",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "pico-swd",

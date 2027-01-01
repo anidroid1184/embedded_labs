@@ -28,7 +28,23 @@
       "tip": {
         "es": "Busca uno «logic level»: se abre del todo con 3,3 o 5 V.",
         "en": "Look for a “logic level” one: it opens fully with 3.3 or 5 V."
-      }
+      },
+      "more": {
+        "es": "Un transistor bipolar se enciende con corriente en la base, y un MOSFET con voltaje en la compuerta. Por eso el MOSFET casi no carga al pin. Al elegir uno, busca en la hoja de datos la resistencia encendido con 3.3 V o 4.5 V en la compuerta. El voltaje de umbral no basta: ahí apenas empieza a conducir.",
+        "en": "A bipolar transistor turns on with current into its base, and a MOSFET with voltage on its gate. So a MOSFET barely loads the pin. When you choose one, look in the datasheet for the on resistance at 3.3 V or 4.5 V on the gate. The threshold voltage is not enough: there it only starts to conduct."
+      },
+      "sources": [
+        {
+          "title": "Logic Levels",
+          "url": "https://learn.sparkfun.com/tutorials/logic-levels/all",
+          "lang": "en"
+        },
+        {
+          "title": "Integrated Circuits",
+          "url": "https://learn.sparkfun.com/tutorials/integrated-circuits/all",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "flyback",

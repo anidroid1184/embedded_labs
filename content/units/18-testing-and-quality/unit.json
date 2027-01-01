@@ -67,6 +67,36 @@
         "es": "El libro de James Grenning (de pago).",
         "en": "The book by James Grenning (paid)."
       }
+    },
+    {
+      "title": "Pro Git, en español",
+      "url": "https://git-scm.com/book/es/v2",
+      "kind": "book",
+      "lang": "es",
+      "note": {
+        "es": "El libro oficial de Git, gratuito y en español.",
+        "en": "The official Git book, free and in Spanish."
+      }
+    },
+    {
+      "title": "Versionado Semántico",
+      "url": "https://semver.org/lang/es/",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "La norma de versionado semántico, en español.",
+        "en": "The semantic versioning standard, in Spanish."
+      }
+    },
+    {
+      "title": "Renode",
+      "url": "https://renode.io/",
+      "kind": "tool",
+      "lang": "en",
+      "note": {
+        "es": "Corre tu firmware en una placa simulada.",
+        "en": "Run your firmware on a simulated board."
+      }
     }
   ]
 }

@@ -20,7 +20,7 @@
   "links": [
     {
       "title": "Bit Twiddling Hacks",
-      "url": "https://graphics.stanford.edu/%7Eseander/bithacks.html",
+      "url": "https://graphics.stanford.edu/~seander/bithacks.html",
       "kind": "doc",
       "lang": "en",
       "note": {
@@ -46,6 +46,36 @@
       "note": {
         "es": "Apuntes universitarios sobre operadores y máscaras.",
         "en": "University notes on operators and masks."
+      }
+    },
+    {
+      "title": "Summary of C/C++ integer rules",
+      "url": "https://www.nayuki.io/page/summary-of-c-cpp-integer-rules",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Todas las reglas de conversión de enteros de C en una página.",
+        "en": "All the C integer conversion rules on one page."
+      }
+    },
+    {
+      "title": "Build an 8-bit computer (Ben Eater)",
+      "url": "https://eater.net/8bit/",
+      "kind": "video",
+      "lang": "en",
+      "note": {
+        "es": "Un computador de 8 bits armado en protoboard, puerta por puerta.",
+        "en": "An 8-bit computer built on a breadboard, gate by gate."
+      }
+    },
+    {
+      "title": "Nand to Tetris",
+      "url": "https://www.nand2tetris.org/",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "Construye un computador completo empezando por una puerta NAND.",
+        "en": "Build a whole computer starting from a NAND gate."
       }
     }
   ]

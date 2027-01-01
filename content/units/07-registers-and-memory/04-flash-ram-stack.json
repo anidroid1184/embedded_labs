@@ -103,7 +103,8 @@
             "RAM"
           ]
         ]
-      }
+      },
+      "experiment": "sections"
     },
     {
       "id": "stack-overflow",
@@ -119,7 +120,24 @@
       "code": {
         "language": "c",
         "source": "void log_line(void) {\n    char buffer[1024];   // half the RAM of an ATmega328P\n    ...\n}"
-      }
+      },
+      "experiment": "stack",
+      "more": {
+        "es": "Para saber cuánta pila usas de verdad, llénala al arrancar con un valor conocido, como 0xDEADBEEF. Después de un rato, mira hasta dónde desapareció. Esa marca es el máximo que se ha usado. FreeRTOS lo hace con uxTaskGetStackHighWaterMark(). GCC también calcula el uso de cada función con -fstack-usage.",
+        "en": "To learn how much stack you really use, fill it at startup with a known value, like 0xDEADBEEF. After a while, see how much of it is gone. That mark is the most that has been used. FreeRTOS does it with uxTaskGetStackHighWaterMark(). GCC also works out the use of each function with -fstack-usage."
+      },
+      "sources": [
+        {
+          "title": "From Zero to main()",
+          "url": "https://interrupt.memfault.com/blog/zero-to-main-1",
+          "lang": "en"
+        },
+        {
+          "title": "Embedded Systems (Valvano, UT Austin)",
+          "url": "https://users.ece.utexas.edu/~valvano/embed/",
+          "lang": "en"
+        }
+      ]
     },
     {
       "id": "where-lives",

@@ -28,7 +28,8 @@
       "code": {
         "language": "c",
         "source": "// producer\nxQueueSend(readings, &value, 0);\n\n// consumer: sleeps until something arrives\nif (xQueueReceive(readings, &value, portMAX_DELAY))\n    show(value);"
-      }
+      },
+      "experiment": "ring-buffer"
     },
     {
       "id": "from-isr",
@@ -44,7 +45,23 @@
       "code": {
         "language": "c",
         "source": "void uart_isr(void) {\n    uint8_t byte = UART->DATA;\n    BaseType_t woken = pdFALSE;\n    xQueueSendFromISR(rx, &byte, &woken);\n    portYIELD_FROM_ISR(woken);\n}"
-      }
+      },
+      "more": {
+        "es": "Las funciones FromISR nunca esperan, porque una interrupción no puede dormirse. Devuelven si despertaron a una tarea más importante, y portYIELD_FROM_ISR salta a ella al salir. Si solo quieres avisar, sin enviar datos, una notificación de tarea es más rápida que una cola y no gasta memoria extra.",
+        "en": "The FromISR functions never wait, because an interrupt cannot go to sleep. They report whether they woke a more important task, and portYIELD_FROM_ISR jumps to it on the way out. If you only want to signal, without sending data, a task notification is faster than a queue and uses no extra memory."
+      },
+      "sources": [
+        {
+          "title": "ISR golden rules in FreeRTOS",
+          "url": "https://www.luisllamas.es/en/freertos-interrupts-isr-golden-rules",
+          "lang": "en"
+        },
+        {
+          "title": "Fundamentos del kernel de FreeRTOS (AWS)",
+          "url": "https://docs.aws.amazon.com/es_es/freertos/latest/userguide/dev-guide-freertos-kernel.html",
+          "lang": "es"
+        }
+      ]
     },
     {
       "id": "tool-for",
@@ -124,6 +141,29 @@
           "es": "Una cola más grande solo retrasa el problema si el ritmo promedio no alcanza.",
           "en": "A bigger queue only delays the problem if the average pace is not enough."
         }
+      }
+    },
+    {
+      "id": "message-queue",
+      "kind": "code",
+      "title": {
+        "es": "Una cola de mensajes",
+        "en": "A queue of messages"
+      },
+      "narration": {
+        "es": "Una cola guarda copias de structs completos. Completa receive(): si hay algo, copia el mensaje más viejo en *out, avanza tail y devuelve true.",
+        "en": "A queue stores copies of whole structs. Complete receive(): if there is something, copy the oldest message into *out, move tail forward and return true."
+      },
+      "program": {
+        "source": "typedef struct {\n  uint8_t sensor;\n  int value;\n} msg_t;\n\nmsg_t queue[4];\nint head = 0, tail = 0;\n\nvoid send(msg_t m) {\n  queue[head] = m;\n  head = (head + 1) % 4;\n}\n\nbool receive(msg_t *out) {\n  return false;\n}\n\nint main(void) {\n  msg_t a = {1, 25}, b = {2, 60}, got;\n  send(a);\n  send(b);\n  while (receive(&got)) printf(\"s%d=%d \", got.sensor, got.value);\n  return 0;\n}",
+        "goal": {
+          "output": "s1=25 s2=60"
+        },
+        "hint": {
+          "es": "Está vacía cuando head == tail. Si no, *out = queue[tail].",
+          "en": "It is empty when head == tail. Otherwise, *out = queue[tail]."
+        },
+        "solution": "typedef struct {\n  uint8_t sensor;\n  int value;\n} msg_t;\n\nmsg_t queue[4];\nint head = 0, tail = 0;\n\nvoid send(msg_t m) {\n  queue[head] = m;\n  head = (head + 1) % 4;\n}\n\nbool receive(msg_t *out) {\n  if (head == tail) return false;\n  *out = queue[tail];\n  tail = (tail + 1) % 4;\n  return true;\n}\n\nint main(void) {\n  msg_t a = {1, 25}, b = {2, 60}, got;\n  send(a);\n  send(b);\n  while (receive(&got)) printf(\"s%d=%d \", got.sensor, got.value);\n  return 0;\n}"
       }
     }
   ]

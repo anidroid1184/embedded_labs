@@ -149,6 +149,36 @@ void loop() {
 }`,
   },
   {
+    id: 'interrupt',
+    name: { es: 'Interrupción y struct', en: 'Interrupt and struct' },
+    board: 'uno',
+    source: `struct Counter {
+  int total;
+  unsigned long last;  // when the last press came
+};
+
+volatile struct Counter presses = {0, 0};
+
+void onPress() {
+  if (millis() - presses.last < 20) return;  // still bouncing
+  presses.total++;
+  presses.last = millis();
+}
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(2, INPUT_PULLUP);
+  pinMode(13, OUTPUT);
+  attachInterrupt(digitalPinToInterrupt(2), onPress, FALLING);
+}
+
+void loop() {
+  digitalWrite(13, !digitalRead(13));
+  Serial.println(presses.total);
+  delay(1000);  // hold the button: it counts even during the delay
+}`,
+  },
+  {
     id: 'c',
     name: { es: 'C puro: bits de un número', en: 'Plain C: bits of a number' },
     source: `#include <stdio.h>
