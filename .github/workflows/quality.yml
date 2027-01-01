@@ -1,0 +1,139 @@
+# Checks every change, and numbers the versions. CONTRIBUTING.md explains the rules.
+name: Quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  schedule:
+    # Problems in packages are also discovered when nobody changes the code.
+    - cron: '17 11 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  rules:
+    name: Commits and versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Commit messages and changelog
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: .github/scripts/rules.sh commits "$BASE" "$HEAD"
+      - name: Title of the pull request
+        if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          LIMIT: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && 'no-limit' || '' }}
+        run: .github/scripts/rules.sh title "$TITLE" "$LIMIT"
+      - name: Versions
+        run: .github/scripts/rules.sh versions
+  secrets:
+    name: Passwords and keys
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Look for secrets in the whole history
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/gitleaks.tgz" "https://github.com/gitleaks/gitleaks/releases/download/v$VERSION/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "$SHA256  $RUNNER_TEMP/gitleaks.tgz" | sha256sum -c
+          tar xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git . --redact --no-banner
+  packages:
+    name: Packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Look for packages with known vulnerabilities
+        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
+        with:
+          scan-args: |-
+            --recursive
+            --allow-no-lockfiles
+            ./
+  code:
+    name: Code (${{ matrix.language }})
+    # GitHub only offers this analysis for free in public repositories.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, python, actions]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}
+  gate:
+    # The only name that the protection of main has to know from this file.
+    name: Quality gate
+    if: always()
+    needs: [rules, secrets, packages, code]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          case " $RESULTS " in *' failure '* | *' cancelled '*) exit 1 ;; esac
+  release:
+    name: Publish new versions
+    needs: gate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Tag each version of CHANGELOG.md that has no tag yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(.github/scripts/rules.sh list | tail -1 | cut -d' ' -f1)
+          .github/scripts/rules.sh list | while read -r version commit; do
+            if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then continue; fi
+            if [ -z "$commit" ] && [ "$version" != "$latest" ]; then continue; fi
+            commit=$(git rev-parse "${commit:-$GITHUB_SHA}")
+            .github/scripts/rules.sh notes "$version" > "$RUNNER_TEMP/notes.md"
+            is_latest=false
+            if [ "$version" = "$latest" ]; then is_latest=true; fi
+            gh release create "v$version" --target "$commit" --title "v$version" --notes-file "$RUNNER_TEMP/notes.md" --latest=$is_latest ||
+              echo "::warning::GitHub did not accept v$version at $commit."
+          done
