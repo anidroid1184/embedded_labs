@@ -234,3 +234,39 @@ test('an arcade round is scored and its record is kept', async ({ page }) => {
   await page.reload()
   await expect(page.getByText('Your record: 3')).toBeVisible()
 })
+
+test('an experiment answers to the student', async ({ page }) => {
+  await page.goto('/lab?tab=experiments')
+  const experiment = page.getByTestId('explore').first()
+  await expect(experiment).toBeVisible()
+  const before = await experiment.innerHTML()
+  await experiment.locator('button, input').first().press('ArrowRight')
+  await experiment.locator('button, input').first().press('Enter')
+  await expect.poll(() => experiment.innerHTML()).not.toBe(before)
+})
+
+test('a solved exercise comes back to be reviewed', async ({ page }) => {
+  await page.goto('/review')
+  await expect(page.getByTestId('review-start')).toHaveCount(0)
+  await finishFirstLesson(page)
+  await page.goto('/review')
+  // Nothing is due on the same day, but it can be practiced. The challenge took more tries, so it goes first
+  await page.getByTestId('review-start').click()
+  await expect(page.getByTestId('review-position')).toHaveText('Exercise 1 of 2')
+  await expect(page.getByTestId('review-next')).toBeDisabled()
+  await page.getByTestId('bit-2').click()
+  await page.getByTestId('bit-0').click()
+  await page.getByTestId('btn-check').click()
+  await page.getByTestId('review-next').click()
+  await page.getByTestId('choice-2').click()
+  await page.getByTestId('review-next').click()
+  await expect(page.getByTestId('review-done')).toBeVisible()
+  await expect(page.getByText('2 of 2 right the first time.')).toBeVisible()
+})
+
+test('the glossary finds a word and leads to its lesson', async ({ page }) => {
+  await page.goto('/glossary')
+  await page.getByTestId('glossary-search').fill('watchdog')
+  await page.getByRole('link', { name: 'Open the lesson: Watchdog' }).click()
+  await expect(page).toHaveURL('/lessons/timeouts-and-watchdog')
+})

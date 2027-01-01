@@ -52,6 +52,9 @@ Alembic owns the tables: after changing a model, run
 | `features/game` | XP, levels, missions, badges, mascot. No storage of its own |
 | `features/arcade` | The one-minute games. `questions.ts` makes the questions |
 | `features/lab` | The simulators on screen, used by the `/lab` page and by the lessons |
+| `features/explore` | The animated experiments. `catalog.ts` lists them, `models.ts` has their calculations and `widgets/` draws them |
+| `features/review` | Which solved exercises come back, and when |
+| `features/glossary` | The glossary page, and the words of each lesson |
 | `features/board` | The 3D boards. `boards.ts` has their parts and pins in millimeters, `scene.ts` draws them |
 | `features/student` | Profile, and where the data is saved |
 | `shared` | Bit engine, `asm`, `minic`, languages, sound, API client |
@@ -76,6 +79,14 @@ starting code must not, and a debugging step must have exactly one repair that w
 
 To add a board, describe it in `boards.ts` and add its rules to `BOARD_RULES` in `shared/minic/machine.ts`.
 
+## Experiments
+
+An experiment is a small drawing the student can change: a slider, a button, a goal to reach. They are
+loaded only when one is shown. To add one, put its id and title in `catalog.ts`, its component in
+`widgets/`, and name it in the `experiment` field of a step. Their texts sit beside the drawing, in
+both languages, because they make no sense apart from it. They stop moving on their own when the
+system asks for reduced motion.
+
 ## Student data
 
 Only facts are stored: the completed steps, with their first date and best number of attempts, and
@@ -96,6 +107,9 @@ In the web app every screen uses one interface, `StudentRepository`
 
 - `browserRepository` saves in `localStorage`. It is what GitHub Pages uses.
 - `apiRepository` saves in the API. The first time, it uploads what was in the browser.
+
+The review dates (`features/review/review.ts`) are the exception: they are kept only in the browser,
+because losing them costs nothing. They move each exercise away after every right answer.
 
 ## Adding sign-in
 

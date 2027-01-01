@@ -1,3 +1,4 @@
+import { clearReviews } from '@/features/review/review'
 import { ApiError, requestJson } from '@/shared/api'
 import { clearBrowserData, readBrowserData } from './browserRepository'
 import { emptyStudent, parseProfile } from './data'
@@ -86,6 +87,7 @@ export const apiRepository: StudentRepository = {
   async remove() {
     if (localStorage.getItem(STUDENT_ID_KEY)) await request('DELETE', '/students/me')
     localStorage.removeItem(STUDENT_ID_KEY)
+    clearReviews()
     clearBrowserData()
   },
 }

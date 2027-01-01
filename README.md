@@ -17,13 +17,16 @@ Masks, shifts and registers are usually taught with static tables, and they are 
 - **A path of 24 units and 124 short lessons** in seven stages, from "what is a bit" to embedded Linux and a finished thermostat
 - **An ARM assembly simulator**: step forwards and backwards, and watch registers, flags, memory, the stack and eight LEDs
 - **A C and Arduino simulator with a debugger**: breakpoints, variables, serial output, buttons and knobs
+- **43 animated experiments**: move a slider and watch a signal, a stack, a bus, a motor or a scheduler respond
 - **Debugging exercises**: a program fails, you step through it, find the faulty line and choose the repair, which is really run
 - **3D boards**: turn an Arduino UNO, an ESP32 or a Raspberry Pi Pico, ask what each part does and watch your program light its pins
 - **Watch bits transform** step by step: AND, OR, XOR, NOT, masks and shifts
 - **Practice in every lesson**: flip real bits, write code, answer, match pairs and put lines in order
 - **It plays like a game**: Nibble the chip keeps you company, and there are levels, daily missions, badges, a streak and a bug to defeat at the end of each unit
+- **Review**: solved exercises come back days later, sooner if they were hard
+- **Glossary**: 127 words in plain language, each linked to its lesson
 - **Arcade**: one-minute rounds to get fast at binary, hexadecimal and operators
-- **A library of chosen links** in every unit: official documentation, free books, courses and tools
+- **A deeper explanation in every lesson**, with its sources, and a library of chosen links you can filter by language and type. The links are checked every week
 - **Spanish and English**, with a language toggle that is remembered
 - **Your profile and progress**: in the browser on the published demo, in Postgres when you run the full stack. A backup moves them to another device
 
@@ -34,6 +37,14 @@ Masks, shifts and registers are usually taught with static tables, and they are 
 **Run ARM assembly one instruction at a time**
 
 ![The assembly simulator with its registers, flags and LEDs](docs/assembly.jpg)
+
+**Move things and see what happens**
+
+![An animated experiment in a lesson](docs/experiment.jpg)
+
+**Look up a word**
+
+![The glossary, with a search box and links to the lessons](docs/glossary.jpg)
 
 **Find the bug**
 
@@ -101,6 +112,9 @@ apps/frontend/src/
 │   ├── game/            # XP, levels, missions, badges, mascot
 │   ├── arcade/          # one-minute games
 │   ├── lab/             # the simulators on screen: editor, debugger, registers
+│   ├── explore/         # the animated experiments
+│   ├── review/          # exercises that come back
+│   ├── glossary/        # the words of the course
 │   ├── board/           # the 3D boards (three.js)
 │   └── student/         # profile, and where the data is saved
 ├── shared/              # bit engine, ARM simulator, C interpreter, languages, sound
@@ -111,9 +125,9 @@ The published demo is the static frontend with the lessons bundled, so it needs 
 
 ## Status
 
-v0.5, in progress. The path is complete and playable. The lessons have not been reviewed by an embedded engineer yet: if you find a mistake, please open an issue.
+v0.6, in progress. The path is complete and playable. The lessons have not been reviewed by an embedded engineer yet: if you find a mistake, please open an issue.
 
-The simulators are for learning, not exact copies of a chip. The assembly one covers the common ARM Cortex-M instructions. The C one covers the language without `struct`, and the basic Arduino functions. Both explain in words what went wrong and on which line.
+The simulators are for learning, not exact copies of a chip. The assembly one covers the common ARM Cortex-M instructions. The C one covers most of the language, with `struct` and interrupts but without `union`, bit fields or function pointers, and the basic Arduino functions. Both explain in words what went wrong and on which line.
 
 ## Install and run
 
@@ -165,6 +179,8 @@ cd apps/frontend && pnpm install && pnpm dev
 ```bash
 make test            # API and web
 make check-content   # every lesson, in both languages
+
+cd apps/frontend && pnpm check:links   # opens every link
 ```
 
 End-to-end tests, in a real browser:
@@ -210,7 +226,7 @@ If you ever push a real secret by mistake: rotate it immediately and scrub git h
 - [ ] **Progress tracking per student**, across devices and learning projects
 - [ ] Review of the lessons by someone with embedded experience
 - [ ] More lessons and more arcade games
-- [ ] `struct` and interrupts in the C simulator, and more boards
+- [ ] More boards, and a wiring view for the circuits
 
 Not planned yet: a Docker sandbox for kernel code, and WASM.
 

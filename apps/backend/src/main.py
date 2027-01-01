@@ -26,7 +26,7 @@ async def lifespan(_app: FastAPI):
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Embedded Labs API", version="0.5.0", lifespan=lifespan)
+    app = FastAPI(title="Embedded Labs API", version="0.6.0", lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[get_settings().cors_origin],

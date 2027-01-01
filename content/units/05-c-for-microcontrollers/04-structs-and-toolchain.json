@@ -35,8 +35,8 @@
       },
       "sources": [
         {
-          "title": "The Lost Art of Structure Packing",
-          "url": "https://www.catb.org/esr/structure-packing/",
+          "title": "Alignment and Packing (Algorithmica)",
+          "url": "https://en.algorithmica.org/hpc/cpu-cache/alignment/",
           "lang": "en"
         },
         {

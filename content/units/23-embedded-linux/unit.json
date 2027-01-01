@@ -40,7 +40,7 @@
     },
     {
       "title": "Yocto Project: Overview",
-      "url": "https://docs.yoctoproject.org/overview-manual/intro.html",
+      "url": "https://docs.yoctoproject.org/overview-manual/yp-intro.html",
       "kind": "doc",
       "lang": "en",
       "note": {

@@ -33,11 +33,12 @@
 - **Heading / UI Font:** IBM Plex Sans
 - **Mono / bits Font:** JetBrains Mono
 - **Mood:** developer, terminal, precise, educational-technical
-- **Google Fonts:** [IBM Plex Sans + JetBrains Mono](https://fonts.google.com/share?selection.family=IBM+Plex+Sans:wght@400;500;600;700|JetBrains+Mono:wght@400;500;600;700)
+- **Fonts:** IBM Plex Sans and JetBrains Mono, bundled with the app (`@fontsource-variable`), with no request to other servers
 
 **CSS Import:**
 ```css
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource-variable/jetbrains-mono';
 ```
 
 ### Spacing Variables

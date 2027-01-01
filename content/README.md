@@ -6,7 +6,9 @@ Lessons live here as data, apart from the code. The web app and the API both rea
 content/
 ├── schema/                     # what a unit and a lesson must contain
 │   ├── unit.schema.json
-│   └── lesson.schema.json
+│   ├── lesson.schema.json
+│   └── glossary.schema.json
+├── glossary.json               # the words of the course, each with the lesson that teaches it
 └── units/
     └── 03-changing-bits/       # the number sets the order of the unit
         ├── unit.json           # stage, title, summary, boss and links
@@ -45,7 +47,14 @@ Set `"status": "draft"` to keep a lesson out of the learning path.
 `quiz`, `challenge`, `match`, `order`, `asm`, `code`, `debug` and `board` have a right answer: they give
 extra XP on the first try, and they are the only ones allowed in a unit test. There, each one takes a point of health from the unit's `boss`.
 
-Any step can also carry `tip`, `code`, `table` and `register`.
+Any step can also carry:
+
+| Field | Shows |
+|---|---|
+| `tip`, `code`, `table`, `register` | A tip, a snippet, a table or the fields of a register |
+| `experiment` | One of the animated experiments, by its id. The list is in `apps/frontend/src/features/explore/catalog.ts` |
+| `more` | A longer explanation, closed until the student opens it |
+| `sources` | Where that explanation can be checked: `title`, `url` and `lang` |
 
 ## Programs
 
@@ -60,6 +69,10 @@ Any step can also carry `tip`, `code`, `table` and `register`.
 
 Consecutive units with the same `stage` are shown together. Each unit has at least three `links`:
 say the language of the page in `lang`, and in `note`, why it is worth a visit.
+
+`pnpm check:links` in `apps/frontend` opens every link and prints the title of each page. GitHub runs it
+each week (`.github/workflows/links.yml`) and fails if a page no longer exists. Some sites refuse
+robots: those are listed to be opened by hand.
 
 ## Do not change after publishing
 

@@ -127,7 +127,7 @@ export function Pid() {
 export function Hysteresis() {
   const say = useSay()
   const [gap, setGap] = useState(0)
-  const day = useMemo(warmDay, [])
+  const day = useMemo(() => warmDay(), [])
   const { states, clicks } = thermostat(day, 26, 26 - gap)
   const y = (value: number) => 110 - (value - 19) * 8.6
   return (

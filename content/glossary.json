@@ -1,0 +1,1529 @@
+{
+  "$schema": "./schema/glossary.schema.json",
+  "terms": [
+    {
+      "id": "adc",
+      "term": {
+        "es": "ADC",
+        "en": "ADC"
+      },
+      "lesson": "adc",
+      "meaning": {
+        "es": "Circuito que convierte un voltaje en un número.",
+        "en": "Circuit that turns a voltage into a number."
+      }
+    },
+    {
+      "id": "address",
+      "term": {
+        "es": "Dirección",
+        "en": "Address"
+      },
+      "lesson": "registers-and-memory",
+      "meaning": {
+        "es": "Número que identifica un lugar de la memoria.",
+        "en": "Number that identifies a place in memory."
+      }
+    },
+    {
+      "id": "alignment",
+      "term": {
+        "es": "Alineación",
+        "en": "Alignment"
+      },
+      "lesson": "structs-and-toolchain",
+      "meaning": {
+        "es": "Regla que pide guardar cada dato en una dirección múltiplo de su tamaño.",
+        "en": "Rule that asks for each value to sit at an address that is a multiple of its size."
+      }
+    },
+    {
+      "id": "ack",
+      "term": {
+        "es": "ACK",
+        "en": "ACK"
+      },
+      "lesson": "i2c",
+      "meaning": {
+        "es": "Señal con la que el receptor confirma que recibió.",
+        "en": "Signal the receiver uses to confirm it got the data."
+      }
+    },
+    {
+      "id": "aliasing",
+      "term": {
+        "es": "Aliasing",
+        "en": "Aliasing"
+      },
+      "lesson": "adc",
+      "meaning": {
+        "es": "Onda falsa que aparece cuando mides una señal demasiado despacio.",
+        "en": "False wave that shows up when you sample a signal too slowly."
+      }
+    },
+    {
+      "id": "alu",
+      "term": {
+        "es": "ALU",
+        "en": "ALU"
+      },
+      "lesson": "first-instructions",
+      "meaning": {
+        "es": "Parte del procesador que suma, resta y hace operaciones de bits.",
+        "en": "Part of the processor that adds, subtracts and does bit operations."
+      }
+    },
+    {
+      "id": "assembler",
+      "term": {
+        "es": "Ensamblador",
+        "en": "Assembly"
+      },
+      "lesson": "first-instructions",
+      "meaning": {
+        "es": "Lenguaje en el que cada línea es una instrucción del procesador.",
+        "en": "Language in which each line is one processor instruction."
+      }
+    },
+    {
+      "id": "atomic",
+      "term": {
+        "es": "Atómico",
+        "en": "Atomic"
+      },
+      "lesson": "volatile",
+      "meaning": {
+        "es": "Operación que ocurre entera o no ocurre: nadie ve un estado a medias.",
+        "en": "Operation that happens whole or not at all: nobody sees a half-done state."
+      }
+    },
+    {
+      "id": "baud",
+      "term": {
+        "es": "Baudios",
+        "en": "Baud rate"
+      },
+      "lesson": "uart",
+      "meaning": {
+        "es": "Cantidad de símbolos por segundo en una línea serie.",
+        "en": "Number of symbols per second on a serial line."
+      }
+    },
+    {
+      "id": "bit",
+      "term": {
+        "es": "Bit",
+        "en": "Bit"
+      },
+      "lesson": "bits-and-bytes",
+      "meaning": {
+        "es": "La unidad más pequeña de información: 0 o 1.",
+        "en": "The smallest unit of information: 0 or 1."
+      }
+    },
+    {
+      "id": "ble",
+      "term": {
+        "es": "BLE",
+        "en": "BLE"
+      },
+      "lesson": "bluetooth-low-energy",
+      "meaning": {
+        "es": "Bluetooth de bajo consumo, hecho para enviar pocos datos cada tanto.",
+        "en": "Low energy Bluetooth, made to send a little data now and then."
+      }
+    },
+    {
+      "id": "bom",
+      "term": {
+        "es": "BOM",
+        "en": "BOM"
+      },
+      "lesson": "making-thousands",
+      "meaning": {
+        "es": "Lista de todos los componentes de una placa, con su cantidad y referencia.",
+        "en": "List of every part on a board, with quantities and part numbers."
+      }
+    },
+    {
+      "id": "bootloader",
+      "term": {
+        "es": "Bootloader",
+        "en": "Bootloader"
+      },
+      "lesson": "before-main",
+      "meaning": {
+        "es": "Programa pequeño que corre primero y decide qué firmware arrancar.",
+        "en": "Small program that runs first and decides which firmware to start."
+      }
+    },
+    {
+      "id": "breakpoint",
+      "term": {
+        "es": "Punto de parada",
+        "en": "Breakpoint"
+      },
+      "lesson": "debugging-tools",
+      "meaning": {
+        "es": "Lugar donde el depurador detiene el programa.",
+        "en": "Place where the debugger stops the program."
+      }
+    },
+    {
+      "id": "broker",
+      "term": {
+        "es": "Broker",
+        "en": "Broker"
+      },
+      "lesson": "mqtt",
+      "meaning": {
+        "es": "Servidor de MQTT que recibe cada mensaje y lo reparte a quien se suscribió.",
+        "en": "MQTT server that receives each message and hands it to whoever subscribed."
+      }
+    },
+    {
+      "id": "brownout",
+      "term": {
+        "es": "Brown-out",
+        "en": "Brown-out"
+      },
+      "lesson": "layout",
+      "meaning": {
+        "es": "Caída del voltaje que puede hacer fallar o reiniciar el chip.",
+        "en": "Drop in voltage that can make the chip fail or reset."
+      }
+    },
+    {
+      "id": "buffer",
+      "term": {
+        "es": "Búfer",
+        "en": "Buffer"
+      },
+      "lesson": "ring-buffers",
+      "meaning": {
+        "es": "Memoria donde los datos esperan hasta que alguien los usa.",
+        "en": "Memory where data waits until someone uses it."
+      }
+    },
+    {
+      "id": "bus",
+      "term": {
+        "es": "Bus",
+        "en": "Bus"
+      },
+      "lesson": "spi",
+      "meaning": {
+        "es": "Grupo de líneas que comparten varios aparatos para comunicarse.",
+        "en": "Group of lines that several devices share to communicate."
+      }
+    },
+    {
+      "id": "byte",
+      "term": {
+        "es": "Byte",
+        "en": "Byte"
+      },
+      "lesson": "bits-and-bytes",
+      "meaning": {
+        "es": "Grupo de 8 bits. Guarda valores de 0 a 255.",
+        "en": "Group of 8 bits. It holds values from 0 to 255."
+      }
+    },
+    {
+      "id": "bss",
+      "term": {
+        "es": ".bss",
+        "en": ".bss"
+      },
+      "lesson": "memory-map-file",
+      "meaning": {
+        "es": "Zona de la RAM con las variables que empiezan en cero.",
+        "en": "Area of RAM with the variables that start at zero."
+      }
+    },
+    {
+      "id": "capacitor",
+      "term": {
+        "es": "Condensador",
+        "en": "Capacitor"
+      },
+      "lesson": "layout",
+      "meaning": {
+        "es": "Componente que guarda carga y suaviza cambios de voltaje.",
+        "en": "Part that stores charge and smooths changes in voltage."
+      }
+    },
+    {
+      "id": "checksum",
+      "term": {
+        "es": "Suma de comprobación",
+        "en": "Checksum"
+      },
+      "lesson": "checksums",
+      "meaning": {
+        "es": "Número calculado con los datos para notar si alguno cambió.",
+        "en": "Number computed from the data to notice if any of it changed."
+      }
+    },
+    {
+      "id": "clock",
+      "term": {
+        "es": "Reloj",
+        "en": "Clock"
+      },
+      "lesson": "clock-tree",
+      "meaning": {
+        "es": "Señal que marca el ritmo de todo el chip.",
+        "en": "Signal that sets the pace of the whole chip."
+      }
+    },
+    {
+      "id": "compiler",
+      "term": {
+        "es": "Compilador",
+        "en": "Compiler"
+      },
+      "lesson": "structs-and-toolchain",
+      "meaning": {
+        "es": "Programa que traduce tu código C a instrucciones del procesador.",
+        "en": "Program that translates your C code into processor instructions."
+      }
+    },
+    {
+      "id": "context-switch",
+      "term": {
+        "es": "Cambio de contexto",
+        "en": "Context switch"
+      },
+      "lesson": "tasks-and-scheduler",
+      "meaning": {
+        "es": "Guardar los registros de una tarea y cargar los de otra.",
+        "en": "Saving the registers of one task and loading those of another."
+      }
+    },
+    {
+      "id": "crc",
+      "term": {
+        "es": "CRC",
+        "en": "CRC"
+      },
+      "lesson": "checksums",
+      "meaning": {
+        "es": "Comprobación que detecta casi cualquier error de transmisión.",
+        "en": "Check that detects almost any transmission error."
+      }
+    },
+    {
+      "id": "critical-section",
+      "term": {
+        "es": "Sección crítica",
+        "en": "Critical section"
+      },
+      "lesson": "races-and-mutexes",
+      "meaning": {
+        "es": "Trozo de código que no se puede interrumpir mientras toca datos compartidos.",
+        "en": "Piece of code that must not be interrupted while it touches shared data."
+      }
+    },
+    {
+      "id": "cross-compiler",
+      "term": {
+        "es": "Compilador cruzado",
+        "en": "Cross compiler"
+      },
+      "lesson": "build-systems",
+      "meaning": {
+        "es": "Compilador que corre en tu PC y crea programas para otro procesador.",
+        "en": "Compiler that runs on your PC and builds programs for another processor."
+      }
+    },
+    {
+      "id": "current",
+      "term": {
+        "es": "Corriente",
+        "en": "Current"
+      },
+      "lesson": "voltage-current-resistance",
+      "meaning": {
+        "es": "Cantidad de carga que pasa por segundo. Se mide en amperios.",
+        "en": "Amount of charge that flows per second. Measured in amperes."
+      }
+    },
+    {
+      "id": "datasheet",
+      "term": {
+        "es": "Hoja de datos",
+        "en": "Datasheet"
+      },
+      "lesson": "transistors-and-levels",
+      "meaning": {
+        "es": "Documento del fabricante con los límites y el comportamiento de un componente.",
+        "en": "Document from the maker with the limits and behavior of a part."
+      }
+    },
+    {
+      "id": "dead-time",
+      "term": {
+        "es": "Tiempo muerto",
+        "en": "Dead time"
+      },
+      "lesson": "dc-motors",
+      "meaning": {
+        "es": "Pausa entre apagar un transistor del puente y encender el otro.",
+        "en": "Pause between turning off one transistor of the bridge and turning on the other."
+      }
+    },
+    {
+      "id": "deadlock",
+      "term": {
+        "es": "Interbloqueo",
+        "en": "Deadlock"
+      },
+      "lesson": "races-and-mutexes",
+      "meaning": {
+        "es": "Dos tareas que se esperan la una a la otra para siempre.",
+        "en": "Two tasks waiting for each other forever."
+      }
+    },
+    {
+      "id": "debounce",
+      "term": {
+        "es": "Antirrebote",
+        "en": "Debounce"
+      },
+      "lesson": "debounce",
+      "meaning": {
+        "es": "Filtro que convierte los rebotes de un botón en una sola pulsación.",
+        "en": "Filter that turns the bounces of a button into a single press."
+      }
+    },
+    {
+      "id": "decoupling",
+      "term": {
+        "es": "Desacoplo",
+        "en": "Decoupling"
+      },
+      "lesson": "layout",
+      "meaning": {
+        "es": "Condensador junto al chip que entrega los golpes de corriente.",
+        "en": "Capacitor next to the chip that delivers bursts of current."
+      }
+    },
+    {
+      "id": "device-tree",
+      "term": {
+        "es": "Device tree",
+        "en": "Device tree"
+      },
+      "lesson": "boot-chain",
+      "meaning": {
+        "es": "Archivo que le dice a Linux qué hardware hay y en qué direcciones.",
+        "en": "File that tells Linux what hardware there is and at which addresses."
+      }
+    },
+    {
+      "id": "diode",
+      "term": {
+        "es": "Diodo",
+        "en": "Diode"
+      },
+      "lesson": "transistors-and-levels",
+      "meaning": {
+        "es": "Componente que deja pasar la corriente en un solo sentido.",
+        "en": "Part that lets current through in one direction only."
+      }
+    },
+    {
+      "id": "dma",
+      "term": {
+        "es": "DMA",
+        "en": "DMA"
+      },
+      "lesson": "dma",
+      "meaning": {
+        "es": "Hardware que copia datos entre memoria y periféricos sin el procesador.",
+        "en": "Hardware that copies data between memory and peripherals without the processor."
+      }
+    },
+    {
+      "id": "driver",
+      "term": {
+        "es": "Driver",
+        "en": "Driver"
+      },
+      "lesson": "write-a-driver",
+      "meaning": {
+        "es": "Código que esconde los detalles de un aparato detrás de pocas funciones.",
+        "en": "Code that hides the details of a device behind a few functions."
+      }
+    },
+    {
+      "id": "duty-cycle",
+      "term": {
+        "es": "Ciclo de trabajo",
+        "en": "Duty cycle"
+      },
+      "lesson": "pwm",
+      "meaning": {
+        "es": "Parte del tiempo que una señal PWM está encendida.",
+        "en": "Share of the time a PWM signal is on."
+      }
+    },
+    {
+      "id": "eeprom",
+      "term": {
+        "es": "EEPROM",
+        "en": "EEPROM"
+      },
+      "lesson": "saving-settings",
+      "meaning": {
+        "es": "Memoria que se escribe byte a byte y no se borra sin energía.",
+        "en": "Memory written byte by byte that keeps its data without power."
+      }
+    },
+    {
+      "id": "elf",
+      "term": {
+        "es": "ELF",
+        "en": "ELF"
+      },
+      "lesson": "hard-faults",
+      "meaning": {
+        "es": "Archivo del programa con los nombres y las líneas para depurar.",
+        "en": "Program file with the names and lines needed to debug."
+      }
+    },
+    {
+      "id": "emc",
+      "term": {
+        "es": "EMC",
+        "en": "EMC"
+      },
+      "lesson": "making-thousands",
+      "meaning": {
+        "es": "Que un aparato no moleste a otros con ruido eléctrico ni se deje molestar.",
+        "en": "A device not disturbing others with electrical noise, nor being disturbed."
+      }
+    },
+    {
+      "id": "encoder",
+      "term": {
+        "es": "Encoder",
+        "en": "Encoder"
+      },
+      "lesson": "closed-loop",
+      "meaning": {
+        "es": "Sensor que cuenta cuánto ha girado un eje.",
+        "en": "Sensor that counts how far a shaft has turned."
+      }
+    },
+    {
+      "id": "endianness",
+      "term": {
+        "es": "Endianness",
+        "en": "Endianness"
+      },
+      "lesson": "endianness",
+      "meaning": {
+        "es": "Orden en que se guardan los bytes de un número grande.",
+        "en": "Order in which the bytes of a large number are stored."
+      }
+    },
+    {
+      "id": "enum",
+      "term": {
+        "es": "enum",
+        "en": "enum"
+      },
+      "lesson": "state-machines",
+      "meaning": {
+        "es": "Lista de nombres para valores enteros, como los estados de una máquina.",
+        "en": "List of names for integer values, such as the states of a machine."
+      }
+    },
+    {
+      "id": "falling-edge",
+      "term": {
+        "es": "Flanco de bajada",
+        "en": "Falling edge"
+      },
+      "lesson": "interrupts",
+      "meaning": {
+        "es": "El momento en que una señal pasa de 1 a 0.",
+        "en": "The moment a signal goes from 1 to 0."
+      }
+    },
+    {
+      "id": "firmware",
+      "term": {
+        "es": "Firmware",
+        "en": "Firmware"
+      },
+      "lesson": "meet-the-board",
+      "meaning": {
+        "es": "Programa que vive dentro de un aparato y lo controla.",
+        "en": "Program that lives inside a device and controls it."
+      }
+    },
+    {
+      "id": "flag",
+      "term": {
+        "es": "Bandera",
+        "en": "Flag"
+      },
+      "lesson": "flags-and-branches",
+      "meaning": {
+        "es": "Bit que avisa que algo ocurrió.",
+        "en": "Bit that says something happened."
+      }
+    },
+    {
+      "id": "flash",
+      "term": {
+        "es": "Flash",
+        "en": "Flash"
+      },
+      "lesson": "flash-ram-stack",
+      "meaning": {
+        "es": "Memoria que conserva el programa sin energía. Se borra por páginas.",
+        "en": "Memory that keeps the program without power. It is erased in pages."
+      }
+    },
+    {
+      "id": "floating",
+      "term": {
+        "es": "Pin al aire",
+        "en": "Floating pin"
+      },
+      "lesson": "digital-input",
+      "meaning": {
+        "es": "Entrada que no está unida a nada y lee ruido.",
+        "en": "Input tied to nothing, which reads noise."
+      }
+    },
+    {
+      "id": "fixed-point",
+      "term": {
+        "es": "Coma fija",
+        "en": "Fixed point"
+      },
+      "lesson": "read-a-sensor",
+      "meaning": {
+        "es": "Decimales guardados como enteros: 23.5 se guarda como 235.",
+        "en": "Decimals stored as integers: 23.5 is stored as 235."
+      }
+    },
+    {
+      "id": "gatt",
+      "term": {
+        "es": "GATT",
+        "en": "GATT"
+      },
+      "lesson": "bluetooth-low-energy",
+      "meaning": {
+        "es": "Forma en que BLE organiza los datos en servicios y características.",
+        "en": "The way BLE organizes data into services and characteristics."
+      }
+    },
+    {
+      "id": "gnd",
+      "term": {
+        "es": "GND",
+        "en": "GND"
+      },
+      "lesson": "voltage-current-resistance",
+      "meaning": {
+        "es": "La referencia de 0 V de un circuito. Todos la comparten.",
+        "en": "The 0 V reference of a circuit. Everyone shares it."
+      }
+    },
+    {
+      "id": "gpio",
+      "term": {
+        "es": "GPIO",
+        "en": "GPIO"
+      },
+      "lesson": "digital-output",
+      "meaning": {
+        "es": "Pin que el programa puede usar como entrada o salida.",
+        "en": "Pin the program can use as input or output."
+      }
+    },
+    {
+      "id": "h-bridge",
+      "term": {
+        "es": "Puente H",
+        "en": "H bridge"
+      },
+      "lesson": "dc-motors",
+      "meaning": {
+        "es": "Cuatro interruptores que permiten girar un motor en los dos sentidos.",
+        "en": "Four switches that let a motor turn both ways."
+      }
+    },
+    {
+      "id": "hal",
+      "term": {
+        "es": "HAL",
+        "en": "HAL"
+      },
+      "lesson": "write-a-driver",
+      "meaning": {
+        "es": "Capa de funciones que esconde el chip concreto que usas.",
+        "en": "Layer of functions that hides the exact chip you use."
+      }
+    },
+    {
+      "id": "hard-fault",
+      "term": {
+        "es": "HardFault",
+        "en": "HardFault"
+      },
+      "lesson": "hard-faults",
+      "meaning": {
+        "es": "Excepción de un Cortex-M cuando el programa hace algo imposible.",
+        "en": "Exception of a Cortex-M when the program does something impossible."
+      }
+    },
+    {
+      "id": "hash",
+      "term": {
+        "es": "Hash",
+        "en": "Hash"
+      },
+      "lesson": "crypto-toolbox",
+      "meaning": {
+        "es": "Huella de tamaño fijo de unos datos. Cambia por completo con un solo bit.",
+        "en": "Fixed-size fingerprint of some data. It changes completely with a single bit."
+      }
+    },
+    {
+      "id": "heap",
+      "term": {
+        "es": "Heap",
+        "en": "Heap"
+      },
+      "lesson": "flash-ram-stack",
+      "meaning": {
+        "es": "Zona de la RAM que se reparte con malloc mientras el programa corre.",
+        "en": "Area of RAM handed out with malloc while the program runs."
+      }
+    },
+    {
+      "id": "hexadecimal",
+      "term": {
+        "es": "Hexadecimal",
+        "en": "Hexadecimal"
+      },
+      "lesson": "number-bases",
+      "meaning": {
+        "es": "Números en base 16. Cada dígito son 4 bits.",
+        "en": "Numbers in base 16. Each digit is 4 bits."
+      }
+    },
+    {
+      "id": "hysteresis",
+      "term": {
+        "es": "Histéresis",
+        "en": "Hysteresis"
+      },
+      "lesson": "hysteresis",
+      "meaning": {
+        "es": "Usar un límite para encender y otro para apagar.",
+        "en": "Using one limit to turn on and another to turn off."
+      }
+    },
+    {
+      "id": "i2c",
+      "term": {
+        "es": "I2C",
+        "en": "I2C"
+      },
+      "lesson": "i2c",
+      "meaning": {
+        "es": "Bus de dos líneas donde cada aparato tiene una dirección.",
+        "en": "Two-wire bus where each device has an address."
+      }
+    },
+    {
+      "id": "interrupt",
+      "term": {
+        "es": "Interrupción",
+        "en": "Interrupt"
+      },
+      "lesson": "interrupts",
+      "meaning": {
+        "es": "Aviso que hace que el procesador deje lo que hace y atienda algo.",
+        "en": "Signal that makes the processor drop what it is doing and attend to something."
+      }
+    },
+    {
+      "id": "isr",
+      "term": {
+        "es": "ISR",
+        "en": "ISR"
+      },
+      "lesson": "interrupts",
+      "meaning": {
+        "es": "La función que corre cuando llega una interrupción.",
+        "en": "The function that runs when an interrupt arrives."
+      }
+    },
+    {
+      "id": "jitter",
+      "term": {
+        "es": "Jitter",
+        "en": "Jitter"
+      },
+      "lesson": "tasks-and-scheduler",
+      "meaning": {
+        "es": "Cuánto varía el momento en que ocurre algo que debería ser regular.",
+        "en": "How much the timing of something regular varies."
+      }
+    },
+    {
+      "id": "json",
+      "term": {
+        "es": "JSON",
+        "en": "JSON"
+      },
+      "lesson": "data-on-the-wire",
+      "meaning": {
+        "es": "Formato de texto para enviar datos con nombre y valor.",
+        "en": "Text format for sending data as names and values."
+      }
+    },
+    {
+      "id": "kernel",
+      "term": {
+        "es": "Kernel",
+        "en": "Kernel"
+      },
+      "lesson": "user-space-hardware",
+      "meaning": {
+        "es": "Núcleo de un sistema operativo: reparte procesador, memoria y hardware.",
+        "en": "Core of an operating system: it shares processor, memory and hardware."
+      }
+    },
+    {
+      "id": "latency",
+      "term": {
+        "es": "Latencia",
+        "en": "Latency"
+      },
+      "lesson": "interrupts",
+      "meaning": {
+        "es": "Tiempo entre que algo ocurre y el sistema responde.",
+        "en": "Time between something happening and the system responding."
+      }
+    },
+    {
+      "id": "ldo",
+      "term": {
+        "es": "Regulador",
+        "en": "Regulator"
+      },
+      "lesson": "schematic-first",
+      "meaning": {
+        "es": "Circuito que entrega un voltaje fijo aunque cambie la entrada.",
+        "en": "Circuit that gives a fixed voltage even if the input changes."
+      }
+    },
+    {
+      "id": "linker",
+      "term": {
+        "es": "Enlazador",
+        "en": "Linker"
+      },
+      "lesson": "structs-and-toolchain",
+      "meaning": {
+        "es": "Programa que une los archivos compilados y decide su lugar en la memoria.",
+        "en": "Program that joins the compiled files and decides where they go in memory."
+      }
+    },
+    {
+      "id": "logic-level",
+      "term": {
+        "es": "Nivel lógico",
+        "en": "Logic level"
+      },
+      "lesson": "transistors-and-levels",
+      "meaning": {
+        "es": "Voltajes que un chip entiende como 0 y como 1.",
+        "en": "Voltages a chip understands as 0 and as 1."
+      }
+    },
+    {
+      "id": "lsb",
+      "term": {
+        "es": "LSB",
+        "en": "LSB"
+      },
+      "lesson": "bits-and-bytes",
+      "meaning": {
+        "es": "El bit de menos valor, el de la derecha.",
+        "en": "The bit worth the least, on the right."
+      }
+    },
+    {
+      "id": "mask",
+      "term": {
+        "es": "Máscara",
+        "en": "Mask"
+      },
+      "lesson": "hex-and-masks",
+      "meaning": {
+        "es": "Número que marca los bits que te interesan.",
+        "en": "Number that marks the bits you care about."
+      }
+    },
+    {
+      "id": "mcu",
+      "term": {
+        "es": "Microcontrolador",
+        "en": "Microcontroller"
+      },
+      "lesson": "meet-the-board",
+      "meaning": {
+        "es": "Chip con procesador, memoria y periféricos juntos.",
+        "en": "Chip with processor, memory and peripherals together."
+      }
+    },
+    {
+      "id": "misra",
+      "term": {
+        "es": "MISRA C",
+        "en": "MISRA C"
+      },
+      "lesson": "static-analysis",
+      "meaning": {
+        "es": "Reglas para escribir C más seguro, usadas en autos y equipos médicos.",
+        "en": "Rules for writing safer C, used in cars and medical equipment."
+      }
+    },
+    {
+      "id": "mosfet",
+      "term": {
+        "es": "MOSFET",
+        "en": "MOSFET"
+      },
+      "lesson": "transistors-and-levels",
+      "meaning": {
+        "es": "Transistor que se controla con voltaje y casi sin corriente.",
+        "en": "Transistor controlled by voltage with almost no current."
+      }
+    },
+    {
+      "id": "mqtt",
+      "term": {
+        "es": "MQTT",
+        "en": "MQTT"
+      },
+      "lesson": "mqtt",
+      "meaning": {
+        "es": "Protocolo ligero para publicar mensajes y suscribirse a temas.",
+        "en": "Light protocol to publish messages and subscribe to topics."
+      }
+    },
+    {
+      "id": "msb",
+      "term": {
+        "es": "MSB",
+        "en": "MSB"
+      },
+      "lesson": "bits-and-bytes",
+      "meaning": {
+        "es": "El bit de más valor, el de la izquierda.",
+        "en": "The bit worth the most, on the left."
+      }
+    },
+    {
+      "id": "mutex",
+      "term": {
+        "es": "Mutex",
+        "en": "Mutex"
+      },
+      "lesson": "races-and-mutexes",
+      "meaning": {
+        "es": "Llave que solo una tarea puede tener a la vez.",
+        "en": "Key that only one task can hold at a time."
+      }
+    },
+    {
+      "id": "nibble",
+      "term": {
+        "es": "Nibble",
+        "en": "Nibble"
+      },
+      "lesson": "bits-and-bytes",
+      "meaning": {
+        "es": "Medio byte: 4 bits, un dígito hexadecimal.",
+        "en": "Half a byte: 4 bits, one hexadecimal digit."
+      }
+    },
+    {
+      "id": "ohm",
+      "term": {
+        "es": "Ohmio",
+        "en": "Ohm"
+      },
+      "lesson": "voltage-current-resistance",
+      "meaning": {
+        "es": "Unidad de resistencia. Con 1 V deja pasar 1 A.",
+        "en": "Unit of resistance. With 1 V it lets 1 A through."
+      }
+    },
+    {
+      "id": "open-drain",
+      "term": {
+        "es": "Open-drain",
+        "en": "Open-drain"
+      },
+      "lesson": "i2c",
+      "meaning": {
+        "es": "Salida que solo puede bajar la línea. Para subirla hace falta una resistencia.",
+        "en": "Output that can only pull the line low. A resistor is needed to bring it up."
+      }
+    },
+    {
+      "id": "ota",
+      "term": {
+        "es": "OTA",
+        "en": "OTA"
+      },
+      "lesson": "ota-and-secure-boot",
+      "meaning": {
+        "es": "Actualizar el firmware por la red, sin cables.",
+        "en": "Updating the firmware over the network, with no cables."
+      }
+    },
+    {
+      "id": "overflow",
+      "term": {
+        "es": "Desbordamiento",
+        "en": "Overflow"
+      },
+      "lesson": "signed-numbers",
+      "meaning": {
+        "es": "Cuando un resultado no cabe en su tipo y da la vuelta.",
+        "en": "When a result does not fit its type and wraps around."
+      }
+    },
+    {
+      "id": "pcb",
+      "term": {
+        "es": "PCB",
+        "en": "PCB"
+      },
+      "lesson": "layout",
+      "meaning": {
+        "es": "Placa con pistas de cobre que unen los componentes.",
+        "en": "Board with copper tracks that join the parts."
+      }
+    },
+    {
+      "id": "peripheral",
+      "term": {
+        "es": "Periférico",
+        "en": "Peripheral"
+      },
+      "lesson": "registers-and-memory",
+      "meaning": {
+        "es": "Circuito dentro del chip con una tarea, como un timer o un UART.",
+        "en": "Circuit inside the chip with one job, such as a timer or a UART."
+      }
+    },
+    {
+      "id": "pid",
+      "term": {
+        "es": "PID",
+        "en": "PID"
+      },
+      "lesson": "pid",
+      "meaning": {
+        "es": "Control que combina el error de ahora, el acumulado y su tendencia.",
+        "en": "Control that combines the current error, its sum and its trend."
+      }
+    },
+    {
+      "id": "pll",
+      "term": {
+        "es": "PLL",
+        "en": "PLL"
+      },
+      "lesson": "clock-tree",
+      "meaning": {
+        "es": "Circuito que multiplica la frecuencia de un reloj.",
+        "en": "Circuit that multiplies the frequency of a clock."
+      }
+    },
+    {
+      "id": "pointer",
+      "term": {
+        "es": "Puntero",
+        "en": "Pointer"
+      },
+      "lesson": "pointers",
+      "meaning": {
+        "es": "Variable que guarda una dirección de memoria.",
+        "en": "Variable that holds a memory address."
+      }
+    },
+    {
+      "id": "polling",
+      "term": {
+        "es": "Sondeo",
+        "en": "Polling"
+      },
+      "lesson": "interrupts",
+      "meaning": {
+        "es": "Preguntar una y otra vez si algo ocurrió.",
+        "en": "Asking again and again whether something happened."
+      }
+    },
+    {
+      "id": "preemption",
+      "term": {
+        "es": "Expropiación",
+        "en": "Preemption"
+      },
+      "lesson": "priorities",
+      "meaning": {
+        "es": "Cuando una tarea más importante le quita el procesador a otra.",
+        "en": "When a more important task takes the processor from another."
+      }
+    },
+    {
+      "id": "prescaler",
+      "term": {
+        "es": "Prescaler",
+        "en": "Prescaler"
+      },
+      "lesson": "timers",
+      "meaning": {
+        "es": "Divisor que hace que un timer cuente más despacio.",
+        "en": "Divider that makes a timer count more slowly."
+      }
+    },
+    {
+      "id": "priority-inversion",
+      "term": {
+        "es": "Inversión de prioridad",
+        "en": "Priority inversion"
+      },
+      "lesson": "priorities",
+      "meaning": {
+        "es": "Cuando una tarea importante espera por culpa de otra que lo es menos.",
+        "en": "When an important task waits because of a less important one."
+      }
+    },
+    {
+      "id": "pull-up",
+      "term": {
+        "es": "Pull-up",
+        "en": "Pull-up"
+      },
+      "lesson": "digital-input",
+      "meaning": {
+        "es": "Resistencia que deja una línea en 1 cuando nadie la usa.",
+        "en": "Resistor that leaves a line at 1 when nobody is using it."
+      }
+    },
+    {
+      "id": "pwm",
+      "term": {
+        "es": "PWM",
+        "en": "PWM"
+      },
+      "lesson": "pwm",
+      "meaning": {
+        "es": "Encender y apagar muy rápido para conseguir un valor intermedio.",
+        "en": "Switching on and off very fast to get a value in between."
+      }
+    },
+    {
+      "id": "queue",
+      "term": {
+        "es": "Cola",
+        "en": "Queue"
+      },
+      "lesson": "queues",
+      "meaning": {
+        "es": "Fila de mensajes entre tareas: sale primero el que llegó primero.",
+        "en": "Line of messages between tasks: first in, first out."
+      }
+    },
+    {
+      "id": "race-condition",
+      "term": {
+        "es": "Condición de carrera",
+        "en": "Race condition"
+      },
+      "lesson": "races-and-mutexes",
+      "meaning": {
+        "es": "Error que depende del orden en que corren dos tareas.",
+        "en": "Bug that depends on the order in which two tasks run."
+      }
+    },
+    {
+      "id": "ram",
+      "term": {
+        "es": "RAM",
+        "en": "RAM"
+      },
+      "lesson": "flash-ram-stack",
+      "meaning": {
+        "es": "Memoria rápida para las variables. Se borra sin energía.",
+        "en": "Fast memory for variables. It is lost without power."
+      }
+    },
+    {
+      "id": "register",
+      "term": {
+        "es": "Registro",
+        "en": "Register"
+      },
+      "lesson": "registers-and-memory",
+      "meaning": {
+        "es": "Palabra de memoria que controla o informa sobre el hardware.",
+        "en": "Word of memory that controls the hardware or reports on it."
+      }
+    },
+    {
+      "id": "resistor",
+      "term": {
+        "es": "Resistencia",
+        "en": "Resistor"
+      },
+      "lesson": "led-and-resistor",
+      "meaning": {
+        "es": "Componente que limita la corriente.",
+        "en": "Part that limits the current."
+      }
+    },
+    {
+      "id": "ring-buffer",
+      "term": {
+        "es": "Búfer circular",
+        "en": "Ring buffer"
+      },
+      "lesson": "ring-buffers",
+      "meaning": {
+        "es": "Cola de tamaño fijo que al llegar al final vuelve al principio.",
+        "en": "Fixed-size queue that goes back to the start when it reaches the end."
+      }
+    },
+    {
+      "id": "rtos",
+      "term": {
+        "es": "RTOS",
+        "en": "RTOS"
+      },
+      "lesson": "tasks-and-scheduler",
+      "meaning": {
+        "es": "Sistema operativo pequeño que reparte el procesador con prioridades.",
+        "en": "Small operating system that shares the processor by priority."
+      }
+    },
+    {
+      "id": "scheduler",
+      "term": {
+        "es": "Planificador",
+        "en": "Scheduler"
+      },
+      "lesson": "tasks-and-scheduler",
+      "meaning": {
+        "es": "Parte del RTOS que decide qué tarea corre ahora.",
+        "en": "Part of the RTOS that decides which task runs now."
+      }
+    },
+    {
+      "id": "secure-boot",
+      "term": {
+        "es": "Arranque seguro",
+        "en": "Secure boot"
+      },
+      "lesson": "ota-and-secure-boot",
+      "meaning": {
+        "es": "Comprobar la firma del firmware antes de correrlo.",
+        "en": "Checking the signature of the firmware before running it."
+      }
+    },
+    {
+      "id": "semver",
+      "term": {
+        "es": "Versionado semántico",
+        "en": "Semantic versioning"
+      },
+      "lesson": "versions-and-reviews",
+      "meaning": {
+        "es": "Versiones de tres números que dicen si un cambio rompe algo.",
+        "en": "Three-number versions that tell whether a change breaks something."
+      }
+    },
+    {
+      "id": "servo",
+      "term": {
+        "es": "Servo",
+        "en": "Servo"
+      },
+      "lesson": "servos-and-steppers",
+      "meaning": {
+        "es": "Motor que va al ángulo que le pides con un pulso.",
+        "en": "Motor that goes to the angle you ask for with a pulse."
+      }
+    },
+    {
+      "id": "setpoint",
+      "term": {
+        "es": "Consigna",
+        "en": "Setpoint"
+      },
+      "lesson": "closed-loop",
+      "meaning": {
+        "es": "El valor que quieres que alcance un control.",
+        "en": "The value you want a control loop to reach."
+      }
+    },
+    {
+      "id": "signature",
+      "term": {
+        "es": "Firma digital",
+        "en": "Digital signature"
+      },
+      "lesson": "crypto-toolbox",
+      "meaning": {
+        "es": "Prueba de quién creó unos datos y de que nadie los cambió.",
+        "en": "Proof of who made some data and that nobody changed it."
+      }
+    },
+    {
+      "id": "spi",
+      "term": {
+        "es": "SPI",
+        "en": "SPI"
+      },
+      "lesson": "spi",
+      "meaning": {
+        "es": "Bus rápido de cuatro líneas que envía y recibe a la vez.",
+        "en": "Fast four-wire bus that sends and receives at the same time."
+      }
+    },
+    {
+      "id": "stack",
+      "term": {
+        "es": "Pila",
+        "en": "Stack"
+      },
+      "lesson": "flash-ram-stack",
+      "meaning": {
+        "es": "Zona de la RAM con las variables de las funciones abiertas.",
+        "en": "Area of RAM with the variables of the functions in progress."
+      }
+    },
+    {
+      "id": "state-machine",
+      "term": {
+        "es": "Máquina de estados",
+        "en": "State machine"
+      },
+      "lesson": "state-machines",
+      "meaning": {
+        "es": "Diseño en que un aparato está en un solo estado y cambia con eventos.",
+        "en": "Design where a device is in a single state and changes on events."
+      }
+    },
+    {
+      "id": "stepper",
+      "term": {
+        "es": "Motor paso a paso",
+        "en": "Stepper motor"
+      },
+      "lesson": "servos-and-steppers",
+      "meaning": {
+        "es": "Motor que gira en pasos exactos.",
+        "en": "Motor that turns in exact steps."
+      }
+    },
+    {
+      "id": "strapping",
+      "term": {
+        "es": "Pines de strapping",
+        "en": "Strapping pins"
+      },
+      "lesson": "meet-the-esp32",
+      "meaning": {
+        "es": "Pines que el chip lee al encender para decidir cómo arranca.",
+        "en": "Pins the chip reads at power-on to decide how to start."
+      }
+    },
+    {
+      "id": "struct",
+      "term": {
+        "es": "struct",
+        "en": "struct"
+      },
+      "lesson": "structs-and-toolchain",
+      "meaning": {
+        "es": "Grupo de variables relacionadas bajo un solo nombre.",
+        "en": "Group of related variables under a single name."
+      }
+    },
+    {
+      "id": "systick",
+      "term": {
+        "es": "SysTick",
+        "en": "SysTick"
+      },
+      "lesson": "timers",
+      "meaning": {
+        "es": "Timer de todo Cortex-M, que suele marcar los milisegundos.",
+        "en": "Timer in every Cortex-M, which usually counts the milliseconds."
+      }
+    },
+    {
+      "id": "timer",
+      "term": {
+        "es": "Timer",
+        "en": "Timer"
+      },
+      "lesson": "timers",
+      "meaning": {
+        "es": "Contador en hardware que avanza con el reloj.",
+        "en": "Hardware counter that advances with the clock."
+      }
+    },
+    {
+      "id": "tls",
+      "term": {
+        "es": "TLS",
+        "en": "TLS"
+      },
+      "lesson": "crypto-toolbox",
+      "meaning": {
+        "es": "Protocolo que cifra la conexión y comprueba con quién hablas.",
+        "en": "Protocol that encrypts the connection and checks who you are talking to."
+      }
+    },
+    {
+      "id": "toolchain",
+      "term": {
+        "es": "Toolchain",
+        "en": "Toolchain"
+      },
+      "lesson": "structs-and-toolchain",
+      "meaning": {
+        "es": "Conjunto de programas que convierten tu código en un binario.",
+        "en": "Set of programs that turn your code into a binary."
+      }
+    },
+    {
+      "id": "twos-complement",
+      "term": {
+        "es": "Complemento a dos",
+        "en": "Two's complement"
+      },
+      "lesson": "signed-numbers",
+      "meaning": {
+        "es": "La forma en que se guardan los números negativos.",
+        "en": "The way negative numbers are stored."
+      }
+    },
+    {
+      "id": "uart",
+      "term": {
+        "es": "UART",
+        "en": "UART"
+      },
+      "lesson": "uart",
+      "meaning": {
+        "es": "Comunicación serie de dos líneas sin reloj compartido.",
+        "en": "Two-wire serial communication with no shared clock."
+      }
+    },
+    {
+      "id": "unit-test",
+      "term": {
+        "es": "Prueba unitaria",
+        "en": "Unit test"
+      },
+      "lesson": "unit-tests",
+      "meaning": {
+        "es": "Código que comprueba una función por separado.",
+        "en": "Code that checks one function on its own."
+      }
+    },
+    {
+      "id": "vector-table",
+      "term": {
+        "es": "Tabla de vectores",
+        "en": "Vector table"
+      },
+      "lesson": "before-main",
+      "meaning": {
+        "es": "Lista de direcciones a las que salta el chip con cada interrupción.",
+        "en": "List of addresses the chip jumps to on each interrupt."
+      }
+    },
+    {
+      "id": "volatile",
+      "term": {
+        "es": "volatile",
+        "en": "volatile"
+      },
+      "lesson": "volatile",
+      "meaning": {
+        "es": "Palabra de C que obliga a leer la memoria cada vez.",
+        "en": "C word that forces the memory to be read every time."
+      }
+    },
+    {
+      "id": "voltage",
+      "term": {
+        "es": "Voltaje",
+        "en": "Voltage"
+      },
+      "lesson": "voltage-current-resistance",
+      "meaning": {
+        "es": "La fuerza que empuja la corriente entre dos puntos.",
+        "en": "The push that moves current between two points."
+      }
+    },
+    {
+      "id": "watchdog",
+      "term": {
+        "es": "Watchdog",
+        "en": "Watchdog"
+      },
+      "lesson": "timeouts-and-watchdog",
+      "meaning": {
+        "es": "Timer que reinicia el chip si el programa deja de avisar.",
+        "en": "Timer that resets the chip if the program stops checking in."
+      }
+    },
+    {
+      "id": "wear-leveling",
+      "term": {
+        "es": "Wear leveling",
+        "en": "Wear leveling"
+      },
+      "lesson": "saving-settings",
+      "meaning": {
+        "es": "Repartir las escrituras para que la flash se gaste por igual.",
+        "en": "Spreading the writes so that the flash wears evenly."
+      }
+    },
+    {
+      "id": "yocto",
+      "term": {
+        "es": "Yocto",
+        "en": "Yocto"
+      },
+      "lesson": "build-systems",
+      "meaning": {
+        "es": "Herramienta que construye tu propia distribución de Linux.",
+        "en": "Tool that builds your own Linux distribution."
+      }
+    }
+  ]
+}

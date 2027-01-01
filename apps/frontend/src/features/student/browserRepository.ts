@@ -1,3 +1,4 @@
+import { clearReviews } from '@/features/review/review'
 import {
   emptyStudent,
   mergeProgress,
@@ -61,6 +62,7 @@ export const browserRepository: StudentRepository = {
     return update((data) => ({ ...data, rounds: mergeRounds(data.rounds, items) })).rounds
   },
   async remove() {
+    clearReviews()
     clearBrowserData()
   },
 }

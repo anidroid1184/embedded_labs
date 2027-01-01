@@ -115,6 +115,25 @@ export function loadCourse(contentDir = CONTENT_DIR) {
   return units
 }
 
+/** The words of the course. Each one points to the lesson that teaches it. */
+export function loadGlossary(units, contentDir = CONTENT_DIR) {
+  const ajv = new Ajv({ allErrors: true })
+  const validate = ajv.compile(readJson(path.join(contentDir, 'schema', 'glossary.schema.json')))
+  const data = readJson(path.join(contentDir, 'glossary.json'))
+  const problems = validate(data)
+    ? []
+    : validate.errors.map((error) => `${error.instancePath || '/'} ${error.message}`)
+  const slugs = new Set(units.flatMap((unit) => unit.lessons.map((lesson) => lesson.slug)))
+  const seen = new Set()
+  for (const { id, lesson } of data.terms) {
+    if (seen.has(id)) problems.push(`repeated term "${id}"`)
+    seen.add(id)
+    if (!slugs.has(lesson)) problems.push(`"${id}" points to "${lesson}", which is not a lesson`)
+  }
+  if (problems.length > 0) throw new Error(`Invalid glossary:\n  - ${problems.join('\n  - ')}`)
+  return data.terms
+}
+
 /** What the learning path needs, without the full steps. */
 export function toManifest(units) {
   return units.map(({ lessons, ...unit }) => ({

@@ -1,7 +1,7 @@
 import type { Locale } from '@/shared/i18n'
 import { getBackend, requestJson } from '@/shared/api'
 import { localize } from '@/shared/i18n/localize'
-import type { LessonDetail, Unit } from './types'
+import type { LessonDetail, Term, Unit } from './types'
 
 const contentUrl = (file: string) => `${import.meta.env.BASE_URL}content/${file}`
 
@@ -28,4 +28,16 @@ export function loadCourse(locale: Locale): Promise<Unit[]> {
 export const loadLesson = (slug: string, locale: Locale) => {
   const name = encodeURIComponent(slug)
   return load<LessonDetail>(`lessons/${name}`, `lessons/${name}.json`, locale)
+}
+
+const glossaries = new Map<Locale, Promise<Term[]>>()
+
+/** The glossary never changes with the student, so it is always a file. */
+export function loadGlossary(locale: Locale): Promise<Term[]> {
+  const saved = glossaries.get(locale)
+  if (saved) return saved
+  const glossary = requestJson(contentUrl('glossary.json')).then((terms) => localize(terms, locale) as Term[])
+  glossaries.set(locale, glossary)
+  glossary.catch(() => glossaries.delete(locale))
+  return glossary
 }

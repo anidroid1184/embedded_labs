@@ -69,13 +69,13 @@
       }
     },
     {
-      "title": "The Lost Art of Structure Packing",
-      "url": "https://www.catb.org/esr/structure-packing/",
+      "title": "Alignment and Packing (Algorithmica)",
+      "url": "https://en.algorithmica.org/hpc/cpu-cache/alignment/",
       "kind": "doc",
       "lang": "en",
       "note": {
-        "es": "Por qué un struct ocupa más de lo que suman sus campos.",
-        "en": "Why a struct takes more than its fields add up to."
+        "es": "Por qué el compilador deja huecos en un struct y cómo ordenarlo para que ocupe menos.",
+        "en": "Why the compiler leaves gaps in a struct and how to order it so it takes less."
       }
     }
   ]

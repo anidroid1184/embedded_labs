@@ -6,6 +6,8 @@ import { useLocale } from '@/shared/i18n'
 import { useCourse } from './useCourse'
 import { PlayerCard } from '@/features/game/PlayerCard'
 import { useGame } from '@/features/game/useGame'
+import { completedKeys } from '@/features/game/progress'
+import { readReviews, reviewQueue } from '@/features/review/review'
 import { useStudent } from '@/features/student/context'
 
 export function HomePage() {
@@ -13,6 +15,8 @@ export function HomePage() {
   const { failed } = useCourse()
   const { progress, ready } = useStudent()
   const { units, stats } = useGame()
+  const completed = completedKeys(progress)
+  const due = reviewQueue(units, progress, readReviews()).filter((item) => item.isDue).length
   const { next, steps, lessonsDone, lessonsTotal } = stats
 
   return (
@@ -54,7 +58,14 @@ export function HomePage() {
           </p>
         )}
         <p className="home__path-links">
+          {completed.size > 0 ? (
+            <Link to="/review" data-testid="open-review">
+              {due > 0 ? t('review.openDue', { n: due }) : t('review.open')}
+            </Link>
+          ) : null}
           <Link to="/library">{t('library.open')}</Link>
+          <Link to="/glossary">{t('glossary.open')}</Link>
+          <Link to="/lab?tab=experiments">{t('experiment.open')}</Link>
           <Link to="/lab">{t('lab.open')}</Link>
         </p>
         <LearningPath units={units} progress={progress} nextSlug={ready ? next?.slug : undefined} />

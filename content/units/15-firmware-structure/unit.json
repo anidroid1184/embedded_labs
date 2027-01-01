@@ -49,13 +49,13 @@
       }
     },
     {
-      "title": "State machines (Quantum Leaps)",
-      "url": "https://www.state-machine.com/qpc/sds_sm.html",
+      "title": "State Machines (EmbeddedRelated)",
+      "url": "https://www.embeddedrelated.com/showarticle/723/important-programming-concepts-even-on-embedded-systems-part-v-state-machines.php",
       "kind": "doc",
       "lang": "en",
       "note": {
-        "es": "Máquinas de estados jerárquicas explicadas desde la base.",
-        "en": "Hierarchical state machines explained from the ground up."
+        "es": "Varias formas de escribir una máquina de estados en C, con sus ventajas y errores comunes.",
+        "en": "Several ways to write a state machine in C, with their strengths and common mistakes."
       }
     },
     {

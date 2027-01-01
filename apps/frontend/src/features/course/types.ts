@@ -108,3 +108,11 @@ export type LessonStep = StepBase &
   )
 
 export type LessonDetail = Omit<LessonSummary, 'stepIds' | 'gradedIds'> & { steps: LessonStep[] }
+
+export type Term = {
+  id: string
+  term: string
+  meaning: string
+  /** Slug of the lesson that teaches it. */
+  lesson: string
+}

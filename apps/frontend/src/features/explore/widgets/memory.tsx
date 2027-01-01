@@ -144,7 +144,8 @@ export function Stack() {
   const [frames, setFrames] = useState<number[]>([1])
   const used = frames.reduce((sum, size) => sum + size, 0)
   const crashed = used > 8
-  let bottom = 10
+  // Each frame starts where the ones before it end
+  const top = (index: number) => 10 + frames.slice(0, index).reduce((sum, size) => sum + size, 0) * 22
   return (
     <Explore
       controls={
@@ -168,8 +169,7 @@ export function Stack() {
         <rect x={110} y={10} width={130} height={216} fill="none" stroke={LINE} strokeWidth={2} />
         <Cell x={112} y={186} w={126} h={38} color={crashed ? RED : CYAN}>{say('globales', 'globals')}</Cell>
         {frames.map((size, index) => {
-          const y = bottom
-          bottom += size * 22
+          const y = top(index)
           return (
             <Cell key={index} x={112} y={y} w={126} h={size * 22 - 2} color={y + size * 22 > 186 ? RED : GREEN} fill={y + size * 22 > 186 ? '#4a1515' : undefined}>
               {index === 0 ? 'main()' : size > 1 ? 'char b[700]' : `f${index}()`}
