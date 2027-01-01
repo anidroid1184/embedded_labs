@@ -1,0 +1,143 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000089",
+  "slug": "test-assembly-in-practice",
+  "kind": "test",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "Memoria, pila y pines. Todo junto.",
+    "en": "Memory, stack and pins. All together."
+  },
+  "steps": [
+    {
+      "id": "t-copy",
+      "kind": "asm",
+      "title": {
+        "es": "Copia un arreglo",
+        "en": "Copy an array"
+      },
+      "narration": {
+        "es": "Copia las tres palabras de source en target.",
+        "en": "Copy the three words from source to target."
+      },
+      "asm": {
+        "source": ".data\nsource: .word 7, 8, 9\ntarget: .word 0, 0, 0\n.text\nmain:\n    ldr  r0, =source\n    ldr  r1, =target\n    mov  r2, #3\nnext:\n    @ load from r0, store to r1\n    subs r2, r2, #1\n    bne  next",
+        "goal": {
+          "memory": {
+            "target": 7,
+            "0x20000010": 8,
+            "0x20000014": 9
+          }
+        },
+        "hint": {
+          "es": "Los dos punteros avanzan con #4.",
+          "en": "Both pointers move on with #4."
+        },
+        "solution": ".data\nsource: .word 7, 8, 9\ntarget: .word 0, 0, 0\n.text\nmain:\n    ldr  r0, =source\n    ldr  r1, =target\n    mov  r2, #3\nnext:\n    ldr  r3, [r0], #4\n    str  r3, [r1], #4\n    subs r2, r2, #1\n    bne  next"
+      }
+    },
+    {
+      "id": "t-return",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Dónde devuelve una función de ARM su resultado?",
+        "en": "Where does an ARM function return its result?"
+      },
+      "quiz": {
+        "choices": [
+          "lr",
+          "r0",
+          "r4",
+          "sp"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "En r0, según el acuerdo AAPCS.",
+          "en": "In r0, by the AAPCS agreement."
+        }
+      }
+    },
+    {
+      "id": "t-leds",
+      "kind": "asm",
+      "title": {
+        "es": "Muestra la suma",
+        "en": "Show the sum"
+      },
+      "narration": {
+        "es": "Llama a add_up con 0x30 y 0x0C, y pon el resultado en los LEDs.",
+        "en": "Call add_up with 0x30 and 0x0C, and put the result on the LEDs."
+      },
+      "asm": {
+        "source": ".equ PORT, 0x40010000\nmain:\n    ldr  r4, =PORT\n    mov  r1, #0xFF\n    str  r1, [r4, #0]\n    mov  r0, #0x30\n    mov  r1, #0x0C\n    @ call, then write OUT\n    b    end\nadd_up:\n    add  r0, r0, r1\n    bx   lr\nend:\n    nop",
+        "goal": {
+          "leds": 60
+        },
+        "hint": {
+          "es": "bl add_up y luego str r0, [r4, #4].",
+          "en": "bl add_up and then str r0, [r4, #4]."
+        },
+        "solution": ".equ PORT, 0x40010000\nmain:\n    ldr  r4, =PORT\n    mov  r1, #0xFF\n    str  r1, [r4, #0]\n    mov  r0, #0x30\n    mov  r1, #0x0C\n    bl   add_up\n    str  r0, [r4, #4]\n    b    end\nadd_up:\n    add  r0, r0, r1\n    bx   lr\nend:\n    nop"
+      }
+    },
+    {
+      "id": "t-prologue",
+      "kind": "order",
+      "title": {
+        "es": "Una función bien educada",
+        "en": "A well-mannered function"
+      },
+      "narration": {
+        "es": "La función usa r4 y llama a otra. Ordena.",
+        "en": "The function uses r4 and calls another one. Order it."
+      },
+      "order": {
+        "lines": [
+          "push {r4, lr}",
+          "mov r4, r0",
+          "bl read_sensor",
+          "add r0, r0, r4",
+          "pop {r4, pc}"
+        ],
+        "explanation": {
+          "es": "Guarda al entrar y restaura al salir. pop {pc} restaura y vuelve en una sola instrucción.",
+          "en": "Save on entry and restore on exit. pop {pc} restores and returns in a single instruction."
+        }
+      }
+    },
+    {
+      "id": "t-volatile",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Una bandera que cambia en una interrupción necesita…",
+        "en": "A flag that changes inside an interrupt needs…"
+      },
+      "quiz": {
+        "choices": [
+          "static",
+          "const",
+          "volatile",
+          "extern"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Sin volatile, el compilador puede leerla una vez y no volver a mirar.",
+          "en": "Without volatile the compiler may read it once and never look again."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000098",
+  "slug": "versions-and-reviews",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Versiones y revisión",
+    "en": "Versions and reviews"
+  },
+  "summary": {
+    "es": "Saber qué firmware lleva cada aparato y que otra persona lo mire.",
+    "en": "Know which firmware each device carries, and have someone else look at it."
+  },
+  "steps": [
+    {
+      "id": "semver",
+      "kind": "concept",
+      "title": {
+        "es": "Tres números con sentido",
+        "en": "Three numbers with meaning"
+      },
+      "narration": {
+        "es": "En 2.4.1, el primer número cambia cuando rompes algo compatible, el segundo cuando agregas y el tercero cuando corriges. Graba en la Flash la versión y el identificador del commit, y haz que el equipo los diga por serial.",
+        "en": "In 2.4.1, the first number changes when you break compatibility, the second when you add and the third when you fix. Write the version and the commit id into Flash, and have the device say them over serial."
+      }
+    },
+    {
+      "id": "compare-versions",
+      "kind": "code",
+      "title": {
+        "es": "¿Cuál es más nueva?",
+        "en": "Which one is newer?"
+      },
+      "narration": {
+        "es": "Una versión se guarda en un solo número: mayor, menor y parche, un byte cada uno. Completa pack para que 2.4.1 sea mayor que 2.3.9. Debe imprimir 20401 y NEWER.",
+        "en": "A version is stored in a single number: major, minor and patch, one byte each. Complete pack so 2.4.1 is greater than 2.3.9. It must print 20401 and NEWER."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nuint32_t pack(uint8_t major, uint8_t minor, uint8_t patch) {\n  return major + minor + patch;\n}\n\nint main(void) {\n  uint32_t a = pack(2, 4, 1);\n  uint32_t b = pack(2, 3, 9);\n  printf(\"%lx\\n\", a);\n  printf(a > b ? \"NEWER\\n\" : \"OLDER\\n\");\n  return 0;\n}",
+        "goal": {
+          "output": "20401\nNEWER"
+        },
+        "hint": {
+          "es": "major va 16 lugares a la izquierda y minor, 8. Convierte a uint32_t antes de desplazar.",
+          "en": "major goes 16 places to the left and minor, 8. Convert to uint32_t before shifting."
+        },
+        "solution": "#include <stdio.h>\n#include <stdint.h>\n\nuint32_t pack(uint8_t major, uint8_t minor, uint8_t patch) {\n  return ((uint32_t)major << 16) | ((uint32_t)minor << 8) | patch;\n}\n\nint main(void) {\n  uint32_t a = pack(2, 4, 1);\n  uint32_t b = pack(2, 3, 9);\n  printf(\"%lx\\n\", a);\n  printf(a > b ? \"NEWER\\n\" : \"OLDER\\n\");\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "release",
+      "kind": "order",
+      "title": {
+        "es": "Antes de publicar",
+        "en": "Before you release"
+      },
+      "narration": {
+        "es": "Ordena los pasos.",
+        "en": "Order the steps."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Todas las pruebas en verde",
+            "en": "All the tests green"
+          },
+          {
+            "es": "Otra persona revisa el cambio",
+            "en": "Someone else reviews the change"
+          },
+          {
+            "es": "Subir el número de versión",
+            "en": "Raise the version number"
+          },
+          {
+            "es": "Compilar en el servidor",
+            "en": "Build on the server"
+          },
+          {
+            "es": "Probar en una placa real",
+            "en": "Try it on a real board"
+          },
+          {
+            "es": "Enviarlo a los equipos",
+            "en": "Send it to the devices"
+          }
+        ],
+        "explanation": {
+          "es": "Lo que sale del servidor se puede repetir. Lo que sale de tu computador, quizá no.",
+          "en": "What comes out of the server can be repeated. What comes out of your computer, maybe not."
+        }
+      }
+    },
+    {
+      "id": "review",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué hace útil una revisión de código?",
+        "en": "What makes a code review useful?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Que el cambio sea pequeño y explique el porqué",
+            "en": "The change is small and explains why"
+          },
+          {
+            "es": "Que tenga 3000 líneas",
+            "en": "It has 3000 lines"
+          },
+          {
+            "es": "Que nadie pregunte nada",
+            "en": "Nobody asks anything"
+          },
+          {
+            "es": "Que se haga después de publicar",
+            "en": "It happens after the release"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "Con cambios pequeños se encuentran más errores.",
+          "en": "Small changes are where more bugs get found."
+        }
+      }
+    }
+  ]
+}

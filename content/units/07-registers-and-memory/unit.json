@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "registers-and-memory",
+  "stage": {
+    "es": "C y Arduino",
+    "en": "C and Arduino"
+  },
+  "title": {
+    "es": "Registros y memoria",
+    "en": "Registers and memory"
+  },
+  "summary": {
+    "es": "Cómo una dirección de memoria termina moviendo hardware.",
+    "en": "How a memory address ends up moving hardware."
+  },
+  "boss": {
+    "es": "Puntero Salvaje",
+    "en": "Wild Pointer"
+  },
+  "links": [
+    {
+      "title": "From Zero to main()",
+      "url": "https://interrupt.memfault.com/blog/zero-to-main-1",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Qué hay en la memoria de un Cortex-M antes de tu código.",
+        "en": "What is in the memory of a Cortex-M before your code."
+      }
+    },
+    {
+      "title": "Modern Embedded Programming (code)",
+      "url": "https://github.com/QuantumLeaps/modern-embedded-programming-course",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "El código de cada lección del curso en video.",
+        "en": "The code for each lesson of the video course."
+      }
+    },
+    {
+      "title": "Embedded Systems (Valvano, UT Austin)",
+      "url": "https://users.ece.utexas.edu/~valvano/embed/",
+      "kind": "book",
+      "lang": "en",
+      "note": {
+        "es": "Registros y memoria, capítulo a capítulo.",
+        "en": "Registers and memory, chapter by chapter."
+      }
+    }
+  ]
+}

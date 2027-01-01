@@ -4,7 +4,7 @@
   "slug": "bit-fields",
   "kind": "lesson",
   "status": "published",
-  "minutes": 6,
+  "minutes": 9,
   "title": {
     "es": "Escribir un campo de varios bits",
     "en": "Write a multi-bit field"
@@ -171,6 +171,29 @@
           "es": "Tres unos (0x7) desplazados 4 posiciones: 0x70.",
           "en": "Three ones (0x7) shifted 4 places: 0x70."
         }
+      }
+    },
+    {
+      "id": "field-code",
+      "kind": "code",
+      "title": {
+        "es": "Ahora con código",
+        "en": "Now with code"
+      },
+      "narration": {
+        "es": "Extrae de 0xB6 el campo de los bits 4 a 6. Debe imprimir 3.",
+        "en": "Extract the field in bits 4 to 6 from 0xB6. It must print 3."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nint main(void) {\n  uint8_t reg = 0xB6;\n  uint8_t field = reg;   // only bits 4 to 6\n  printf(\"%d\\n\", field);\n  return 0;\n}",
+        "goal": {
+          "output": "3"
+        },
+        "hint": {
+          "es": "Baja el campo 4 lugares y aplica una máscara de 3 bits: 0x7.",
+          "en": "Bring the field down 4 places and apply a 3-bit mask: 0x7."
+        },
+        "solution": "#include <stdio.h>\n#include <stdint.h>\n\nint main(void) {\n  uint8_t reg = 0xB6;\n  uint8_t field = (reg >> 4) & 0x7;\n  printf(\"%d\\n\", field);\n  return 0;\n}"
       }
     }
   ]

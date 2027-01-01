@@ -1,0 +1,172 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000076",
+  "slug": "digital-and-analog",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 8,
+  "title": {
+    "es": "Pines digitales y analógicos",
+    "en": "Digital and analog pins"
+  },
+  "summary": {
+    "es": "Encender, leer, medir y simular niveles intermedios.",
+    "en": "Turn on, read, measure and fake the levels in between."
+  },
+  "steps": [
+    {
+      "id": "blink",
+      "kind": "code",
+      "title": {
+        "es": "Tu primer parpadeo",
+        "en": "Your first blink"
+      },
+      "narration": {
+        "es": "Haz que el LED del pin 13 esté 200 ms encendido y 800 ms apagado. La placa 3D te lo muestra.",
+        "en": "Make the LED on pin 13 stay on for 200 ms and off for 800 ms. The 3D board shows it."
+      },
+      "program": {
+        "source": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(500);\n  digitalWrite(13, LOW);\n  delay(500);\n}",
+        "board": "uno",
+        "runMs": 5000,
+        "goal": {
+          "blink": {
+            "pin": 13,
+            "on": 200,
+            "off": 800
+          }
+        },
+        "hint": {
+          "es": "El primer delay es el tiempo encendido.",
+          "en": "The first delay is the time on."
+        },
+        "solution": "void setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(200);\n  digitalWrite(13, LOW);\n  delay(800);\n}"
+      }
+    },
+    {
+      "id": "four-functions",
+      "kind": "concept",
+      "title": {
+        "es": "Cuatro funciones y ya",
+        "en": "Four functions and done"
+      },
+      "narration": {
+        "es": "Con estas cuatro se hace casi todo al empezar. Ojo con la última: analogWrite no da un voltaje intermedio, hace PWM, y en el UNO solo funciona en los pines marcados con ~.",
+        "en": "These four do almost everything at first. Watch the last one: analogWrite does not output a voltage in between, it does PWM, and on the UNO it only works on the pins marked with ~."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Función",
+            "en": "Function"
+          },
+          {
+            "es": "Hace",
+            "en": "Does"
+          },
+          {
+            "es": "Valores",
+            "en": "Values"
+          }
+        ],
+        "rows": [
+          [
+            "digitalWrite",
+            {
+              "es": "escribe un pin",
+              "en": "writes a pin"
+            },
+            "HIGH, LOW"
+          ],
+          [
+            "digitalRead",
+            {
+              "es": "lee un pin",
+              "en": "reads a pin"
+            },
+            "HIGH, LOW"
+          ],
+          [
+            "analogRead",
+            {
+              "es": "mide un voltaje",
+              "en": "measures a voltage"
+            },
+            "0–1023"
+          ],
+          [
+            "analogWrite",
+            "PWM",
+            "0–255"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "dimmer",
+      "kind": "code",
+      "title": {
+        "es": "Un regulador de luz",
+        "en": "A light dimmer"
+      },
+      "narration": {
+        "es": "El potenciómetro de A0 da de 0 a 1023, y analogWrite recibe de 0 a 255. Haz que el LED del pin 9 siga al potenciómetro: con 1023, debe quedar en 255.",
+        "en": "The potentiometer on A0 gives 0 to 1023, and analogWrite takes 0 to 255. Make the LED on pin 9 follow the potentiometer: at 1023 it must end at 255."
+      },
+      "program": {
+        "source": "void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  int knob = analogRead(A0);\n  analogWrite(9, 0);   // use knob\n  delay(10);\n}",
+        "board": "uno",
+        "inputs": [
+          {
+            "at": 0,
+            "pin": 14,
+            "value": 1023
+          }
+        ],
+        "runMs": 200,
+        "goal": {
+          "pins": {
+            "9": 255
+          }
+        },
+        "hint": {
+          "es": "1023 / 4 = 255.",
+          "en": "1023 / 4 = 255."
+        },
+        "solution": "void setup() {\n  pinMode(9, OUTPUT);\n}\n\nvoid loop() {\n  int knob = analogRead(A0);\n  analogWrite(9, knob / 4);\n  delay(10);\n}"
+      }
+    },
+    {
+      "id": "dark-led",
+      "kind": "debug",
+      "title": {
+        "es": "El LED que no prende",
+        "en": "The LED that stays dark"
+      },
+      "narration": {
+        "es": "El LED del pin 8 debe quedar encendido y nunca enciende.",
+        "en": "The LED on pin 8 must stay on, and it never lights up."
+      },
+      "debug": {
+        "source": "const int LED = 8;\n\nvoid setup() {\n  pinMode(LED, INPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED, HIGH);\n  delay(100);\n}",
+        "board": "uno",
+        "runMs": 500,
+        "goal": {
+          "pins": {
+            "8": 255
+          }
+        },
+        "line": 4,
+        "fixes": [
+          "pinMode(LED, OUTPUT);",
+          "pinMode(LED, INPUT_PULLUP);",
+          "pinMode(13, OUTPUT);"
+        ],
+        "explanation": {
+          "es": "Un pin en modo entrada no entrega corriente. En una placa real verías el LED muy tenue: HIGH en una entrada activa el pull-up interno.",
+          "en": "A pin in input mode supplies no current. On a real board you would see the LED very dim: HIGH on an input turns on the internal pull-up."
+        }
+      }
+    }
+  ]
+}

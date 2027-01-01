@@ -1,0 +1,146 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000085",
+  "slug": "load-and-store",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 8,
+  "title": {
+    "es": "Cargar y guardar",
+    "en": "Load and store"
+  },
+  "summary": {
+    "es": "ARM no hace cuentas en la memoria: primero la trae.",
+    "en": "ARM does not compute in memory: it brings it over first."
+  },
+  "steps": [
+    {
+      "id": "load-store",
+      "kind": "concept",
+      "title": {
+        "es": "Traer, trabajar, devolver",
+        "en": "Fetch, work, return"
+      },
+      "narration": {
+        "es": "ldr trae una palabra de la memoria a un registro y str la devuelve. Los corchetes significan «en la dirección que dice este registro»: son el asterisco de los punteros.",
+        "en": "ldr brings a word from memory into a register and str puts it back. The brackets mean “at the address held by this register”: they are the asterisk of pointers."
+      },
+      "table": {
+        "columns": [
+          "C",
+          "ARM"
+        ],
+        "rows": [
+          [
+            "x = *p;",
+            "ldr r1, [r0]"
+          ],
+          [
+            "*p = x;",
+            "str r1, [r0]"
+          ],
+          [
+            "x = p[1];",
+            "ldr r1, [r0, #4]"
+          ],
+          [
+            "x = *p++;",
+            "ldr r1, [r0], #4"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "counter-mem",
+      "kind": "asm_run",
+      "title": {
+        "es": "counter++ son tres pasos",
+        "en": "counter++ is three steps"
+      },
+      "narration": {
+        "es": "Ve paso a paso y mira la memoria. Si una interrupción llega entre ldr y str, se pierde una cuenta: esta es la carrera de la que hablaremos en tiempo real.",
+        "en": "Go step by step and watch the memory. If an interrupt arrives between ldr and str, a count is lost: this is the race we will talk about in real time."
+      },
+      "asm": {
+        "source": ".data\ncounter: .word 41\n.text\nmain:\n    ldr  r0, =counter  @ the address\n    ldr  r1, [r0]      @ the value\n    add  r1, r1, #1\n    str  r1, [r0]"
+      }
+    },
+    {
+      "id": "array-sum",
+      "kind": "asm",
+      "title": {
+        "es": "Suma un arreglo",
+        "en": "Add up an array"
+      },
+      "narration": {
+        "es": "Recorre los cuatro valores y deja la suma en r2. El truco es [r0], #4: lee y avanza a la siguiente palabra.",
+        "en": "Walk the four values and leave the sum in r2. The trick is [r0], #4: it reads and moves to the next word."
+      },
+      "asm": {
+        "source": ".data\nvalues: .word 10, 20, 30, 45\n.text\nmain:\n    ldr  r0, =values\n    mov  r1, #4\n    mov  r2, #0\nnext:\n    @ load into r3 and move on\n    @ add r3 to r2\n    subs r1, r1, #1\n    bne  next",
+        "goal": {
+          "regs": {
+            "r1": 0,
+            "r2": 105
+          }
+        },
+        "hint": {
+          "es": "ldr r3, [r0], #4",
+          "en": "ldr r3, [r0], #4"
+        },
+        "solution": ".data\nvalues: .word 10, 20, 30, 45\n.text\nmain:\n    ldr  r0, =values\n    mov  r1, #4\n    mov  r2, #0\nnext:\n    ldr  r3, [r0], #4\n    add  r2, r2, r3\n    subs r1, r1, #1\n    bne  next"
+      }
+    },
+    {
+      "id": "bytes",
+      "kind": "asm",
+      "title": {
+        "es": "De a un byte",
+        "en": "One byte at a time"
+      },
+      "narration": {
+        "es": "Un texto avanza de 1 en 1, no de 4 en 4, y se lee con ldrb. Corrige el avance para contar las letras de «chip»: r1 debe quedar en 4.",
+        "en": "A string moves 1 by 1, not 4 by 4, and is read with ldrb. Fix the move to count the letters of “chip”: r1 must end at 4."
+      },
+      "asm": {
+        "source": ".data\ntext: .asciz \"chip\"\n.text\nmain:\n    ldr  r0, =text\n    mov  r1, #0\nnext:\n    ldrb r2, [r0], #4\n    cmp  r2, #0\n    beq  end\n    add  r1, r1, #1\n    b    next\nend:\n    nop",
+        "goal": {
+          "regs": {
+            "r1": 4,
+            "r2": 0
+          }
+        },
+        "hint": {
+          "es": "El número tras los corchetes es cuánto avanza r0.",
+          "en": "The number after the brackets is how far r0 moves."
+        },
+        "solution": ".data\ntext: .asciz \"chip\"\n.text\nmain:\n    ldr  r0, =text\n    mov  r1, #0\nnext:\n    ldrb r2, [r0], #1\n    cmp  r2, #0\n    beq  end\n    add  r1, r1, #1\n    b    next\nend:\n    nop"
+      }
+    },
+    {
+      "id": "offset-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "r0 apunta a un arreglo de uint32_t. ¿Cómo lees el elemento 3?",
+        "en": "r0 points to an array of uint32_t. How do you read element 3?"
+      },
+      "quiz": {
+        "choices": [
+          "ldr r1, [r0, #3]",
+          "ldr r1, [r0, #12]",
+          "ldr r1, [r0, #4]",
+          "mov r1, r0"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Cada elemento ocupa 4 bytes: 3 × 4 = 12.",
+          "en": "Each element takes 4 bytes: 3 × 4 = 12."
+        }
+      }
+    }
+  ]
+}

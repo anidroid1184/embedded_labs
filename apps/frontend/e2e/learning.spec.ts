@@ -120,46 +120,101 @@ test('profile is saved, backed up, deleted and restored', async ({ page, context
   await expect(page.getByTestId('nav-profile')).toContainText('Ada')
 })
 
+/** Answers a step through the interface, as a student would. */
+async function solve(page: Page, step: ReturnType<typeof readLesson>) {
+  if (step.kind === 'match') {
+    for (const pair of step.match.pairs.keys()) {
+      await page.getByTestId(`left-${pair}`).click()
+      await page.getByTestId(`right-${pair}`).click()
+    }
+  }
+  if (step.kind === 'order') {
+    for (const line of step.order.lines.keys()) await page.getByTestId(`line-${line}`).click()
+  }
+  if (step.kind === 'quiz') await page.getByTestId(`choice-${step.quiz.answer}`).click()
+  if (step.kind === 'challenge') {
+    const { start, target, bitWidth } = step.challenge
+    for (let bit = 0; bit < bitWidth; bit += 1) {
+      if (((start ^ target) >> bit) & 1) await page.getByTestId(`bit-${bit}`).click()
+    }
+    await page.getByTestId('btn-check').click()
+  }
+  if (step.kind === 'asm') {
+    await page.getByTestId('code-editor').fill(step.asm.solution)
+    await page.getByTestId('asm-run').click()
+  }
+  if (step.kind === 'code') {
+    await page.getByTestId('code-editor').fill(step.program.solution)
+    await page.getByTestId('code-check').click()
+  }
+  if (step.kind === 'board') await page.getByTestId(`part-${step.board.part}`).click()
+  if (step.kind === 'debug') {
+    await page.getByTestId(`code-line-${step.debug.line}`).click()
+    await page.getByTestId('accuse').click()
+    const fixes = page.getByTestId('fix')
+    for (let index = 0; await fixes.count(); index += 1) await fixes.nth(index).click()
+    await expect(page.getByText('Fixed!')).toBeVisible()
+  }
+}
+
 test('a unit boss loses health with every right answer', async ({ page }) => {
-  const lesson = readLesson('07-firmware-structure/05-test-firmware-structure.json')
+  const lesson = readLesson('15-firmware-structure/05-test-firmware-structure.json')
   await page.goto(`/lessons/${lesson.slug}`)
   const boss = page.getByTestId('boss')
   await expect(boss).toContainText('Spaghetti Knot')
   await expect(boss).toContainText('5/5')
-  const next = page.getByTestId('btn-next')
+  // A wrong pair costs the first try, not the step
+  await page.getByTestId('left-0').click()
+  await page.getByTestId('right-1').click()
+  await expect(page.getByText('Those two do not go together.')).toBeVisible()
 
   for (const [index, step] of lesson.steps.entries()) {
-    if (step.kind === 'match') {
-      if (index === 0) {
-        // A wrong pair costs the first try, not the step
-        await page.getByTestId('left-0').click()
-        await page.getByTestId('right-1').click()
-        await expect(page.getByText('Those two do not go together.')).toBeVisible()
-      }
-      for (const pair of step.match.pairs.keys()) {
-        await page.getByTestId(`left-${pair}`).click()
-        await page.getByTestId(`right-${pair}`).click()
-      }
-    }
     if (step.kind === 'order') {
       await page.getByTestId('line-1').click()
       await expect(page.getByText('That is not number 1.')).toBeVisible()
-      for (const line of step.order.lines.keys()) await page.getByTestId(`line-${line}`).click()
     }
-    if (step.kind === 'quiz') await page.getByTestId(`choice-${step.quiz.answer}`).click()
-    if (step.kind === 'challenge') {
-      const { start, target, bitWidth } = step.challenge
-      for (let bit = 0; bit < bitWidth; bit += 1) {
-        if (((start ^ target) >> bit) & 1) await page.getByTestId(`bit-${bit}`).click()
-      }
-      await page.getByTestId('btn-check').click()
-    }
+    await solve(page, step)
     await expect(boss).toContainText(`${4 - index}/5`)
-    await next.click()
+    await page.getByTestId('btn-next').click()
   }
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('You debugged Spaghetti Knot')
   await expect(page.getByRole('img', { name: 'Signal: 2 of 3' })).toBeVisible()
   await expect(page.getByTestId('toast').first()).toBeVisible()
+})
+
+for (const file of [
+  '06-arduino/05-test-arduino.json',
+  '09-assembly-basics/05-test-assembly-basics.json',
+]) {
+  test(`the simulators grade the answers in ${file}`, async ({ page }) => {
+    const lesson = readLesson(file)
+    await page.goto(`/lessons/${lesson.slug}`)
+    for (const step of lesson.steps) {
+      await expect(page.getByTestId('btn-next')).toBeDisabled()
+      await solve(page, step)
+      await page.getByTestId('btn-next').click()
+    }
+    await expect(page.getByTestId('lesson-done')).toBeVisible()
+  })
+}
+
+test('the lab stops a program on a line and points at mistakes', async ({ page }) => {
+  await page.goto('/lab')
+  await page.getByTestId('code-step').click()
+  await page.getByTestId('code-line-9').click()
+  await page.getByTestId('toggle-stop').click()
+  await page.getByTestId('code-run').click()
+  await expect(page.locator('.code-view .is-current')).toContainText('delay(500);')
+  await expect(page.getByTestId('serial')).toHaveText('on')
+
+  await page.getByTestId('code-reset').click()
+  await page.getByTestId('code-editor').fill('void setup() {\n  missing = 1;\n}\nvoid loop() {}')
+  await page.getByTestId('code-run').click()
+  await expect(page.getByTestId('code-error')).toContainText('Line 2.')
+
+  await page.getByTestId('tab-asm').click()
+  await page.getByTestId('asm-run').click()
+  await expect(page.getByTestId('registers')).toContainText('0x00000037')
 })
 
 test('an arcade round is scored and its record is kept', async ({ page }) => {

@@ -1,0 +1,167 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000068",
+  "slug": "transistors-and-levels",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Transistores y niveles",
+    "en": "Transistors and levels"
+  },
+  "summary": {
+    "es": "Mover cargas grandes con un pin pequeño, y juntar 5 V con 3,3 V.",
+    "en": "Drive large loads from a small pin, and mix 5 V with 3.3 V."
+  },
+  "steps": [
+    {
+      "id": "switch",
+      "kind": "concept",
+      "title": {
+        "es": "Un interruptor sin dedos",
+        "en": "A switch without fingers"
+      },
+      "narration": {
+        "es": "Un MOSFET de canal N deja pasar corriente entre drenador y fuente cuando su puerta recibe voltaje. El pin solo mueve la puerta, que casi no consume. La corriente grande viene de otra fuente.",
+        "en": "An N-channel MOSFET lets current through from drain to source when its gate gets voltage. The pin only drives the gate, which takes almost nothing. The large current comes from another supply."
+      },
+      "tip": {
+        "es": "Busca uno «logic level»: se abre del todo con 3,3 o 5 V.",
+        "en": "Look for a “logic level” one: it opens fully with 3.3 or 5 V."
+      }
+    },
+    {
+      "id": "flyback",
+      "kind": "concept",
+      "title": {
+        "es": "El golpe de la bobina",
+        "en": "The kick of the coil"
+      },
+      "narration": {
+        "es": "Motores, relés y solenoides son bobinas: al cortarles la corriente devuelven un pico de voltaje que destruye el transistor. Un diodo en paralelo, al revés de la alimentación, le da un camino para apagarse.",
+        "en": "Motors, relays and solenoids are coils: cut their current and they return a voltage spike that destroys the transistor. A diode in parallel, reversed with respect to the supply, gives it a path to die down."
+      }
+    },
+    {
+      "id": "parts",
+      "kind": "match",
+      "title": {
+        "es": "Cada pieza en su sitio",
+        "en": "Each part in its place"
+      },
+      "narration": {
+        "es": "Une el problema con la pieza que lo resuelve.",
+        "en": "Match the problem with the part that solves it."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Un LED brilla demasiado",
+              "en": "An LED is too bright"
+            },
+            "right": {
+              "es": "Resistencia mayor",
+              "en": "Larger resistor"
+            }
+          },
+          {
+            "left": {
+              "es": "Un pin debe mover un motor",
+              "en": "A pin must drive a motor"
+            },
+            "right": "MOSFET"
+          },
+          {
+            "left": {
+              "es": "Pico de voltaje al apagar un relé",
+              "en": "Voltage spike when a relay turns off"
+            },
+            "right": {
+              "es": "Diodo",
+              "en": "Diode"
+            }
+          },
+          {
+            "left": {
+              "es": "Una entrada cambia sola",
+              "en": "An input changes by itself"
+            },
+            "right": "Pull-up"
+          },
+          {
+            "left": {
+              "es": "El voltaje cae cuando el chip trabaja",
+              "en": "The voltage dips when the chip works"
+            },
+            "right": {
+              "es": "Condensador",
+              "en": "Capacitor"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "levels",
+      "kind": "concept",
+      "title": {
+        "es": "3,3 V no es 5 V",
+        "en": "3.3 V is not 5 V"
+      },
+      "narration": {
+        "es": "Un pin de 3,3 V suele hacerse entender por una entrada de 5 V del UNO, que lee 1 desde 3 V. Al revés no: 5 V en un pin del ESP32 o de la Pico lo daña. Usa un divisor para una señal lenta o un conversor de niveles para un bus.",
+        "en": "A 3.3 V pin is usually understood by a 5 V input on the UNO, which reads 1 from 3 V up. Not the other way around: 5 V into an ESP32 or Pico pin damages it. Use a divider for a slow signal or a level shifter for a bus."
+      }
+    },
+    {
+      "id": "relay-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Un relé pide 70 mA. ¿Cómo lo conectas a un ESP32?",
+        "en": "A relay needs 70 mA. How do you connect it to an ESP32?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Directo al pin",
+            "en": "Straight to the pin"
+          },
+          {
+            "es": "A dos pines a la vez",
+            "en": "To two pins at once"
+          },
+          {
+            "es": "Con un transistor y un diodo",
+            "en": "Through a transistor and a diode"
+          },
+          {
+            "es": "Con una resistencia de 10 kΩ",
+            "en": "Through a 10 kΩ resistor"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "El transistor pone la corriente y el diodo protege del pico al apagar.",
+          "en": "The transistor supplies the current and the diode protects from the spike when turning off."
+        }
+      }
+    },
+    {
+      "id": "datasheet",
+      "kind": "concept",
+      "title": {
+        "es": "Leer una hoja de datos",
+        "en": "Reading a datasheet"
+      },
+      "narration": {
+        "es": "No se lee entera. Mira primero el resumen, los límites absolutos, las condiciones recomendadas, el diagrama de pines y el circuito típico. El resto, cuando lo necesites.",
+        "en": "You do not read all of it. Start with the summary, the absolute maximum ratings, the recommended conditions, the pinout and the typical circuit. The rest, when you need it."
+      }
+    }
+  ]
+}

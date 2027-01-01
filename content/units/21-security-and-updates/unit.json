@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "security-and-updates",
+  "stage": {
+    "es": "Conectados",
+    "en": "Connected"
+  },
+  "title": {
+    "es": "Seguridad y actualizaciones",
+    "en": "Security and updates"
+  },
+  "summary": {
+    "es": "Un aparato conectado también es una puerta. Aprende a cerrarla.",
+    "en": "A connected device is also a door. Learn to close it."
+  },
+  "boss": {
+    "es": "Puerta Abierta",
+    "en": "Open Door"
+  },
+  "links": [
+    {
+      "title": "OWASP Internet of Things",
+      "url": "https://owasp.org/www-project-internet-of-things/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Los fallos más comunes en aparatos conectados.",
+        "en": "The most common flaws in connected devices."
+      }
+    },
+    {
+      "title": "Security overview (ESP-IDF)",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.2/esp32/security/security.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Arranque seguro y cifrado de Flash en el ESP32.",
+        "en": "Secure boot and Flash encryption on the ESP32."
+      }
+    },
+    {
+      "title": "Bootloader (ESP-IDF)",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/bootloader.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Cómo elige el ESP32 qué versión arrancar.",
+        "en": "How the ESP32 picks which version to start."
+      }
+    }
+  ]
+}

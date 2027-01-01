@@ -1,0 +1,151 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000070",
+  "slug": "sized-types",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Tipos con tamaño",
+    "en": "Types with a size"
+  },
+  "summary": {
+    "es": "Cuánto cabe en cada variable y qué pasa cuando se desborda.",
+    "en": "How much fits in each variable, and what happens when it overflows."
+  },
+  "steps": [
+    {
+      "id": "stdint",
+      "kind": "concept",
+      "title": {
+        "es": "int no dice cuánto mide",
+        "en": "int does not say how big it is"
+      },
+      "narration": {
+        "es": "En un Arduino UNO, un int tiene 16 bits. En un ESP32, 32. Por eso el firmware usa los tipos de <stdint.h>, que llevan el tamaño en el nombre.",
+        "en": "On an Arduino UNO an int has 16 bits. On an ESP32, 32. That is why firmware uses the types in <stdint.h>, which carry their size in the name."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Tipo",
+            "en": "Type"
+          },
+          {
+            "es": "Bytes",
+            "en": "Bytes"
+          },
+          {
+            "es": "Desde",
+            "en": "From"
+          },
+          {
+            "es": "Hasta",
+            "en": "To"
+          }
+        ],
+        "rows": [
+          [
+            "uint8_t",
+            "1",
+            "0",
+            "255"
+          ],
+          [
+            "int8_t",
+            "1",
+            "−128",
+            "127"
+          ],
+          [
+            "uint16_t",
+            "2",
+            "0",
+            "65 535"
+          ],
+          [
+            "int16_t",
+            "2",
+            "−32 768",
+            "32 767"
+          ],
+          [
+            "uint32_t",
+            "4",
+            "0",
+            "4 294 967 295"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "wrap",
+      "kind": "code_run",
+      "title": {
+        "es": "Dar la vuelta",
+        "en": "Wrapping around"
+      },
+      "narration": {
+        "es": "Avanza paso a paso y mira la variable level. Después de 255 viene 0: no hay aviso ni error.",
+        "en": "Go step by step and watch the variable level. After 255 comes 0: no warning, no error."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nint main(void) {\n  uint8_t level = 253;\n  for (int i = 0; i < 5; i++) {\n    level++;\n    printf(\"%d\\n\", level);\n  }\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "seconds-bug",
+      "kind": "debug",
+      "title": {
+        "es": "El cronómetro negativo",
+        "en": "The negative stopwatch"
+      },
+      "narration": {
+        "es": "En una placa con int de 16 bits, 40 segundos deberían ser 40000 ms. Sale −25536. Encuentra la línea.",
+        "en": "On a board with a 16-bit int, 40 seconds should be 40000 ms. It prints −25536. Find the line."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nint main(void) {\n  uint8_t seconds = 40;\n  int milliseconds = seconds * 1000;\n  printf(\"%ld\\n\", milliseconds);\n  return 0;\n}",
+        "goal": {
+          "output": "40000"
+        },
+        "line": 6,
+        "fixes": [
+          "uint8_t milliseconds = seconds * 1000;",
+          "int32_t milliseconds = seconds * 1000;",
+          "int32_t milliseconds = (int32_t)seconds * 1000;",
+          "int milliseconds = seconds * 1000L;"
+        ],
+        "explanation": {
+          "es": "No basta con guardar en 32 bits: la multiplicación se hace con int de 16 bits y ya llega rota. Hay que convertir antes de multiplicar.",
+          "en": "Storing it in 32 bits is not enough: the multiplication happens in 16-bit int and is already broken. Convert before you multiply."
+        }
+      }
+    },
+    {
+      "id": "pick-type",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Vas a contar milisegundos desde el arranque. ¿Qué tipo usas?",
+        "en": "You are going to count milliseconds since startup. Which type?"
+      },
+      "quiz": {
+        "choices": [
+          "uint8_t",
+          "int16_t",
+          "uint16_t",
+          "uint32_t"
+        ],
+        "answer": 3,
+        "explanation": {
+          "es": "Con 16 bits se acaba en 65 segundos. Con 32 dura 49 días.",
+          "en": "With 16 bits it runs out after 65 seconds. With 32 it lasts 49 days."
+        }
+      }
+    }
+  ]
+}

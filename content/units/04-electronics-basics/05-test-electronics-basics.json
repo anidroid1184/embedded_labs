@@ -1,0 +1,163 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000069",
+  "slug": "test-electronics-basics",
+  "kind": "test",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "Calcula, conecta y protege.",
+    "en": "Calculate, connect and protect."
+  },
+  "steps": [
+    {
+      "id": "t-ohm",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué corriente pasa por 1 kΩ con 3,3 V?",
+        "en": "What current flows through 1 kΩ at 3.3 V?"
+      },
+      "quiz": {
+        "choices": [
+          "0.33 mA",
+          "3.3 mA",
+          "33 mA",
+          "330 mA"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "3,3 V / 1 kΩ = 3,3 mA.",
+          "en": "3.3 V / 1 kΩ = 3.3 mA."
+        }
+      }
+    },
+    {
+      "id": "t-led",
+      "kind": "code",
+      "title": {
+        "es": "Elige la resistencia",
+        "en": "Choose the resistor"
+      },
+      "narration": {
+        "es": "Devuelve los ohmios para un LED: (fuente − LED) / corriente, en milivoltios y miliamperios. Debe imprimir 300 y 260.",
+        "en": "Return the ohms for an LED: (supply − LED) / current, in millivolts and milliamps. It must print 300 and 260."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint led_resistor(int supply_mv, int led_mv, int current_ma) {\n  return supply_mv / current_ma;\n}\n\nint main(void) {\n  printf(\"%d\\n\", led_resistor(5000, 2000, 10));\n  printf(\"%d\\n\", led_resistor(3300, 2000, 5));\n  return 0;\n}",
+        "goal": {
+          "output": "300\n260"
+        },
+        "hint": {
+          "es": "La resistencia solo recibe lo que el LED deja.",
+          "en": "The resistor only gets what the LED leaves."
+        },
+        "solution": "#include <stdio.h>\n\nint led_resistor(int supply_mv, int led_mv, int current_ma) {\n  return (supply_mv - led_mv) / current_ma;\n}\n\nint main(void) {\n  printf(\"%d\\n\", led_resistor(5000, 2000, 10));\n  printf(\"%d\\n\", led_resistor(3300, 2000, 5));\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "t-regulator",
+      "kind": "board",
+      "title": {
+        "es": "¿Quién baja el voltaje?",
+        "en": "Who lowers the voltage?"
+      },
+      "narration": {
+        "es": "Conectas 9 V al jack de un Arduino UNO. Encuentra la pieza que los convierte en 5 V.",
+        "en": "You plug 9 V into the jack of an Arduino UNO. Find the part that turns them into 5 V."
+      },
+      "board": {
+        "board": "uno",
+        "part": "regulator"
+      }
+    },
+    {
+      "id": "t-float",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Un botón va del pin a tierra, sin nada más. ¿Qué lee el pin cuando nadie pulsa?",
+        "en": "A button goes from the pin to ground, and nothing else. What does the pin read when nobody presses?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Siempre 0",
+            "en": "Always 0"
+          },
+          {
+            "es": "Siempre 1",
+            "en": "Always 1"
+          },
+          {
+            "es": "Cualquier cosa",
+            "en": "Anything"
+          },
+          {
+            "es": "La mitad",
+            "en": "Half"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Está flotando. Le falta un pull-up, externo o interno.",
+          "en": "It is floating. It needs a pull-up, external or internal."
+        }
+      }
+    },
+    {
+      "id": "t-match",
+      "kind": "match",
+      "title": {
+        "es": "Une fórmula y uso",
+        "en": "Match formula and use"
+      },
+      "narration": {
+        "es": "Une cada cuenta con lo que calcula.",
+        "en": "Match each sum with what it works out."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "V / R",
+            "right": {
+              "es": "Corriente",
+              "en": "Current"
+            }
+          },
+          {
+            "left": "(V − V LED) / I",
+            "right": {
+              "es": "Resistencia del LED",
+              "en": "LED resistor"
+            }
+          },
+          {
+            "left": "V × R2 / (R1 + R2)",
+            "right": {
+              "es": "Punto medio del divisor",
+              "en": "Middle of the divider"
+            }
+          },
+          {
+            "left": "V × I",
+            "right": {
+              "es": "Potencia",
+              "en": "Power"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

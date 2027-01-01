@@ -1,0 +1,200 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000023",
+  "slug": "digital-output",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 8,
+  "title": {
+    "es": "Salidas digitales",
+    "en": "Digital outputs"
+  },
+  "summary": {
+    "es": "Configurar un pin y encender un LED, registro por registro.",
+    "en": "Configure a pin and light an LED, register by register."
+  },
+  "steps": [
+    {
+      "id": "two-registers",
+      "kind": "concept",
+      "title": {
+        "es": "Dirección y valor",
+        "en": "Direction and value"
+      },
+      "narration": {
+        "es": "Un pin se controla con al menos dos registros. Uno dice si es entrada o salida y el otro qué nivel sacar. Los nombres cambian en cada chip: aquí usamos PORT_DIR y PORT_OUT como ejemplo.",
+        "en": "A pin is controlled by at least two registers. One says whether it is an input or an output, the other which level to drive. Names change with each chip: here we use PORT_DIR and PORT_OUT as an example."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Chip",
+            "en": "Chip"
+          },
+          {
+            "es": "Dirección",
+            "en": "Direction"
+          },
+          {
+            "es": "Salida",
+            "en": "Output"
+          }
+        ],
+        "rows": [
+          [
+            "AVR",
+            "DDRB",
+            "PORTB"
+          ],
+          [
+            "STM32F4",
+            "GPIOx_MODER",
+            "GPIOx_ODR"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "blink",
+      "kind": "concept",
+      "title": {
+        "es": "El primer programa de todos",
+        "en": "Everybody's first program"
+      },
+      "narration": {
+        "es": "Primero se configura el pin una vez. Luego el bucle lo invierte para siempre.",
+        "en": "First you configure the pin once. Then the loop toggles it forever."
+      },
+      "code": {
+        "language": "c",
+        "source": "PORT_DIR |= (1U << 2);       // pin 2 is an output\n\nwhile (1) {\n    PORT_OUT ^= (1U << 2);\n    delay_ms(500);\n}"
+      }
+    },
+    {
+      "id": "resistor",
+      "kind": "concept",
+      "title": {
+        "es": "Un LED necesita resistencia",
+        "en": "An LED needs a resistor"
+      },
+      "narration": {
+        "es": "Sin resistencia, el LED pide más corriente de la que el pin puede dar y se dañan los dos. Con 3,3 V, un LED rojo de 2 V y 5 mA: (3,3 − 2) / 0,005 = 260 Ω. Usa 270 o 330 Ω.",
+        "en": "Without a resistor, the LED asks for more current than the pin can give and both get damaged. With 3.3 V, a 2 V red LED and 5 mA: (3.3 − 2) / 0.005 = 260 Ω. Use 270 or 330 Ω."
+      }
+    },
+    {
+      "id": "pattern",
+      "kind": "challenge",
+      "title": {
+        "es": "Enciende un patrón",
+        "en": "Light a pattern"
+      },
+      "narration": {
+        "es": "Enciende solo los pines pares: 0, 2, 4 y 6.",
+        "en": "Light only the even pins: 0, 2, 4 and 6."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 85,
+        "hint": {
+          "es": "0101 en cada mitad.",
+          "en": "0101 in each half."
+        },
+        "leds": true
+      }
+    },
+    {
+      "id": "blink-order",
+      "kind": "order",
+      "title": {
+        "es": "Arma el parpadeo",
+        "en": "Build the blink"
+      },
+      "narration": {
+        "es": "Ordena las líneas para que el LED parpadee para siempre.",
+        "en": "Order the lines so the LED blinks forever."
+      },
+      "order": {
+        "lines": [
+          "PORT_DIR |= (1U << 2);",
+          "while (1) {",
+          "    PORT_OUT ^= (1U << 2);",
+          "    delay_ms(500);",
+          "}"
+        ],
+        "explanation": {
+          "es": "El pin se configura una sola vez, antes del bucle.",
+          "en": "The pin is configured only once, before the loop."
+        }
+      }
+    },
+    {
+      "id": "output-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Escribes 1 en PORT_OUT, pero el LED no enciende. ¿Qué revisas primero en el código?",
+        "en": "You write 1 to PORT_OUT but the LED stays off. What do you check first in the code?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Que el pin esté configurado como salida",
+            "en": "That the pin is configured as an output"
+          },
+          {
+            "es": "Que la variable sea const",
+            "en": "That the variable is const"
+          },
+          {
+            "es": "Que el chip sea big-endian",
+            "en": "That the chip is big-endian"
+          },
+          {
+            "es": "Que haya un delay",
+            "en": "That there is a delay"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "Casi todos los pines arrancan como entrada. En un STM32 revisa también que el reloj del puerto esté activo.",
+          "en": "Almost all pins start as inputs. On an STM32 also check that the port clock is enabled."
+        }
+      }
+    },
+    {
+      "id": "chase",
+      "kind": "code",
+      "title": {
+        "es": "Luces en fila",
+        "en": "Lights in a row"
+      },
+      "narration": {
+        "es": "Enciende los pines 8, 9, 10 y 11, uno por uno y cada 200 ms, sin apagar los anteriores. Al final quedan los cuatro encendidos.",
+        "en": "Turn on pins 8, 9, 10 and 11, one by one and every 200 ms, without turning off the earlier ones. All four end up on."
+      },
+      "program": {
+        "source": "void setup() {\n  for (int pin = 8; pin <= 11; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n  // turn them on one by one\n}\n\nvoid loop() {\n  delay(100);\n}",
+        "board": "uno",
+        "runMs": 1500,
+        "goal": {
+          "pins": {
+            "8": 255,
+            "9": 255,
+            "10": 255,
+            "11": 255
+          }
+        },
+        "hint": {
+          "es": "Otro for igual, con digitalWrite y delay dentro.",
+          "en": "Another for like that one, with digitalWrite and delay inside."
+        },
+        "solution": "void setup() {\n  for (int pin = 8; pin <= 11; pin++) {\n    pinMode(pin, OUTPUT);\n  }\n  for (int pin = 8; pin <= 11; pin++) {\n    digitalWrite(pin, HIGH);\n    delay(200);\n  }\n}\n\nvoid loop() {\n  delay(100);\n}"
+      }
+    }
+  ]
+}

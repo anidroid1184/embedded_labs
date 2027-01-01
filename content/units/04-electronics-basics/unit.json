@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "electronics-basics",
+  "stage": {
+    "es": "Bases digitales",
+    "en": "Digital basics"
+  },
+  "title": {
+    "es": "Electrónica mínima",
+    "en": "Just enough electronics"
+  },
+  "summary": {
+    "es": "Lo que hay que saber de circuitos para conectar cosas a un pin sin quemarlo.",
+    "en": "What you need to know about circuits to connect things to a pin without burning it."
+  },
+  "boss": {
+    "es": "Corto Circuito",
+    "en": "Shorty Circuit"
+  },
+  "links": [
+    {
+      "title": "Resistores en serie y en paralelo (OpenStax)",
+      "url": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-2-resistores-en-serie-y-en-paralelo",
+      "kind": "book",
+      "lang": "es",
+      "note": {
+        "es": "Física universitaria, libro gratuito.",
+        "en": "University physics, a free textbook."
+      }
+    },
+    {
+      "title": "Pull-up Resistors",
+      "url": "https://learn.sparkfun.com/tutorials/pull-up-resistors/all",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Por qué flota un pin y qué valor de resistencia usar.",
+        "en": "Why a pin floats and which resistor value to use."
+      }
+    },
+    {
+      "title": "Logic Levels",
+      "url": "https://learn.sparkfun.com/tutorials/logic-levels/all.pdf",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Qué voltaje cuenta como 0 y cuál como 1.",
+        "en": "Which voltage counts as 0 and which as 1."
+      }
+    },
+    {
+      "title": "Integrated Circuits",
+      "url": "https://learn.sparkfun.com/tutorials/integrated-circuits/all",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Encapsulados, pines y qué hay dentro de un chip.",
+        "en": "Packages, pins and what is inside a chip."
+      }
+    }
+  ]
+}

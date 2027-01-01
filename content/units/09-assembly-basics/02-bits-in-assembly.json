@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000081",
+  "slug": "bits-in-assembly",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Bits en ensamblador",
+    "en": "Bits in assembly"
+  },
+  "summary": {
+    "es": "AND, OR, XOR y desplazamientos con sus nombres de ARM.",
+    "en": "AND, OR, XOR and shifts under their ARM names."
+  },
+  "steps": [
+    {
+      "id": "names",
+      "kind": "match",
+      "title": {
+        "es": "Los mismos de siempre",
+        "en": "The same old friends"
+      },
+      "narration": {
+        "es": "Une cada operador de C con su instrucción.",
+        "en": "Match each C operator with its instruction."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "&",
+            "right": "and"
+          },
+          {
+            "left": "|",
+            "right": "orr"
+          },
+          {
+            "left": "^",
+            "right": "eor"
+          },
+          {
+            "left": "& ~",
+            "right": "bic"
+          },
+          {
+            "left": "<<",
+            "right": "lsl"
+          },
+          {
+            "left": ">>",
+            "right": "lsr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mask-asm",
+      "kind": "asm_run",
+      "title": {
+        "es": "Encender y apagar",
+        "en": "Set and clear"
+      },
+      "narration": {
+        "es": "El patrón de la unidad 3, ahora sin C. Ve paso a paso y mira r0.",
+        "en": "The pattern from unit 3, now without C. Go step by step and watch r0."
+      },
+      "asm": {
+        "source": "main:\n    mov  r0, #0        @ our register\n    mov  r1, #1\n    lsl  r1, r1, #5    @ mask: 1 << 5\n    orr  r0, r0, r1    @ set bit 5\n    orr  r0, r0, #3    @ set bits 1 and 0\n    bic  r0, r0, r1    @ clear bit 5"
+      }
+    },
+    {
+      "id": "nibble",
+      "kind": "asm",
+      "title": {
+        "es": "Saca el nibble alto",
+        "en": "Take the high nibble"
+      },
+      "narration": {
+        "es": "r0 vale 0xA7. Deja en r1 solo el nibble alto, es decir, 0xA.",
+        "en": "r0 holds 0xA7. Leave only the high nibble in r1, that is, 0xA."
+      },
+      "asm": {
+        "source": "main:\n    mov  r0, #0xA7\n    mov  r1, #0        @ change this",
+        "goal": {
+          "regs": {
+            "r0": 167,
+            "r1": 10
+          }
+        },
+        "hint": {
+          "es": "Desplaza r0 cuatro lugares a la derecha y guarda en r1.",
+          "en": "Shift r0 four places to the right and store in r1."
+        },
+        "solution": "main:\n    mov  r0, #0xA7\n    lsr  r1, r0, #4"
+      }
+    },
+    {
+      "id": "times-ten",
+      "kind": "asm",
+      "title": {
+        "es": "Por 10 sin multiplicar",
+        "en": "Times 10 without multiplying"
+      },
+      "narration": {
+        "es": "10x = 8x + 2x. Con dos desplazamientos y una suma, deja en r3 diez veces r0.",
+        "en": "10x = 8x + 2x. With two shifts and one addition, leave ten times r0 in r3."
+      },
+      "tip": {
+        "es": "El compilador hace este mismo truco cuando escribes x * 10.",
+        "en": "The compiler does this same trick when you write x * 10."
+      },
+      "asm": {
+        "source": "main:\n    mov  r0, #7\n    lsl  r1, r0, #3    @ r1 = 8 * r0\n    @ two lines missing",
+        "goal": {
+          "regs": {
+            "r0": 7,
+            "r1": 56,
+            "r2": 14,
+            "r3": 70
+          }
+        },
+        "hint": {
+          "es": "lsl con #1 multiplica por 2. Ponlo en r2 y suma en r3.",
+          "en": "lsl with #1 multiplies by 2. Put it in r2 and add into r3."
+        },
+        "solution": "main:\n    mov  r0, #7\n    lsl  r1, r0, #3\n    lsl  r2, r0, #1\n    add  r3, r1, r2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000111",
+  "slug": "input-is-hostile",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 8,
+  "title": {
+    "es": "Desconfía de lo que llega",
+    "en": "Distrust what arrives"
+  },
+  "summary": {
+    "es": "El desbordamiento de búfer, el fallo clásico de C.",
+    "en": "The buffer overflow, the classic flaw of C."
+  },
+  "steps": [
+    {
+      "id": "overflow",
+      "kind": "concept",
+      "title": {
+        "es": "Un texto más largo que su cajón",
+        "en": "A string longer than its drawer"
+      },
+      "narration": {
+        "es": "Si copias sin mirar el tamaño, lo que sobra pisa la memoria de al lado: otra variable, o la dirección de retorno en la pila. Un atacante elige con cuidado esos bytes y el chip ejecuta lo suyo.",
+        "en": "If you copy without checking the size, what is left over runs into the memory next door: another variable, or the return address on the stack. An attacker picks those bytes with care and the chip runs theirs."
+      }
+    },
+    {
+      "id": "overflow-bug",
+      "kind": "debug",
+      "title": {
+        "es": "El nombre demasiado largo",
+        "en": "The name that is too long"
+      },
+      "narration": {
+        "es": "name tiene 8 lugares y llega «livingroom». Debería guardar «livingr» y el 0 final.",
+        "en": "name has 8 places and “livingroom” arrives. It should store “livingr” and the final 0."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n\nchar name[8];\n\nvoid save_name(const char *input) {\n  int i = 0;\n  while (input[i] != 0) {\n    name[i] = input[i];\n    i++;\n  }\n  name[i] = 0;\n}\n\nint main(void) {\n  save_name(\"livingroom\");\n  printf(\"%s\\n\", name);\n  return 0;\n}",
+        "goal": {
+          "output": "livingr"
+        },
+        "line": 7,
+        "fixes": [
+          "while (input[i] != 0 && i < 7) {",
+          "while (input[i] != 0 && i < 8) {",
+          "while (input[i] != 0 && i < 10) {"
+        ],
+        "explanation": {
+          "es": "Hay que dejar un lugar para el 0: hasta 7 letras en 8 bytes. Con i < 8, el 0 final cae fuera.",
+          "en": "One place must be kept for the 0: up to 7 letters in 8 bytes. With i < 8, the final 0 lands outside."
+        }
+      }
+    },
+    {
+      "id": "validate-length",
+      "kind": "code",
+      "title": {
+        "es": "No creas la longitud",
+        "en": "Do not believe the length"
+      },
+      "narration": {
+        "es": "El primer byte del paquete dice cuántos datos vienen. Un atacante escribe 200. Devuelve −1 si la longitud no cabe en 4. Debe imprimir 3 −1.",
+        "en": "The first byte of the packet says how much data comes. An attacker writes 200. Return −1 if the length does not fit in 4. It must print 3 -1."
+      },
+      "tip": {
+        "es": "Heartbleed, uno de los fallos más famosos de internet, fue justo esto: creer una longitud que escribió otro.",
+        "en": "Heartbleed, one of the most famous flaws on the internet, was exactly this: believing a length that someone else wrote."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t honest[5] = {3, 10, 20, 30, 0};\nuint8_t evil[5]   = {200, 1, 2, 3, 4};\n\nint data_length(uint8_t *packet) {\n  return packet[0];\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", data_length(honest), data_length(evil));\n  return 0;\n}",
+        "goal": {
+          "output": "3 -1"
+        },
+        "hint": {
+          "es": "Compara packet[0] con 4 antes de devolverlo.",
+          "en": "Compare packet[0] with 4 before returning it."
+        },
+        "solution": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t honest[5] = {3, 10, 20, 30, 0};\nuint8_t evil[5]   = {200, 1, 2, 3, 4};\n\nint data_length(uint8_t *packet) {\n  if (packet[0] > 4) return -1;\n  return packet[0];\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", data_length(honest), data_length(evil));\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "strcpy",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Cuál copia respeta el tamaño del destino?",
+        "en": "Which copy respects the size of the destination?"
+      },
+      "quiz": {
+        "choices": [
+          "strcpy(dst, src)",
+          "sprintf(dst, \"%s\", src)",
+          "snprintf(dst, sizeof(dst), \"%s\", src)",
+          "gets(dst)"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Recibe el tamaño y siempre deja el 0 final, si dst es un arreglo.",
+          "en": "It takes the size and always leaves the final 0, if dst is an array."
+        }
+      }
+    }
+  ]
+}

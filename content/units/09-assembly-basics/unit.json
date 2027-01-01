@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "assembly-basics",
+  "stage": {
+    "es": "Dentro del procesador",
+    "en": "Inside the processor"
+  },
+  "title": {
+    "es": "Ensamblador desde cero",
+    "en": "Assembly from scratch"
+  },
+  "summary": {
+    "es": "El idioma real del procesador: registros, cuentas, comparaciones y saltos.",
+    "en": "The real language of the processor: registers, arithmetic, comparisons and jumps."
+  },
+  "boss": {
+    "es": "Bandera Perdida",
+    "en": "Lost Flag"
+  },
+  "links": [
+    {
+      "title": "Writing ARM Assembly",
+      "url": "https://azeria-labs.com/writing-arm-assembly-part-1",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "El tutorial de ARM más recomendado, con dibujos.",
+        "en": "The most recommended ARM tutorial, with drawings."
+      }
+    },
+    {
+      "title": "Assembly Basics Cheatsheet",
+      "url": "https://azeria-labs.com/assembly-basics-cheatsheet/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Las instrucciones en una hoja para tener al lado.",
+        "en": "The instructions on one sheet, to keep by your side."
+      }
+    },
+    {
+      "title": "CPUlator",
+      "url": "https://ecse324.ece.mcgill.ca/simulator/",
+      "kind": "tool",
+      "lang": "en",
+      "note": {
+        "es": "Simulador completo de ARM en el navegador, para programas más largos.",
+        "en": "A full ARM simulator in the browser, for longer programs."
+      }
+    },
+    {
+      "title": "ARM-ASM-Tutorial",
+      "url": "https://www.mikrocontroller.net/articles/ARM-ASM-Tutorial",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Ensamblador en un microcontrolador real, muy detallado.",
+        "en": "Assembly on a real microcontroller, in great detail."
+      }
+    }
+  ]
+}

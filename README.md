@@ -2,7 +2,7 @@
 
 **Open it here:** https://anidroid1184.github.io/embedded_labs/
 
-**Open-source side project** — a visual lab for learning low-level programming: from the first bit to registers, interrupts, drivers, an RTOS and a complete device.
+**Open-source side project** — a visual lab for learning low-level programming: from the first bit to C, Arduino, ARM assembly, an RTOS, the ESP32 and a complete product. With simulators that run in your browser.
 
 > Prototype bootstrapped with AI assistance (Cursor). The goal is learning by building: real infrastructure, a visual frontend, and lesson content you extend yourself.
 
@@ -14,13 +14,32 @@ Masks, shifts and registers are usually taught with static tables, and they are 
 
 ## What it does
 
-- **A path of 12 units and 64 short lessons**, from "what is a bit" to a finished thermostat
+- **A path of 24 units and 124 short lessons** in seven stages, from "what is a bit" to embedded Linux and a finished thermostat
+- **An ARM assembly simulator**: step forwards and backwards, and watch registers, flags, memory, the stack and eight LEDs
+- **A C and Arduino simulator with a debugger**: breakpoints, variables, serial output, buttons and knobs
+- **Debugging exercises**: a program fails, you step through it, find the faulty line and choose the repair, which is really run
+- **3D boards**: turn an Arduino UNO, an ESP32 or a Raspberry Pi Pico, ask what each part does and watch your program light its pins
 - **Watch bits transform** step by step: AND, OR, XOR, NOT, masks and shifts
-- **Practice in every lesson**: flip real bits, answer, match pairs and put code in order
+- **Practice in every lesson**: flip real bits, write code, answer, match pairs and put lines in order
 - **It plays like a game**: Nibble the chip keeps you company, and there are levels, daily missions, badges, a streak and a bug to defeat at the end of each unit
 - **Arcade**: one-minute rounds to get fast at binary, hexadecimal and operators
+- **A library of chosen links** in every unit: official documentation, free books, courses and tools
 - **Spanish and English**, with a language toggle that is remembered
 - **Your profile and progress**: in the browser on the published demo, in Postgres when you run the full stack. A backup moves them to another device
+
+**Write and debug a program, and see it on the board**
+
+![A traffic light running on a 3D Arduino UNO](docs/lab.jpg)
+
+**Run ARM assembly one instruction at a time**
+
+![The assembly simulator with its registers, flags and LEDs](docs/assembly.jpg)
+
+**Find the bug**
+
+![A debugging exercise: the program should print 25 and walks out of an array](docs/debug.jpg)
+
+**Beat the boss of each unit**
 
 ![A unit boss in Embedded Labs](docs/boss.jpg)
 
@@ -28,18 +47,37 @@ Masks, shifts and registers are usually taught with static tables, and they are 
 
 | | Unit | You learn |
 |---|---|---|
+| | **Digital basics** | |
 | 1 | Bits and numbers | Binary, hexadecimal, negative numbers |
 | 2 | Bitwise operations | Operators, masks, shifts and their traps |
-| 3 | Changing bits | Set, clear, toggle and read bits and fields |
-| 4 | Registers and memory | Memory-mapped registers, `volatile`, Flash and RAM |
-| 5 | Pins and time | Inputs, outputs, debounce, timers, PWM, ADC |
-| 6 | Interrupts and communication | Interrupts, UART, SPI, I2C |
-| 7 | Well-organized firmware | State machines, ring buffers, watchdog |
-| 8 | Drivers and sensors | Write a driver, read a sensor, CRC, save settings |
-| 9 | Power and clocks | Clock tree, sleep modes, battery life, DMA |
-| 10 | Real-time systems | Tasks, priorities, mutexes, queues |
+| 3 | Changing specific bits | Set, clear, toggle and read bits and fields |
+| 4 | Just enough electronics | Ohm's law, LEDs, dividers, pull-ups, transistors |
+| | **C and Arduino** | |
+| 5 | C for microcontrollers | Sized types, pointers, arrays, structs, the toolchain |
+| 6 | Arduino, inside out | The board, digital and analog pins, serial, `millis()`, registers underneath |
+| 7 | Registers and memory | Memory-mapped registers, `volatile`, Flash and RAM |
+| 8 | Pins and time | Inputs, outputs, debounce, timers, PWM, ADC |
+| | **Inside the processor** | |
+| 9 | Assembly from scratch | Registers, flags, branches and loops in ARM |
+| 10 | Assembly in practice | Memory, stack, functions, GPIO, reading the compiler |
 | 11 | Startup and debugging | Before `main()`, memory use, HardFault, tools |
-| 12 | Final project | A thermostat, from the idea to failing safely |
+| | **Talking to the world** | |
+| 12 | Interrupts and communication | Interrupts, UART, SPI, I2C |
+| 13 | Drivers and sensors | Write a driver, read a sensor, CRC, save settings |
+| 14 | Motors and control | H bridge, servos, steppers, PID |
+| | **Professional firmware** | |
+| 15 | Well-organized firmware | State machines, ring buffers, watchdog |
+| 16 | Power and clocks | Clock tree, sleep modes, battery life, DMA |
+| 17 | Real-time systems | Tasks, priorities, mutexes, queues |
+| 18 | Testing and quality | Unit tests, fakes, static analysis, releases |
+| | **Connected** | |
+| 19 | ESP32 | Pins, peripherals, two cores, deep sleep |
+| 20 | Networks and IoT | Wi-Fi, HTTP, MQTT, Bluetooth, data formats |
+| 21 | Security and updates | Threats, buffer overflows, cryptography, OTA |
+| | **From prototype to product** | |
+| 22 | From breadboard to board | Schematic, layout, first power-on, manufacturing |
+| 23 | Embedded Linux | Boot chain, device tree, `/dev`, Buildroot and Yocto |
+| 24 | Final project: a thermostat | A thermostat, from the idea to failing safely |
 
 ## How it is made
 
@@ -48,6 +86,8 @@ Masks, shifts and registers are usually taught with static tables, and they are 
 | Frontend | Vite, React, TypeScript | `apps/frontend` |
 | Backend | Python, FastAPI, SQLModel, Alembic | `apps/backend` |
 | Database | Postgres | `docker-compose.yml` |
+| Simulators | Written for this project in TypeScript, no server needed | `apps/frontend/src/shared/asm`, `shared/minic` |
+| 3D boards | three.js, loaded only when a board is shown | `apps/frontend/src/features/board` |
 | Lessons | Bilingual JSON, checked with JSON Schema | `content/units` |
 
 The web app is organized by feature:
@@ -60,8 +100,10 @@ apps/frontend/src/
 │   ├── lesson/          # lesson player, one component per kind of step
 │   ├── game/            # XP, levels, missions, badges, mascot
 │   ├── arcade/          # one-minute games
+│   ├── lab/             # the simulators on screen: editor, debugger, registers
+│   ├── board/           # the 3D boards (three.js)
 │   └── student/         # profile, and where the data is saved
-├── shared/              # bit engine, languages, sound
+├── shared/              # bit engine, ARM simulator, C interpreter, languages, sound
 └── styles/
 ```
 
@@ -69,7 +111,9 @@ The published demo is the static frontend with the lessons bundled, so it needs 
 
 ## Status
 
-v0.4, in progress. The path is complete and playable. The lessons have not been reviewed by an embedded engineer yet: if you find a mistake, please open an issue.
+v0.5, in progress. The path is complete and playable. The lessons have not been reviewed by an embedded engineer yet: if you find a mistake, please open an issue.
+
+The simulators are for learning, not exact copies of a chip. The assembly one covers the common ARM Cortex-M instructions. The C one covers the language without `struct`, and the basic Arduino functions. Both explain in words what went wrong and on which line.
 
 ## Install and run
 
@@ -166,8 +210,9 @@ If you ever push a real secret by mistake: rotate it immediately and scrub git h
 - [ ] **Progress tracking per student**, across devices and learning projects
 - [ ] Review of the lessons by someone with embedded experience
 - [ ] More lessons and more arcade games
+- [ ] `struct` and interrupts in the C simulator, and more boards
 
-Not planned yet: a Docker sandbox for assembly or kernel code, and WASM.
+Not planned yet: a Docker sandbox for kernel code, and WASM.
 
 ## License
 

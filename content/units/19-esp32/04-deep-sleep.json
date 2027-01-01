@@ -1,0 +1,134 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000103",
+  "slug": "deep-sleep",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Dormir profundo",
+    "en": "Deep sleep"
+  },
+  "summary": {
+    "es": "Del consumo de una estufa al de un reloj.",
+    "en": "From the appetite of a stove to that of a watch."
+  },
+  "steps": [
+    {
+      "id": "numbers",
+      "kind": "concept",
+      "title": {
+        "es": "Los números mandan",
+        "en": "The numbers rule"
+      },
+      "narration": {
+        "es": "Con la radio transmitiendo, el ESP32 puede pedir más de 200 mA. En sueño profundo el chip baja a unos 10 µA. Tu aparato a batería debe dormir casi siempre. Ojo: una placa de desarrollo gasta más, por su regulador y su LED.",
+        "en": "While the radio transmits, the ESP32 can ask for more than 200 mA. In deep sleep the chip goes down to about 10 µA. Your battery device must sleep nearly all the time. Careful: a development board uses more, because of its regulator and its LED."
+      }
+    },
+    {
+      "id": "wake",
+      "kind": "concept",
+      "title": {
+        "es": "Despertar es reiniciar",
+        "en": "Waking up is restarting"
+      },
+      "narration": {
+        "es": "Al despertar del sueño profundo, el programa empieza otra vez desde setup. Las variables se pierden, salvo las que marques con RTC_DATA_ATTR, que viven en una RAM pequeña que sigue encendida.",
+        "en": "When waking from deep sleep, the program starts again from setup. Variables are lost, except those marked RTC_DATA_ATTR, which live in a small RAM that stays on."
+      },
+      "code": {
+        "language": "c",
+        "source": "RTC_DATA_ATTR int boots = 0;   // survives deep sleep\n\nvoid setup() {\n  boots++;\n  measure_and_send();\n  esp_sleep_enable_timer_wakeup(15 * 60 * 1000000ULL);  // 15 min, in us\n  esp_deep_sleep_start();      // never returns\n}"
+      }
+    },
+    {
+      "id": "battery-days",
+      "kind": "code",
+      "title": {
+        "es": "¿Cuántos días dura?",
+        "en": "How many days does it last?"
+      },
+      "narration": {
+        "es": "En un día, el aparato gasta used_uah microamperios-hora. Completa days para una batería en mAh. Debe imprimir 400.",
+        "en": "In one day, the device uses used_uah microamp-hours. Complete days for a battery in mAh. It must print 400."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nuint32_t days(uint32_t battery_mah, uint32_t used_uah) {\n  return battery_mah / used_uah;\n}\n\nint main(void) {\n  printf(\"%lu\\n\", days(2000, 5000));\n  return 0;\n}",
+        "goal": {
+          "output": "400"
+        },
+        "hint": {
+          "es": "1 mAh son 1000 µAh. Pasa la batería a la misma unidad.",
+          "en": "1 mAh is 1000 µAh. Bring the battery to the same unit."
+        },
+        "solution": "#include <stdio.h>\n#include <stdint.h>\n\nuint32_t days(uint32_t battery_mah, uint32_t used_uah) {\n  return battery_mah * 1000 / used_uah;\n}\n\nint main(void) {\n  printf(\"%lu\\n\", days(2000, 5000));\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "counter-zero",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Tu contador de arranques siempre imprime 1 tras dormir. ¿Qué falta?",
+        "en": "Your boot counter always prints 1 after sleeping. What is missing?"
+      },
+      "quiz": {
+        "choices": [
+          "volatile",
+          "RTC_DATA_ATTR",
+          "const",
+          "delay(1000)"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "La RAM normal se apaga en sueño profundo.",
+          "en": "Normal RAM turns off in deep sleep."
+        }
+      }
+    },
+    {
+      "id": "cycle",
+      "kind": "order",
+      "title": {
+        "es": "Un día en la vida",
+        "en": "A day in the life"
+      },
+      "narration": {
+        "es": "Ordena el ciclo de un sensor a batería.",
+        "en": "Order the cycle of a battery sensor."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Despertar por temporizador",
+            "en": "Wake up by timer"
+          },
+          {
+            "es": "Medir",
+            "en": "Measure"
+          },
+          {
+            "es": "Conectar el Wi-Fi",
+            "en": "Connect the Wi-Fi"
+          },
+          {
+            "es": "Enviar",
+            "en": "Send"
+          },
+          {
+            "es": "Volver a dormir",
+            "en": "Go back to sleep"
+          }
+        ],
+        "explanation": {
+          "es": "La radio es lo más caro: se enciende lo más tarde posible y el menor tiempo posible.",
+          "en": "The radio is the most expensive part: it goes on as late and for as short as possible."
+        }
+      }
+    }
+  ]
+}

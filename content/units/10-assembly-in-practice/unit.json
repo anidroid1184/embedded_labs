@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "assembly-in-practice",
+  "stage": {
+    "es": "Dentro del procesador",
+    "en": "Inside the processor"
+  },
+  "title": {
+    "es": "Ensamblador en la práctica",
+    "en": "Assembly in practice"
+  },
+  "summary": {
+    "es": "Memoria, pila, funciones y periféricos: así funciona tu C por debajo.",
+    "en": "Memory, stack, functions and peripherals: how your C works underneath."
+  },
+  "boss": {
+    "es": "Pila sin Fondo",
+    "en": "Bottomless Stack"
+  },
+  "links": [
+    {
+      "title": "Compiler Explorer",
+      "url": "https://godbolt.org",
+      "kind": "tool",
+      "lang": "en",
+      "note": {
+        "es": "Pega C y mira el ensamblador que produce el compilador.",
+        "en": "Paste C and see the assembly the compiler produces."
+      }
+    },
+    {
+      "title": "ARM-ASM-Tutorial",
+      "url": "https://www.mikrocontroller.net/articles/ARM-ASM-Tutorial",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Pila, funciones y periféricos paso a paso.",
+        "en": "Stack, functions and peripherals step by step."
+      }
+    },
+    {
+      "title": "Worksheet: conditional branches",
+      "url": "https://www.cse.scu.edu/~dlewis/book3/worksheets/6-ConditionalBranch.pdf",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "Hoja de ejercicios de la Universidad de Santa Clara.",
+        "en": "Worksheet from Santa Clara University."
+      }
+    },
+    {
+      "title": "Worksheet: bits and fields",
+      "url": "https://www.cse.scu.edu/~dlewis/book3/worksheets/8-BitwiseAndBitfield.pdf",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "Otra hoja, sobre máscaras en ensamblador.",
+        "en": "Another worksheet, on masks in assembly."
+      }
+    }
+  ]
+}

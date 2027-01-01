@@ -4,7 +4,7 @@
   "slug": "shifts",
   "kind": "lesson",
   "status": "published",
-  "minutes": 6,
+  "minutes": 7,
   "title": {
     "es": "Desplazamientos a fondo",
     "en": "Shifts in depth"
@@ -139,6 +139,29 @@
           "es": "El 1 llega al bit 3, que pesa 8.",
           "en": "The 1 lands on bit 3, which weighs 8."
         }
+      }
+    },
+    {
+      "id": "swap-nibbles",
+      "kind": "code",
+      "title": {
+        "es": "Cambia los nibbles",
+        "en": "Swap the nibbles"
+      },
+      "narration": {
+        "es": "Convierte 0x3C en 0xC3: el nibble alto pasa abajo y el bajo, arriba.",
+        "en": "Turn 0x3C into 0xC3: the high nibble goes down and the low one goes up."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t swap_nibbles(uint8_t x) {\n  return x;\n}\n\nint main(void) {\n  printf(\"%02X\\n\", swap_nibbles(0x3C));\n  return 0;\n}",
+        "goal": {
+          "output": "C3"
+        },
+        "hint": {
+          "es": "(x << 4) | (x >> 4). El tipo uint8_t descarta lo que sobra.",
+          "en": "(x << 4) | (x >> 4). The uint8_t type drops what is left over."
+        },
+        "solution": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t swap_nibbles(uint8_t x) {\n  return (x << 4) | (x >> 4);\n}\n\nint main(void) {\n  printf(\"%02X\\n\", swap_nibbles(0x3C));\n  return 0;\n}"
       }
     }
   ]

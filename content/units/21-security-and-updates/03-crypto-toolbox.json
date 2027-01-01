@@ -1,0 +1,161 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000112",
+  "slug": "crypto-toolbox",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "La caja de criptografía",
+    "en": "The crypto toolbox"
+  },
+  "summary": {
+    "es": "Cifrar, resumir y firmar: tres cosas distintas.",
+    "en": "Encrypt, hash and sign: three different things."
+  },
+  "steps": [
+    {
+      "id": "three-tools",
+      "kind": "concept",
+      "title": {
+        "es": "Cada herramienta, una promesa",
+        "en": "Each tool, one promise"
+      },
+      "narration": {
+        "es": "Casi todos los errores vienen de usar la que no era.",
+        "en": "Almost every mistake comes from using the wrong one."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Herramienta",
+            "en": "Tool"
+          },
+          {
+            "es": "Promete",
+            "en": "Promises"
+          },
+          {
+            "es": "Ejemplo",
+            "en": "Example"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "es": "Cifrado",
+              "en": "Encryption"
+            },
+            {
+              "es": "nadie lo lee",
+              "en": "nobody reads it"
+            },
+            "AES"
+          ],
+          [
+            {
+              "es": "Resumen (hash)",
+              "en": "Hash"
+            },
+            {
+              "es": "detecta cambios",
+              "en": "detects changes"
+            },
+            "SHA-256"
+          ],
+          [
+            "HMAC",
+            {
+              "es": "viene de quien tiene la clave",
+              "en": "comes from someone with the key"
+            },
+            "HMAC-SHA256"
+          ],
+          [
+            {
+              "es": "Firma",
+              "en": "Signature"
+            },
+            {
+              "es": "viene de ti, y cualquiera lo comprueba",
+              "en": "comes from you, and anyone can check"
+            },
+            "ECDSA"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "crc-not",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Sirve un CRC para saber que nadie alteró un firmware a propósito?",
+        "en": "Does a CRC tell you that nobody altered a firmware on purpose?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Sí, detecta todo",
+            "en": "Yes, it detects everything"
+          },
+          {
+            "es": "No: quien lo altera recalcula el CRC",
+            "en": "No: whoever alters it works out the CRC again"
+          },
+          {
+            "es": "Solo con 32 bits",
+            "en": "Only with 32 bits"
+          },
+          {
+            "es": "Solo por Wi-Fi",
+            "en": "Only over Wi-Fi"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "El CRC atrapa ruido, no enemigos. Para eso están la firma y el HMAC.",
+          "en": "CRC catches noise, not enemies. That is what signatures and HMAC are for."
+        }
+      }
+    },
+    {
+      "id": "do-not-invent",
+      "kind": "concept",
+      "title": {
+        "es": "No inventes la tuya",
+        "en": "Do not invent your own"
+      },
+      "narration": {
+        "es": "Un XOR con una clave parece cifrado y se rompe en minutos. Usa bibliotecas probadas, como mbedTLS, y el generador aleatorio de hardware del chip. rand() es predecible: nunca para claves.",
+        "en": "A XOR with a key looks like encryption and breaks in minutes. Use proven libraries, such as mbedTLS, and the hardware random generator of the chip. rand() is predictable: never for keys."
+      }
+    },
+    {
+      "id": "xor-broken",
+      "kind": "code",
+      "title": {
+        "es": "Rompe un cifrado casero",
+        "en": "Break a homemade cipher"
+      },
+      "narration": {
+        "es": "Alguien «cifró» con XOR y una clave de un byte. Sabes que el texto empieza por 'H'. Calcula la clave: cifrado XOR original. Debe imprimir HOLA.",
+        "en": "Someone “encrypted” with XOR and a one-byte key. You know the text starts with 'H'. Work out the key: encrypted XOR original. It must print HOLA."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t secret[4] = {0x62, 0x65, 0x66, 0x6B};\n\nint main(void) {\n  uint8_t key = 0;   // you can work it out\n  for (int i = 0; i < 4; i++) printf(\"%c\", secret[i] ^ key);\n  return 0;\n}",
+        "goal": {
+          "output": "HOLA"
+        },
+        "hint": {
+          "es": "key = secret[0] ^ 'H';",
+          "en": "key = secret[0] ^ 'H';"
+        },
+        "solution": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t secret[4] = {0x62, 0x65, 0x66, 0x6B};\n\nint main(void) {\n  uint8_t key = secret[0] ^ 'H';\n  for (int i = 0; i < 4; i++) printf(\"%c\", secret[i] ^ key);\n  return 0;\n}"
+      }
+    }
+  ]
+}

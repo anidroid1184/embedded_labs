@@ -31,9 +31,11 @@ async def get_course(db: AsyncSession, language: Locale) -> list[UnitOut]:
     return [
         UnitOut(
             slug=unit.slug,
+            stage=localize(unit.stage, language),
             title=localize(unit.title, language),
             summary=localize(unit.summary, language),
             boss=localize(unit.boss, language),
+            links=localize(unit.links, language),
             lessons=[
                 LessonSummary(
                     **_base_fields(lesson, language),

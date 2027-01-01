@@ -1,0 +1,187 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000114",
+  "slug": "test-security-and-updates",
+  "kind": "test",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "Cierra todas las puertas.",
+    "en": "Close every door."
+  },
+  "steps": [
+    {
+      "id": "t-sign",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Con qué se firma un firmware y con qué se comprueba?",
+        "en": "What is a firmware signed with, and what is it checked with?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Con la clave pública y la privada",
+            "en": "With the public key and the private one"
+          },
+          {
+            "es": "Con la clave privada y la pública",
+            "en": "With the private key and the public one"
+          },
+          {
+            "es": "Con la misma contraseña",
+            "en": "With the same password"
+          },
+          {
+            "es": "Con un CRC",
+            "en": "With a CRC"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "La privada nunca sale de tu servidor. La pública va en cada aparato, y no importa que la lean.",
+          "en": "The private one never leaves your server. The public one is on every device, and it does not matter if it is read."
+        }
+      }
+    },
+    {
+      "id": "t-index",
+      "kind": "debug",
+      "title": {
+        "es": "Una orden de más",
+        "en": "One command too many"
+      },
+      "narration": {
+        "es": "Solo hay 3 comandos, de 0 a 2. Si llega el 3, debe imprimir «rejected».",
+        "en": "There are only 3 commands, 0 to 2. If 3 arrives, it must print “rejected”."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n\nint handlers[3] = {10, 20, 30};\n\nvoid execute(int command) {\n  if (command < 0 || command > 3) {\n    printf(\"rejected\\n\");\n    return;\n  }\n  printf(\"%d\\n\", handlers[command]);\n}\n\nint main(void) {\n  execute(2);\n  execute(3);\n  return 0;\n}",
+        "goal": {
+          "output": "30\nrejected"
+        },
+        "line": 6,
+        "fixes": [
+          "if (command < 0 || command >= 3) {",
+          "if (command < 0 && command > 3) {",
+          "if (command < 0 || command > 1) {"
+        ],
+        "explanation": {
+          "es": "El 3 pasaba la comprobación y leía fuera de la tabla.",
+          "en": "3 passed the check and read outside the table."
+        }
+      }
+    },
+    {
+      "id": "t-tools",
+      "kind": "match",
+      "title": {
+        "es": "La promesa correcta",
+        "en": "The right promise"
+      },
+      "narration": {
+        "es": "Une cada necesidad con su herramienta.",
+        "en": "Match each need with its tool."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Que nadie lea los datos",
+              "en": "Nobody reads the data"
+            },
+            "right": "AES"
+          },
+          {
+            "left": {
+              "es": "Saber que el firmware es tuyo",
+              "en": "Know the firmware is yours"
+            },
+            "right": "ECDSA"
+          },
+          {
+            "left": {
+              "es": "Detectar ruido en un cable",
+              "en": "Detect noise on a wire"
+            },
+            "right": "CRC"
+          },
+          {
+            "left": {
+              "es": "Resumir un archivo en 32 bytes",
+              "en": "Sum up a file in 32 bytes"
+            },
+            "right": "SHA-256"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-antirollback",
+      "kind": "code",
+      "title": {
+        "es": "No hacia atrás",
+        "en": "Not backwards"
+      },
+      "narration": {
+        "es": "accept solo admite versiones iguales o mayores que minimum. Debe imprimir 0 1 1.",
+        "en": "accept only admits versions equal to or above minimum. It must print 0 1 1."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint minimum = 5;\n\nint accept(int version) {\n  return version != 0;\n}\n\nint main(void) {\n  printf(\"%d %d %d\\n\", accept(4), accept(5), accept(6));\n  return 0;\n}",
+        "goal": {
+          "output": "0 1 1"
+        },
+        "hint": {
+          "es": "version >= minimum",
+          "en": "version >= minimum"
+        },
+        "solution": "#include <stdio.h>\n\nint minimum = 5;\n\nint accept(int version) {\n  return version >= minimum;\n}\n\nint main(void) {\n  printf(\"%d %d %d\\n\", accept(4), accept(5), accept(6));\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "t-power",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Se corta la luz a mitad de una actualización con dos espacios. ¿Qué pasa?",
+        "en": "The power goes out halfway through a two-slot update. What happens?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "El aparato queda inservible",
+            "en": "The device is dead"
+          },
+          {
+            "es": "Arranca con la versión anterior",
+            "en": "It starts with the previous version"
+          },
+          {
+            "es": "Arranca con media versión",
+            "en": "It starts with half a version"
+          },
+          {
+            "es": "Borra las claves",
+            "en": "It erases the keys"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "El interruptor no había cambiado.",
+          "en": "The switch had not changed."
+        }
+      }
+    }
+  ]
+}

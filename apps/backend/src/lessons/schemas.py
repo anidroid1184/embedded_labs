@@ -22,7 +22,7 @@ class LessonSummary(LessonBase):
 
 
 class LessonStepOut(ApiSchema):
-    """Steps also carry quiz, challenge, match, order, visual, code... depending on their kind."""
+    """Steps also carry quiz, challenge, match, debug, visual, code... depending on their kind."""
 
     model_config = ConfigDict(extra="allow")
 
@@ -36,11 +36,21 @@ class LessonDetail(LessonBase):
     steps: list[LessonStepOut]
 
 
+class UnitLink(ApiSchema):
+    title: str
+    url: str
+    kind: str
+    lang: str
+    note: str
+
+
 class UnitOut(ApiSchema):
     slug: str
+    stage: str
     title: str
     summary: str
     boss: str
+    links: list[UnitLink]
     lessons: list[LessonSummary]
 
 

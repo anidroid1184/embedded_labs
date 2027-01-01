@@ -1,0 +1,160 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000077",
+  "slug": "serial-and-millis",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 8,
+  "title": {
+    "es": "Serial y millis",
+    "en": "Serial and millis"
+  },
+  "summary": {
+    "es": "Hablar con el computador y hacer dos cosas a la vez.",
+    "en": "Talk to the computer and do two things at once."
+  },
+  "steps": [
+    {
+      "id": "serial",
+      "kind": "concept",
+      "title": {
+        "es": "Tu primera herramienta de debug",
+        "en": "Your first debugging tool"
+      },
+      "narration": {
+        "es": "Serial envía texto por la UART, y el monitor serie lo muestra. Los dos lados deben usar la misma velocidad: si no, llegan símbolos raros. Imprimir también tarda: a 9600 baudios, cada letra ocupa cerca de 1 ms.",
+        "en": "Serial sends text over the UART, and the serial monitor shows it. Both sides must use the same speed: if not, strange symbols arrive. Printing also takes time: at 9600 baud, each letter takes about 1 ms."
+      }
+    },
+    {
+      "id": "blocking",
+      "kind": "concept",
+      "title": {
+        "es": "delay detiene todo",
+        "en": "delay stops everything"
+      },
+      "narration": {
+        "es": "Durante delay(1000) el programa no lee botones ni sensores. La salida es mirar el reloj: millis() dice cuántos milisegundos han pasado, y tú decides si ya toca.",
+        "en": "During delay(1000) the program reads no buttons and no sensors. The way out is to look at the clock: millis() says how many milliseconds have passed, and you decide whether it is time."
+      },
+      "code": {
+        "language": "c",
+        "source": "if (millis() - last >= 500) {\n  last = millis();\n  // it is time\n}"
+      }
+    },
+    {
+      "id": "no-delay",
+      "kind": "code",
+      "title": {
+        "es": "Parpadeo sin delay",
+        "en": "Blink without delay"
+      },
+      "narration": {
+        "es": "Completa la condición para que el LED cambie cada 250 ms, sin usar delay.",
+        "en": "Complete the condition so the LED changes every 250 ms, without delay."
+      },
+      "program": {
+        "source": "unsigned long last = 0;\nint level = LOW;\n\nvoid setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  if (false) {   // is it time?\n    last = millis();\n    level = !level;\n    digitalWrite(13, level);\n  }\n}",
+        "board": "uno",
+        "runMs": 2000,
+        "goal": {
+          "blink": {
+            "pin": 13,
+            "on": 250,
+            "off": 250
+          }
+        },
+        "hint": {
+          "es": "Resta: la hora de ahora menos la última vez.",
+          "en": "Subtract: the time now minus the last time."
+        },
+        "solution": "unsigned long last = 0;\nint level = LOW;\n\nvoid setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  if (millis() - last >= 250) {\n    last = millis();\n    level = !level;\n    digitalWrite(13, level);\n  }\n}"
+      }
+    },
+    {
+      "id": "frozen",
+      "kind": "debug",
+      "title": {
+        "es": "La alarma sorda",
+        "en": "The deaf alarm"
+      },
+      "narration": {
+        "es": "El botón (pin 2, con pull-up) se pulsa solo entre 300 y 400 ms. La alarma debería quedar en 1, pero el programa no se entera.",
+        "en": "The button (pin 2, with pull-up) is pressed only between 300 and 400 ms. The alarm should end at 1, but the program never notices."
+      },
+      "debug": {
+        "source": "int alarm = 0;\n\nvoid setup() {\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(2) == LOW) {\n    alarm = 1;\n  }\n  delay(1000);\n}",
+        "board": "uno",
+        "inputs": [
+          {
+            "at": 0,
+            "pin": 2,
+            "value": 1
+          },
+          {
+            "at": 300,
+            "pin": 2,
+            "value": 0
+          },
+          {
+            "at": 400,
+            "pin": 2,
+            "value": 1
+          }
+        ],
+        "goal": {
+          "vars": {
+            "alarm": 1
+          }
+        },
+        "line": 11,
+        "fixes": [
+          "delay(10);",
+          "delay(999);",
+          "delay(2000);"
+        ],
+        "explanation": {
+          "es": "Con delay(1000) solo mira una vez por segundo. Cuanto más corta la espera, menos se le escapa.",
+          "en": "With delay(1000) it only looks once a second. The shorter the wait, the less it misses."
+        }
+      }
+    },
+    {
+      "id": "minus",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "millis() vuelve a 0 tras 49 días. ¿Por qué millis() - last >= 500 sigue funcionando?",
+        "en": "millis() goes back to 0 after 49 days. Why does millis() - last >= 500 still work?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "No funciona",
+            "en": "It does not work"
+          },
+          {
+            "es": "La resta sin signo también da la vuelta",
+            "en": "Unsigned subtraction wraps too"
+          },
+          {
+            "es": "Arduino se reinicia solo",
+            "en": "Arduino restarts by itself"
+          },
+          {
+            "es": "last se borra",
+            "en": "last is erased"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Las dos vueltas se cancelan. Por eso se resta, en vez de comparar con last + 500.",
+          "en": "The two wraps cancel out. That is why you subtract instead of comparing with last + 500."
+        }
+      }
+    }
+  ]
+}

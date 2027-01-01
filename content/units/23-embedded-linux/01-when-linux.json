@@ -1,0 +1,188 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000120",
+  "slug": "when-linux",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "¿Cuándo usar Linux?",
+    "en": "When to use Linux?"
+  },
+  "summary": {
+    "es": "Micro o microprocesador: qué ganas y qué pagas.",
+    "en": "Micro or microprocessor: what you gain and what you pay."
+  },
+  "steps": [
+    {
+      "id": "compare",
+      "kind": "concept",
+      "title": {
+        "es": "Dos mundos",
+        "en": "Two worlds"
+      },
+      "narration": {
+        "es": "Linux necesita megabytes de RAM y una MMU, la pieza que da a cada programa su propia memoria. A cambio tienes red, archivos, pantallas y miles de programas ya hechos.",
+        "en": "Linux needs megabytes of RAM and an MMU, the part that gives each program its own memory. In return you get networking, files, screens and thousands of ready-made programs."
+      },
+      "table": {
+        "columns": [
+          "",
+          {
+            "es": "Microcontrolador",
+            "en": "Microcontroller"
+          },
+          {
+            "es": "Linux embebido",
+            "en": "Embedded Linux"
+          }
+        ],
+        "rows": [
+          [
+            "RAM",
+            "KB",
+            {
+              "es": "decenas de MB o más",
+              "en": "tens of MB or more"
+            }
+          ],
+          [
+            {
+              "es": "Arranque",
+              "en": "Startup"
+            },
+            {
+              "es": "milisegundos",
+              "en": "milliseconds"
+            },
+            {
+              "es": "segundos",
+              "en": "seconds"
+            }
+          ],
+          [
+            {
+              "es": "Consumo dormido",
+              "en": "Asleep"
+            },
+            "µA",
+            "mA"
+          ],
+          [
+            {
+              "es": "Tiempo exacto",
+              "en": "Exact timing"
+            },
+            {
+              "es": "sí",
+              "en": "yes"
+            },
+            {
+              "es": "solo con cuidado",
+              "en": "only with care"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "which",
+      "kind": "match",
+      "title": {
+        "es": "¿Cuál usarías?",
+        "en": "Which one would you use?"
+      },
+      "narration": {
+        "es": "Une cada producto con su cerebro.",
+        "en": "Match each product with its brain."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Sensor con pila de botón",
+              "en": "Coin-cell sensor"
+            },
+            "right": "Cortex-M0+"
+          },
+          {
+            "left": {
+              "es": "Router",
+              "en": "Router"
+            },
+            "right": "Linux"
+          },
+          {
+            "left": {
+              "es": "Reloj con Bluetooth",
+              "en": "Bluetooth watch"
+            },
+            "right": {
+              "es": "Micro con BLE",
+              "en": "Micro with BLE"
+            }
+          },
+          {
+            "left": {
+              "es": "Brazo con visión artificial",
+              "en": "Arm with computer vision"
+            },
+            "right": {
+              "es": "Linux y un micro para los motores",
+              "en": "Linux plus a micro for the motors"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pulse",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Necesitas pulsos exactos de 10 µs desde una placa con Linux. ¿Qué haces?",
+        "en": "You need exact 10 µs pulses from a Linux board. What do you do?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Un bucle con sleep",
+            "en": "A loop with sleep"
+          },
+          {
+            "es": "Usar un periférico o un micro al lado",
+            "en": "Use a peripheral or a micro next to it"
+          },
+          {
+            "es": "Un script de Python",
+            "en": "A Python script"
+          },
+          {
+            "es": "Subir el brillo",
+            "en": "Raise the brightness"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Linux puede quitarte el procesador en cualquier momento. El hardware dedicado no falla.",
+          "en": "Linux can take the processor from you at any moment. Dedicated hardware does not miss."
+        }
+      }
+    },
+    {
+      "id": "licenses",
+      "kind": "concept",
+      "title": {
+        "es": "El código libre tiene reglas",
+        "en": "Free code has rules"
+      },
+      "narration": {
+        "es": "El kernel usa la licencia GPLv2: si vendes un aparato con Linux, debes ofrecer el código del kernel que lleva dentro, con tus cambios. Tus programas aparte pueden ser cerrados.",
+        "en": "The kernel uses the GPLv2 license: if you sell a device with Linux, you must offer the source of the kernel inside it, with your changes. Your separate programs may stay closed."
+      }
+    }
+  ]
+}

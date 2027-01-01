@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000093",
+  "slug": "pid",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 9,
+  "title": {
+    "es": "PID paso a paso",
+    "en": "PID step by step"
+  },
+  "summary": {
+    "es": "El control más usado del mundo, en veinte líneas.",
+    "en": "The most used controller in the world, in twenty lines."
+  },
+  "steps": [
+    {
+      "id": "three-terms",
+      "kind": "concept",
+      "title": {
+        "es": "Presente, pasado y futuro",
+        "en": "Present, past and future"
+      },
+      "narration": {
+        "es": "P corrige según el error de ahora. I suma los errores pasados y elimina el que se queda pegado. D mira hacia dónde va y frena antes de pasarse.",
+        "en": "P corrects by the error right now. I adds up past errors and removes the one that lingers. D looks at where it is heading and brakes before overshooting."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Término",
+            "en": "Term"
+          },
+          {
+            "es": "Mira",
+            "en": "Looks at"
+          },
+          {
+            "es": "Si te pasas",
+            "en": "Too much of it"
+          }
+        ],
+        "rows": [
+          [
+            "P",
+            {
+              "es": "el error actual",
+              "en": "the error now"
+            },
+            {
+              "es": "oscila",
+              "en": "it oscillates"
+            }
+          ],
+          [
+            "I",
+            {
+              "es": "lo acumulado",
+              "en": "what has built up"
+            },
+            {
+              "es": "se pasa de largo",
+              "en": "it overshoots"
+            }
+          ],
+          [
+            "D",
+            {
+              "es": "la velocidad del cambio",
+              "en": "how fast it changes"
+            },
+            {
+              "es": "amplifica el ruido",
+              "en": "it amplifies noise"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "p-only",
+      "kind": "code_run",
+      "title": {
+        "es": "Solo con P",
+        "en": "With P only"
+      },
+      "narration": {
+        "es": "Un horno simulado: pierde calor y quiere llegar a 100. Ejecútalo y mira dónde se queda. Ese hueco es el error permanente, y es el trabajo de I.",
+        "en": "A simulated oven: it loses heat and wants to reach 100. Run it and see where it settles. That gap is the steady-state error, and it is the job of I."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nfloat temperature = 20;\n\nint main(void) {\n  for (int i = 0; i < 12; i++) {\n    float error = 100 - temperature;\n    float power = 0.5 * error;\n    temperature += power - 0.25 * (temperature - 20);\n    printf(\"%d\\n\", (int)temperature);\n  }\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "add-i",
+      "kind": "code",
+      "title": {
+        "es": "Súmale la I",
+        "en": "Add the I"
+      },
+      "narration": {
+        "es": "Acumula el error en sum y añade 0.1 * sum a la potencia. Con eso llega a 100.",
+        "en": "Build up the error in sum and add 0.1 * sum to the power. With that it reaches 100."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nfloat temperature = 20;\nfloat sum = 0;\n\nint main(void) {\n  for (int i = 0; i < 60; i++) {\n    float error = 100 - temperature;\n    float power = 0.5 * error;\n    temperature += power - 0.25 * (temperature - 20);\n  }\n  printf(\"%d\\n\", (int)(temperature + 0.5));\n  return 0;\n}",
+        "goal": {
+          "output": "100"
+        },
+        "hint": {
+          "es": "sum += error; antes de calcular power.",
+          "en": "sum += error; before working out power."
+        },
+        "solution": "#include <stdio.h>\n\nfloat temperature = 20;\nfloat sum = 0;\n\nint main(void) {\n  for (int i = 0; i < 60; i++) {\n    float error = 100 - temperature;\n    sum += error;\n    float power = 0.5 * error + 0.1 * sum;\n    temperature += power - 0.25 * (temperature - 20);\n  }\n  printf(\"%d\\n\", (int)(temperature + 0.5));\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "sign-bug",
+      "kind": "debug",
+      "title": {
+        "es": "El control que huye",
+        "en": "The controller that runs away"
+      },
+      "narration": {
+        "es": "Debería llegar a 50 y se aleja cada vez más.",
+        "en": "It should reach 50, and it drifts further and further away."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n\nint main(void) {\n  float position = 10;\n  for (int i = 0; i < 20; i++) {\n    float error = position - 50;\n    position += 0.5 * error;\n    if (position < -1000) break;\n  }\n  printf(\"%d\\n\", (int)(position + 0.5));\n  return 0;\n}",
+        "goal": {
+          "output": "50"
+        },
+        "line": 6,
+        "fixes": [
+          "float error = 50 - position;",
+          "float error = position + 50;",
+          "float error = position - 10;"
+        ],
+        "explanation": {
+          "es": "El error es lo deseado menos lo medido. Al revés, cada corrección empeora las cosas.",
+          "en": "The error is the wanted value minus the measured one. The other way around, each correction makes things worse."
+        }
+      }
+    },
+    {
+      "id": "tuning",
+      "kind": "concept",
+      "title": {
+        "es": "Ajustarlo a mano",
+        "en": "Tuning by hand"
+      },
+      "narration": {
+        "es": "Empieza con I y D en 0. Sube P hasta que responda rápido y oscile un poco. Baja P a la mitad. Sube I hasta que el error desaparezca. Añade D solo si se pasa. Y limita la suma: si el motor ya está al máximo, seguir acumulando solo retrasa la frenada.",
+        "en": "Start with I and D at 0. Raise P until it responds fast and oscillates a little. Halve P. Raise I until the error goes away. Add D only if it overshoots. And limit the sum: if the motor is already at maximum, building up more only delays the braking."
+      }
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 {
   "$schema": "../../schema/unit.schema.json",
   "slug": "startup-and-debugging",
+  "stage": {
+    "es": "Dentro del procesador",
+    "en": "Inside the processor"
+  },
   "title": {
     "es": "Arranque y depuración",
     "en": "Startup and debugging"
@@ -12,5 +16,47 @@
   "boss": {
     "es": "HardFault",
     "en": "HardFault"
-  }
+  },
+  "links": [
+    {
+      "title": "From Zero to main()",
+      "url": "https://interrupt.memfault.com/tag/zero-to-main/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "La serie completa: arranque, enlazador y bootloader.",
+        "en": "The full series: startup, linker and bootloader."
+      }
+    },
+    {
+      "title": "Debug a HardFault",
+      "url": "https://interrupt.memfault.com/blog/cortex-m-hardfault-debug/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Qué registros mirar cuando el chip se cae.",
+        "en": "Which registers to look at when the chip crashes."
+      }
+    },
+    {
+      "title": "How breakpoints work",
+      "url": "https://interrupt.memfault.com/blog/cortex-m-breakpoints",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Cómo se detiene de verdad un procesador.",
+        "en": "How a processor really stops."
+      }
+    },
+    {
+      "title": "Keep data across resets",
+      "url": "https://interrupt.memfault.com/blog/noinit-memory",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Guardar pistas de un fallo en RAM.",
+        "en": "Keep clues of a failure in RAM."
+      }
+    }
+  ]
 }

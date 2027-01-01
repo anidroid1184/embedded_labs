@@ -4,7 +4,7 @@
   "slug": "toggle-a-bit",
   "kind": "lesson",
   "status": "published",
-  "minutes": 4,
+  "minutes": 6,
   "title": {
     "es": "Invertir un bit",
     "en": "Toggle a bit"
@@ -110,6 +110,35 @@
           "es": "XOR depende del estado anterior. Para un estado seguro usa &= ~mask.",
           "en": "XOR depends on the previous state. For a known state use &= ~mask."
         }
+      }
+    },
+    {
+      "id": "toggle-led",
+      "kind": "code",
+      "title": {
+        "es": "Alterna un LED de verdad",
+        "en": "Toggle a real LED"
+      },
+      "narration": {
+        "es": "port guarda el estado de los pines. Alterna el bit 5 en cada vuelta y mira el LED del pin 13. Debe cambiar cada 300 ms.",
+        "en": "port holds the state of the pins. Toggle bit 5 on every lap and watch the LED on pin 13. It must change every 300 ms."
+      },
+      "program": {
+        "source": "uint8_t port = 0;\n\nvoid setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  // toggle bit 5 of port\n  digitalWrite(13, (port >> 5) & 1);\n  delay(300);\n}",
+        "board": "uno",
+        "runMs": 2500,
+        "goal": {
+          "blink": {
+            "pin": 13,
+            "on": 300,
+            "off": 300
+          }
+        },
+        "hint": {
+          "es": "port ^= (1 << 5);",
+          "en": "port ^= (1 << 5);"
+        },
+        "solution": "uint8_t port = 0;\n\nvoid setup() {\n  pinMode(13, OUTPUT);\n}\n\nvoid loop() {\n  port ^= (1 << 5);\n  digitalWrite(13, (port >> 5) & 1);\n  delay(300);\n}"
       }
     }
   ]

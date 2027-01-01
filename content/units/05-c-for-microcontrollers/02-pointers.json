@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000071",
+  "slug": "pointers",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 8,
+  "title": {
+    "es": "Punteros sin miedo",
+    "en": "Pointers without fear"
+  },
+  "summary": {
+    "es": "Una variable que guarda una dirección.",
+    "en": "A variable that holds an address."
+  },
+  "steps": [
+    {
+      "id": "address",
+      "kind": "concept",
+      "title": {
+        "es": "La dirección de una casa",
+        "en": "The address of a house"
+      },
+      "narration": {
+        "es": "Toda variable vive en una dirección de memoria. &x es su dirección. Un puntero la guarda, y *p va hasta allá a leer o escribir. En firmware esto es lo normal: un registro es una dirección fija.",
+        "en": "Every variable lives at a memory address. &x is its address. A pointer stores it, and *p goes there to read or write. In firmware this is everyday stuff: a register is a fixed address."
+      },
+      "code": {
+        "language": "c",
+        "source": "int x = 7;\nint *p = &x;   // p holds the address of x\n*p = 9;        // now x is 9"
+      }
+    },
+    {
+      "id": "watch-pointer",
+      "kind": "code_run",
+      "title": {
+        "es": "Míralo por dentro",
+        "en": "Look inside"
+      },
+      "narration": {
+        "es": "Ve paso a paso. Fíjate en que count cambia aunque nadie escribe count = … después de la primera línea.",
+        "en": "Go step by step. Notice that count changes although nobody writes count = … after the first line."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint main(void) {\n  int count = 1;\n  int *p = &count;\n  *p = 5;\n  *p += 10;\n  printf(\"%d\\n\", count);\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "swap",
+      "kind": "code",
+      "title": {
+        "es": "Intercambia dos variables",
+        "en": "Swap two variables"
+      },
+      "narration": {
+        "es": "Una función recibe copias, así que no puede cambiar tus variables. Con punteros sí. Completa swap para que imprima 2 1.",
+        "en": "A function gets copies, so it cannot change your variables. With pointers it can. Complete swap so it prints 2 1."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n  int saved = *a;\n  // two lines missing\n}\n\nint main(void) {\n  int left = 1;\n  int right = 2;\n  swap(&left, &right);\n  printf(\"%d %d\\n\", left, right);\n  return 0;\n}",
+        "goal": {
+          "output": "2 1"
+        },
+        "hint": {
+          "es": "Primero pon en *a lo que hay en *b. Luego recupera lo guardado.",
+          "en": "First put into *a what is in *b. Then bring back what you saved."
+        },
+        "solution": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n  int saved = *a;\n  *a = *b;\n  *b = saved;\n}\n\nint main(void) {\n  int left = 1;\n  int right = 2;\n  swap(&left, &right);\n  printf(\"%d %d\\n\", left, right);\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "pointer-words",
+      "kind": "match",
+      "title": {
+        "es": "Lee los símbolos",
+        "en": "Read the symbols"
+      },
+      "narration": {
+        "es": "Une cada expresión con lo que significa.",
+        "en": "Match each expression with its meaning."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "&x",
+            "right": {
+              "es": "La dirección de x",
+              "en": "The address of x"
+            }
+          },
+          {
+            "left": "*p",
+            "right": {
+              "es": "Lo que hay en la dirección p",
+              "en": "What is at address p"
+            }
+          },
+          {
+            "left": "int *p",
+            "right": {
+              "es": "Crea un puntero a int",
+              "en": "Creates a pointer to int"
+            }
+          },
+          {
+            "left": "p++",
+            "right": {
+              "es": "Avanza al siguiente elemento",
+              "en": "Moves on to the next element"
+            }
+          },
+          {
+            "left": "NULL",
+            "right": {
+              "es": "No apunta a nada",
+              "en": "Points nowhere"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "volatile-pointer",
+      "kind": "concept",
+      "title": {
+        "es": "Un registro es un puntero",
+        "en": "A register is a pointer"
+      },
+      "narration": {
+        "es": "Ahora puedes leer la línea más famosa del firmware. De dentro hacia afuera: un número, tratado como dirección de 32 bits, a la que vamos con *. volatile le dice al compilador que no se salte ninguna lectura ni escritura.",
+        "en": "Now you can read the most famous line in firmware. Inside out: a number, treated as the address of 32 bits, which we go to with *. volatile tells the compiler not to skip any read or write."
+      },
+      "code": {
+        "language": "c",
+        "source": "#define GPIO_OUT (*(volatile uint32_t *)0x40010004)\n\nGPIO_OUT |= (1 << 5);"
+      }
+    }
+  ]
+}

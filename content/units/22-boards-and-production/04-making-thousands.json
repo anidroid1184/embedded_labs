@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000118",
+  "slug": "making-thousands",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Fabricar mil",
+    "en": "Making a thousand"
+  },
+  "summary": {
+    "es": "Costo, certificación y pruebas de fábrica.",
+    "en": "Cost, certification and factory tests."
+  },
+  "steps": [
+    {
+      "id": "bom",
+      "kind": "concept",
+      "title": {
+        "es": "Cada pieza cuenta mil veces",
+        "en": "Each part counts a thousand times"
+      },
+      "narration": {
+        "es": "La lista de materiales (BOM) dice qué pieza exacta va en cada sitio. Diez centavos de más son cien dólares en mil unidades. Y anota una alternativa para las piezas importantes: la que usas puede agotarse un año.",
+        "en": "The bill of materials (BOM) says exactly which part goes where. Ten extra cents are a hundred dollars over a thousand units. And write down an alternative for the important parts: the one you use may be out of stock for a year."
+      }
+    },
+    {
+      "id": "emc",
+      "kind": "concept",
+      "title": {
+        "es": "No molestar ni dejarse molestar",
+        "en": "Neither disturb nor be disturbed"
+      },
+      "narration": {
+        "es": "Para vender un aparato debe pasar pruebas de compatibilidad electromagnética: CE en Europa, FCC en Estados Unidos y la norma de cada país. Un módulo de radio ya certificado, como el del ESP32, te ahorra la parte más cara.",
+        "en": "To sell a device it must pass electromagnetic compatibility tests: CE in Europe, FCC in the United States and each country's own rules. A radio module that is already certified, like the one in the ESP32, saves you the most expensive part."
+      }
+    },
+    {
+      "id": "words",
+      "kind": "match",
+      "title": {
+        "es": "Habla como la fábrica",
+        "en": "Talk like the factory"
+      },
+      "narration": {
+        "es": "Une cada palabra con su significado.",
+        "en": "Match each word with its meaning."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "Gerber",
+            "right": {
+              "es": "Dibujo de cada capa",
+              "en": "Drawing of each layer"
+            }
+          },
+          {
+            "left": "BOM",
+            "right": {
+              "es": "Lista de materiales",
+              "en": "Bill of materials"
+            }
+          },
+          {
+            "left": "Pick and place",
+            "right": {
+              "es": "Posición de cada pieza",
+              "en": "Position of each part"
+            }
+          },
+          {
+            "left": "SMT",
+            "right": {
+              "es": "Montaje en superficie",
+              "en": "Surface mounting"
+            }
+          },
+          {
+            "left": "Yield",
+            "right": {
+              "es": "Porcentaje que sale bien",
+              "en": "Percentage that comes out fine"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "yield-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "De 1000 placas fallan 50. Cada reparación cuesta 4 dólares. ¿Cuánto suma a cada placa fabricada?",
+        "en": "Out of 1000 boards 50 fail. Each repair costs 4 dollars. How much does it add to each board made?"
+      },
+      "quiz": {
+        "choices": [
+          "0.02",
+          "0.20",
+          "2",
+          "4"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "50 × 4 = 200 dólares entre 1000 placas.",
+          "en": "50 × 4 = 200 dollars over 1000 boards."
+        }
+      }
+    }
+  ]
+}

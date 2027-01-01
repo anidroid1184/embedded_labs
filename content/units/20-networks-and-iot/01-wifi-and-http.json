@@ -1,0 +1,191 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000105",
+  "slug": "wifi-and-http",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Wi-Fi y HTTP",
+    "en": "Wi-Fi and HTTP"
+  },
+  "summary": {
+    "es": "Del sensor a una página web.",
+    "en": "From the sensor to a web page."
+  },
+  "steps": [
+    {
+      "id": "stack",
+      "kind": "concept",
+      "title": {
+        "es": "Cada capa con su tarea",
+        "en": "Each layer with its job"
+      },
+      "narration": {
+        "es": "Tu dato viaja envuelto en capas, como una carta dentro de sobres. El ESP32 ya trae las de abajo: tú escribes la de arriba.",
+        "en": "Your data travels wrapped in layers, like a letter inside envelopes. The ESP32 already has the lower ones: you write the top one."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Capa",
+            "en": "Layer"
+          },
+          {
+            "es": "Resuelve",
+            "en": "Solves"
+          }
+        ],
+        "rows": [
+          [
+            "HTTP, MQTT",
+            {
+              "es": "qué significa el mensaje",
+              "en": "what the message means"
+            }
+          ],
+          [
+            "TLS",
+            {
+              "es": "que nadie lo lea",
+              "en": "that nobody reads it"
+            }
+          ],
+          [
+            "TCP",
+            {
+              "es": "que llegue entero y en orden",
+              "en": "that it arrives whole and in order"
+            }
+          ],
+          [
+            "IP",
+            {
+              "es": "a qué máquina va",
+              "en": "which machine it goes to"
+            }
+          ],
+          [
+            "Wi-Fi",
+            {
+              "es": "el aire",
+              "en": "the air"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "connect",
+      "kind": "order",
+      "title": {
+        "es": "Antes del primer mensaje",
+        "en": "Before the first message"
+      },
+      "narration": {
+        "es": "Ordena lo que ocurre al conectarse a un servidor.",
+        "en": "Order what happens when connecting to a server."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Unirse a la red Wi-Fi",
+            "en": "Join the Wi-Fi network"
+          },
+          {
+            "es": "Recibir una IP por DHCP",
+            "en": "Get an IP through DHCP"
+          },
+          {
+            "es": "Preguntar la IP del servidor por DNS",
+            "en": "Ask for the server IP through DNS"
+          },
+          {
+            "es": "Abrir la conexión TCP",
+            "en": "Open the TCP connection"
+          },
+          {
+            "es": "Enviar la petición HTTP",
+            "en": "Send the HTTP request"
+          }
+        ],
+        "explanation": {
+          "es": "Cuando falla, revisa en este mismo orden.",
+          "en": "When it fails, check in this same order."
+        }
+      }
+    },
+    {
+      "id": "reconnect",
+      "kind": "concept",
+      "title": {
+        "es": "La red se va a caer",
+        "en": "The network will go down"
+      },
+      "narration": {
+        "es": "No «si», sino «cuándo». Reintenta con esperas crecientes: 1 s, 2 s, 4 s… hasta un tope. Si mil aparatos reintentan a la vez cada segundo, son ellos los que tumban el servidor.",
+        "en": "Not “if” but “when”. Retry with growing waits: 1 s, 2 s, 4 s… up to a limit. If a thousand devices retry every second at once, they are the ones that bring the server down."
+      }
+    },
+    {
+      "id": "backoff",
+      "kind": "code",
+      "title": {
+        "es": "Espera creciente",
+        "en": "Growing wait"
+      },
+      "narration": {
+        "es": "Completa next_wait: duplica la espera, sin pasar de 30. Debe imprimir 1 2 4 8 16 30 30.",
+        "en": "Complete next_wait: it doubles the wait, never above 30. It must print 1 2 4 8 16 30 30."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint next_wait(int seconds) {\n  return seconds;\n}\n\nint main(void) {\n  int wait = 1;\n  for (int i = 0; i < 7; i++) {\n    printf(\"%d \", wait);\n    wait = next_wait(wait);\n  }\n  return 0;\n}",
+        "goal": {
+          "output": "1 2 4 8 16 30 30"
+        },
+        "hint": {
+          "es": "Duplica, compara con 30 y devuelve el menor.",
+          "en": "Double it, compare with 30 and return the smaller one."
+        },
+        "solution": "#include <stdio.h>\n\nint next_wait(int seconds) {\n  return min(seconds * 2, 30);\n}\n\nint main(void) {\n  int wait = 1;\n  for (int i = 0; i < 7; i++) {\n    printf(\"%d \", wait);\n    wait = next_wait(wait);\n  }\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "status",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "El servidor responde 503. ¿Qué hace un buen aparato?",
+        "en": "The server answers 503. What does a good device do?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Se reinicia",
+            "en": "It restarts"
+          },
+          {
+            "es": "Borra el dato",
+            "en": "It deletes the reading"
+          },
+          {
+            "es": "Guarda el dato y reintenta más tarde",
+            "en": "It keeps the reading and retries later"
+          },
+          {
+            "es": "Reintenta mil veces seguidas",
+            "en": "It retries a thousand times in a row"
+          }
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "503 dice que el servidor está ocupado. Insistir lo empeora.",
+          "en": "503 says the server is busy. Insisting makes it worse."
+        }
+      }
+    }
+  ]
+}

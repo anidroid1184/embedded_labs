@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000095",
+  "slug": "unit-tests",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Pruebas unitarias",
+    "en": "Unit tests"
+  },
+  "summary": {
+    "es": "Comprobar una función sin la placa.",
+    "en": "Check a function without the board."
+  },
+  "steps": [
+    {
+      "id": "test-on-pc",
+      "kind": "concept",
+      "title": {
+        "es": "Prueba en el computador",
+        "en": "Test on the computer"
+      },
+      "narration": {
+        "es": "Grabar la placa y mirar un LED tarda minutos. Una función que solo calcula se puede compilar en tu computador y probar mil veces por segundo. Separa los cálculos del hardware y casi todo tu firmware será así.",
+        "en": "Flashing the board and watching an LED takes minutes. A function that only computes can be compiled on your computer and tested a thousand times a second. Keep the computing apart from the hardware, and most of your firmware will be like that."
+      }
+    },
+    {
+      "id": "tiny-framework",
+      "kind": "code_run",
+      "title": {
+        "es": "Un marco de pruebas en 5 líneas",
+        "en": "A test framework in 5 lines"
+      },
+      "narration": {
+        "es": "Herramientas como Unity hacen esto con más detalle. Una prueba prepara, ejecuta y compara.",
+        "en": "Tools such as Unity do this in more detail. A test sets up, runs and compares."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint failed = 0;\n\nvoid expect_equal(int expected, int actual, const char *name) {\n  if (expected == actual) printf(\"PASS %s\\n\", name);\n  else {\n    printf(\"FAIL %s: expected %d, got %d\\n\", name, expected, actual);\n    failed++;\n  }\n}\n\nint to_percent(int raw) { return raw * 100L / 1023; }\n\nint main(void) {\n  expect_equal(0, to_percent(0), \"zero\");\n  expect_equal(100, to_percent(1023), \"full\");\n  expect_equal(50, to_percent(512), \"half\");\n  return failed;\n}"
+      }
+    },
+    {
+      "id": "make-pass",
+      "kind": "code",
+      "title": {
+        "es": "Haz que pase",
+        "en": "Make it pass"
+      },
+      "narration": {
+        "es": "La prueba ya está escrita y falla. Arregla average, sin tocar las pruebas, hasta que las dos digan PASS.",
+        "en": "The test is already written, and it fails. Fix average, without touching the tests, until both say PASS."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint average(int *data, int size) {\n  return data[0];\n}\n\nvoid expect_equal(int expected, int actual) {\n  printf(expected == actual ? \"PASS\\n\" : \"FAIL\\n\");\n}\n\nint main(void) {\n  int a[3] = {10, 20, 30};\n  int b[2] = {7, 9};\n  expect_equal(20, average(a, 3));\n  expect_equal(8, average(b, 2));\n  return 0;\n}",
+        "goal": {
+          "output": "PASS\nPASS"
+        },
+        "hint": {
+          "es": "Suma todo en un for y divide entre size.",
+          "en": "Add everything in a for and divide by size."
+        },
+        "solution": "#include <stdio.h>\n\nint average(int *data, int size) {\n  long sum = 0;\n  for (int i = 0; i < size; i++) sum += data[i];\n  return sum / size;\n}\n\nvoid expect_equal(int expected, int actual) {\n  printf(expected == actual ? \"PASS\\n\" : \"FAIL\\n\");\n}\n\nint main(void) {\n  int a[3] = {10, 20, 30};\n  int b[2] = {7, 9};\n  expect_equal(20, average(a, 3));\n  expect_equal(8, average(b, 2));\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "edges",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "clamp(x) limita de 0 a 100. ¿Qué valores conviene probar?",
+        "en": "clamp(x) limits from 0 to 100. Which values are worth testing?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Solo 50",
+            "en": "Only 50"
+          },
+          {
+            "es": "−1, 0, 100 y 101",
+            "en": "−1, 0, 100 and 101"
+          },
+          {
+            "es": "Todos los enteros",
+            "en": "Every integer"
+          },
+          {
+            "es": "Ninguno: se ve fácil",
+            "en": "None: it looks easy"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Los errores viven en los bordes.",
+          "en": "Bugs live at the edges."
+        }
+      }
+    },
+    {
+      "id": "tdd",
+      "kind": "order",
+      "title": {
+        "es": "Rojo, verde, limpio",
+        "en": "Red, green, clean"
+      },
+      "narration": {
+        "es": "Ordena el ciclo del desarrollo guiado por pruebas.",
+        "en": "Order the cycle of test-driven development."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Escribir una prueba que falla",
+            "en": "Write a test that fails"
+          },
+          {
+            "es": "Escribir lo mínimo para que pase",
+            "en": "Write the least that makes it pass"
+          },
+          {
+            "es": "Ordenar el código con las pruebas en verde",
+            "en": "Tidy the code with the tests green"
+          },
+          {
+            "es": "Pasar a la siguiente prueba",
+            "en": "Move on to the next test"
+          }
+        ],
+        "explanation": {
+          "es": "Ver fallar la prueba primero demuestra que sirve.",
+          "en": "Seeing the test fail first proves that it works."
+        }
+      }
+    }
+  ]
+}

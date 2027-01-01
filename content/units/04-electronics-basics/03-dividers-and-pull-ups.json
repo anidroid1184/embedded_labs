@@ -1,0 +1,143 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000067",
+  "slug": "dividers-and-pull-ups",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Divisores y pull-ups",
+    "en": "Dividers and pull-ups"
+  },
+  "summary": {
+    "es": "Dos resistencias que reparten un voltaje, y cómo dejar quieto un pin suelto.",
+    "en": "Two resistors that share a voltage, and how to keep a loose pin steady."
+  },
+  "steps": [
+    {
+      "id": "divider",
+      "kind": "concept",
+      "title": {
+        "es": "Repartir el voltaje",
+        "en": "Sharing the voltage"
+      },
+      "narration": {
+        "es": "Dos resistencias en serie entre la fuente y tierra. El punto medio queda en V × R2 / (R1 + R2), donde R2 es la que va a tierra. Con dos iguales, la mitad.",
+        "en": "Two resistors in series between supply and ground. The middle point sits at V × R2 / (R1 + R2), where R2 is the one to ground. With two equal ones, half."
+      },
+      "tip": {
+        "es": "Así se leen un potenciómetro, una fotorresistencia o un termistor: cambian de resistencia y el punto medio se mueve.",
+        "en": "That is how you read a potentiometer, a light sensor or a thermistor: their resistance changes and the middle point moves."
+      }
+    },
+    {
+      "id": "read-divider",
+      "kind": "code_run",
+      "title": {
+        "es": "Míralo en la placa",
+        "en": "See it on the board"
+      },
+      "narration": {
+        "es": "El potenciómetro del pin 14 (A0) es un divisor. El ADC del UNO convierte 0 a 5 V en 0 a 1023. Ejecuta el programa y mueve el control.",
+        "en": "The potentiometer on pin 14 (A0) is a divider. The UNO ADC turns 0 to 5 V into 0 to 1023. Run the program and move the control."
+      },
+      "program": {
+        "source": "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int raw = analogRead(A0);\n  long millivolts = raw * 5000L / 1023;\n  Serial.println(millivolts);\n  delay(500);\n}",
+        "board": "uno",
+        "inputs": [
+          {
+            "at": 0,
+            "pin": 14,
+            "value": 512
+          }
+        ]
+      }
+    },
+    {
+      "id": "divider-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Un sensor entrega 5 V y tu ESP32 solo acepta 3,3 V. Con R1 = 1 kΩ y R2 = 2 kΩ, ¿cuánto llega al pin?",
+        "en": "A sensor outputs 5 V and your ESP32 only takes 3.3 V. With R1 = 1 kΩ and R2 = 2 kΩ, how much reaches the pin?"
+      },
+      "quiz": {
+        "choices": [
+          "1.7 V",
+          "2.5 V",
+          "3.3 V",
+          "5 V"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "5 × 2 / 3 = 3,3 V. Es el truco clásico para bajar una señal de 5 V.",
+          "en": "5 × 2 / 3 = 3.3 V. It is the classic trick to bring down a 5 V signal."
+        }
+      }
+    },
+    {
+      "id": "floating",
+      "kind": "concept",
+      "title": {
+        "es": "El pin que flota",
+        "en": "The floating pin"
+      },
+      "narration": {
+        "es": "Una entrada sin nada conectado no vale 0: capta ruido y cambia sola. Una resistencia de unos 10 kΩ a 3,3 V (pull-up) o a tierra (pull-down) le da un valor de reposo. El botón gana cuando se pulsa, porque su camino casi no tiene resistencia.",
+        "en": "An input with nothing connected is not 0: it picks up noise and changes by itself. A resistor of about 10 kΩ to 3.3 V (pull-up) or to ground (pull-down) gives it a resting value. The button wins when pressed, because its path has almost no resistance."
+      }
+    },
+    {
+      "id": "pullup-bug",
+      "kind": "debug",
+      "title": {
+        "es": "El botón al revés",
+        "en": "The upside-down button"
+      },
+      "narration": {
+        "es": "El botón va del pin 2 a tierra y usa el pull-up interno. Se pulsa a los 100 ms y se suelta a los 200 ms. Debería contar 10 lecturas con el botón pulsado, pero cuenta cuando está suelto.",
+        "en": "The button goes from pin 2 to ground and uses the internal pull-up. It is pressed at 100 ms and released at 200 ms. It should count 10 readings while pressed, but it counts while released."
+      },
+      "debug": {
+        "source": "int pressed = 0;\n\nvoid setup() {\n  pinMode(2, INPUT_PULLUP);\n}\n\nvoid loop() {\n  if (digitalRead(2) == HIGH) {\n    pressed = pressed + 1;\n  }\n  delay(10);\n}",
+        "board": "uno",
+        "inputs": [
+          {
+            "at": 0,
+            "pin": 2,
+            "value": 1
+          },
+          {
+            "at": 100,
+            "pin": 2,
+            "value": 0
+          },
+          {
+            "at": 200,
+            "pin": 2,
+            "value": 1
+          }
+        ],
+        "runMs": 500,
+        "goal": {
+          "vars": {
+            "pressed": 10
+          }
+        },
+        "line": 8,
+        "fixes": [
+          "if (digitalRead(2) == LOW) {",
+          "if (digitalRead(2) != LOW) {",
+          "if (digitalRead(3) == LOW) {"
+        ],
+        "explanation": {
+          "es": "Con pull-up, en reposo el pin lee 1 y al pulsar lee 0. La lógica queda invertida.",
+          "en": "With a pull-up, the pin reads 1 at rest and 0 when pressed. The logic is inverted."
+        }
+      }
+    }
+  ]
+}

@@ -1,4 +1,6 @@
+import type { AsmGoal } from '@/shared/asm'
 import type { BitVisual } from '@/shared/bit-engine'
+import type { BoardId, CGoal, InputEvent } from '@/shared/minic'
 
 /** Mirrors content/schema/lesson.schema.json, with the texts in one language. */
 export type LessonKind = 'lesson' | 'test'
@@ -15,12 +17,25 @@ export type LessonSummary = {
   gradedIds: string[]
 }
 
+export type UnitLink = {
+  title: string
+  url: string
+  kind: 'doc' | 'book' | 'video' | 'tool' | 'course'
+  /** Language of the page, whatever the language of the app. */
+  lang: 'es' | 'en'
+  note: string
+}
+
 export type Unit = {
   slug: string
+  /** Consecutive units of the same stage are shown together. */
+  stage: string
   title: string
   summary: string
   /** The bug that guards the unit test. */
   boss: string
+  /** Where to keep reading. */
+  links: UnitLink[]
   lessons: LessonSummary[]
 }
 
@@ -47,6 +62,20 @@ export type Match = { pairs: Array<{ left: string; right: string }> }
 /** The lines come in the right order. */
 export type Order = { lines: string[]; explanation: string }
 
+type WithHelp = { hint?: string; solution?: string }
+
+/** With a goal the student completes the program. Without it, they watch it run. */
+export type AsmTask = WithHelp & { source: string; input?: number; goal?: AsmGoal }
+
+type CProgramSetup = { source: string; board?: BoardId; inputs?: InputEvent[]; runMs?: number }
+
+export type CodeTask = WithHelp & CProgramSetup & { goal?: CGoal }
+
+/** One line is wrong. Only one of the fixes reaches the goal. */
+export type DebugTask = CProgramSetup & { goal: CGoal; line: number; fixes: string[]; explanation: string }
+
+export type BoardTask = { board: BoardId; part: string }
+
 type StepBase = {
   id: string
   title: string
@@ -65,6 +94,10 @@ export type LessonStep = StepBase &
     | { kind: 'challenge'; challenge: Challenge }
     | { kind: 'match'; match: Match }
     | { kind: 'order'; order: Order }
+    | { kind: 'asm' | 'asm_run'; asm: AsmTask }
+    | { kind: 'code' | 'code_run'; program: CodeTask }
+    | { kind: 'debug'; debug: DebugTask }
+    | { kind: 'board'; board: BoardTask }
   )
 
 export type LessonDetail = Omit<LessonSummary, 'stepIds' | 'gradedIds'> & { steps: LessonStep[] }

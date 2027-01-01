@@ -1,6 +1,10 @@
 {
   "$schema": "../../schema/unit.schema.json",
   "slug": "changing-bits",
+  "stage": {
+    "es": "Bases digitales",
+    "en": "Digital basics"
+  },
   "title": {
     "es": "Cambiar bits específicos",
     "en": "Changing specific bits"
@@ -12,5 +16,37 @@
   "boss": {
     "es": "Tilde Perdida",
     "en": "Missing Tilde"
-  }
+  },
+  "links": [
+    {
+      "title": "Bit Twiddling Hacks",
+      "url": "https://graphics.stanford.edu/%7Eseander/bithacks.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Busca «Conditionally set or clear bits».",
+        "en": "Look for “Conditionally set or clear bits”."
+      }
+    },
+    {
+      "title": "Embedded Systems (Valvano, UT Austin)",
+      "url": "https://users.ece.utexas.edu/~valvano/embed/",
+      "kind": "book",
+      "lang": "en",
+      "note": {
+        "es": "Libro gratuito en línea de un curso de sistemas embebidos.",
+        "en": "Free online book from an embedded systems course."
+      }
+    },
+    {
+      "title": "Embedded Artistry: Beginners",
+      "url": "https://embeddedartistry.com/beginners/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Por dónde seguir, según quienes viven de esto.",
+        "en": "Where to go next, from people who do this for a living."
+      }
+    }
+  ]
 }

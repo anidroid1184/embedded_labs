@@ -1,0 +1,105 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000092",
+  "slug": "closed-loop",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Lazo cerrado",
+    "en": "Closed loop"
+  },
+  "summary": {
+    "es": "Medir, comparar y corregir.",
+    "en": "Measure, compare and correct."
+  },
+  "steps": [
+    {
+      "id": "open-closed",
+      "kind": "concept",
+      "title": {
+        "es": "Con los ojos abiertos",
+        "en": "With your eyes open"
+      },
+      "narration": {
+        "es": "Poner el motor a 50 % y confiar es lazo abierto: si hay una subida, va más lento. En lazo cerrado mides la velocidad real, la restas de la deseada y corriges. Esa resta se llama error.",
+        "en": "Setting the motor to 50% and trusting it is open loop: on a slope it goes slower. In closed loop you measure the real speed, subtract it from the one you want and correct. That difference is called the error."
+      }
+    },
+    {
+      "id": "hysteresis",
+      "kind": "concept",
+      "title": {
+        "es": "Encender y apagar con margen",
+        "en": "On and off with a margin"
+      },
+      "narration": {
+        "es": "El control más simple es el de un termostato: si hace frío, enciende. Sin margen, cerca del límite encendería y apagaría sin parar. Con dos umbrales, enciende bajo 20 °C y apaga sobre 22 °C.",
+        "en": "The simplest control is a thermostat: if it is cold, turn on. Without a margin, near the limit it would switch on and off nonstop. With two thresholds, it turns on below 20 °C and off above 22 °C."
+      }
+    },
+    {
+      "id": "thermostat",
+      "kind": "code",
+      "title": {
+        "es": "Un termostato con margen",
+        "en": "A thermostat with a margin"
+      },
+      "narration": {
+        "es": "Enciende el calentador por debajo de 20 y apágalo por encima de 22. Entre los dos, que siga como estaba. Debe imprimir 1 1 1 0 0 1.",
+        "en": "Turn the heater on below 20 and off above 22. In between, leave it as it was. It must print 1 1 1 0 0 1."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint heater = 0;\nint readings[6] = {18, 21, 22, 23, 21, 19};\n\nvoid control(int temperature) {\n  heater = temperature < 22;   // no margin\n}\n\nint main(void) {\n  for (int i = 0; i < 6; i++) {\n    control(readings[i]);\n    printf(\"%d \", heater);\n  }\n  return 0;\n}",
+        "goal": {
+          "output": "1 1 1 0 0 1"
+        },
+        "hint": {
+          "es": "Dos if separados, sin else: uno enciende, otro apaga.",
+          "en": "Two separate ifs, no else: one turns on, the other off."
+        },
+        "solution": "#include <stdio.h>\n\nint heater = 0;\nint readings[6] = {18, 21, 22, 23, 21, 19};\n\nvoid control(int temperature) {\n  if (temperature < 20) heater = 1;\n  if (temperature > 22) heater = 0;\n}\n\nint main(void) {\n  for (int i = 0; i < 6; i++) {\n    control(readings[i]);\n    printf(\"%d \", heater);\n  }\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "loop-order",
+      "kind": "order",
+      "title": {
+        "es": "Una vuelta del control",
+        "en": "One lap of the control"
+      },
+      "narration": {
+        "es": "Ordena lo que pasa en cada periodo.",
+        "en": "Order what happens each period."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Leer el sensor",
+            "en": "Read the sensor"
+          },
+          {
+            "es": "Calcular el error",
+            "en": "Work out the error"
+          },
+          {
+            "es": "Calcular la corrección",
+            "en": "Work out the correction"
+          },
+          {
+            "es": "Limitarla a lo que el motor acepta",
+            "en": "Limit it to what the motor accepts"
+          },
+          {
+            "es": "Escribir el PWM",
+            "en": "Write the PWM"
+          }
+        ],
+        "explanation": {
+          "es": "Y siempre con el mismo periodo: por eso suele ir en un temporizador.",
+          "en": "And always with the same period: that is why it usually runs from a timer."
+        }
+      }
+    }
+  ]
+}

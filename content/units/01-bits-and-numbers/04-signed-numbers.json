@@ -4,7 +4,7 @@
   "slug": "signed-numbers",
   "kind": "lesson",
   "status": "published",
-  "minutes": 6,
+  "minutes": 7,
   "title": {
     "es": "Números negativos",
     "en": "Negative numbers"
@@ -160,6 +160,34 @@
         "explanation": {
           "es": "El bit de signo aporta −128 y los otros siete suman hasta 127.",
           "en": "The sign bit contributes −128 and the other seven add up to 127."
+        }
+      }
+    },
+    {
+      "id": "signed-sensor",
+      "kind": "debug",
+      "title": {
+        "es": "Encuentra la falla",
+        "en": "Find the bug"
+      },
+      "narration": {
+        "es": "El sensor envía 0xF6, que son −10 °C. La pantalla muestra 246. Ve paso a paso, toca la línea con la falla y márcala.",
+        "en": "The sensor sends 0xF6, which is −10 °C. The display shows 246. Go step by step, tap the faulty line and say so."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t from_sensor(void) { return 0xF6; }\n\nint main(void) {\n  uint8_t raw = from_sensor();\n  int temperature = raw;\n  printf(\"%d\\n\", temperature);\n  return 0;\n}",
+        "goal": {
+          "output": "-10"
+        },
+        "line": 8,
+        "fixes": [
+          "int temperature = (int8_t)raw;",
+          "int temperature = raw - 10;",
+          "int temperature = (uint16_t)raw;"
+        ],
+        "explanation": {
+          "es": "Los bits estaban bien. Había que leerlos como número con signo.",
+          "en": "The bits were fine. They had to be read as a signed number."
         }
       }
     }

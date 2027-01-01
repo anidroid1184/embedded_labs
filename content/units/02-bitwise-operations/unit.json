@@ -1,6 +1,10 @@
 {
   "$schema": "../../schema/unit.schema.json",
   "slug": "bitwise-operations",
+  "stage": {
+    "es": "Bases digitales",
+    "en": "Digital basics"
+  },
   "title": {
     "es": "Operaciones bitwise",
     "en": "Bitwise operations"
@@ -12,5 +16,37 @@
   "boss": {
     "es": "Máscara Falsa",
     "en": "False Mask"
-  }
+  },
+  "links": [
+    {
+      "title": "Bit Twiddling Hacks",
+      "url": "https://graphics.stanford.edu/%7Eseander/bithacks.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "La colección clásica de trucos con bits.",
+        "en": "The classic collection of bit tricks."
+      }
+    },
+    {
+      "title": "Bitwise Practice (Stanford CS107)",
+      "url": "https://web.stanford.edu/class/cs107/resources/bits-practice",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "Más operaciones y desplazamientos para practicar.",
+        "en": "More operations and shifts to practice."
+      }
+    },
+    {
+      "title": "Bitwise Operations (Illinois CS340)",
+      "url": "https://courses.grainger.illinois.edu/cs340/fa2025/text/bitwise.html",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "Apuntes universitarios sobre operadores y máscaras.",
+        "en": "University notes on operators and masks."
+      }
+    }
+  ]
 }

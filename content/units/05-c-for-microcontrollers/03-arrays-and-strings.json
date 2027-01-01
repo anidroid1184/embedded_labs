@@ -1,0 +1,116 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000072",
+  "slug": "arrays-and-strings",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Arreglos y textos",
+    "en": "Arrays and strings"
+  },
+  "summary": {
+    "es": "Datos en fila, y el error más común de C.",
+    "en": "Data in a row, and the most common mistake in C."
+  },
+  "steps": [
+    {
+      "id": "row",
+      "kind": "concept",
+      "title": {
+        "es": "Cajones numerados desde 0",
+        "en": "Drawers numbered from 0"
+      },
+      "narration": {
+        "es": "int samples[4] reserva cuatro enteros seguidos: del samples[0] al samples[3]. samples[4] no existe, pero C no te detiene: lee o pisa lo que haya al lado. En un micro eso puede ser otra variable.",
+        "en": "int samples[4] reserves four integers in a row: samples[0] to samples[3]. samples[4] does not exist, but C does not stop you: it reads or overwrites whatever is next door. On a micro that may be another variable."
+      }
+    },
+    {
+      "id": "off-by-one",
+      "kind": "debug",
+      "title": {
+        "es": "Uno de más",
+        "en": "One too many"
+      },
+      "narration": {
+        "es": "El promedio de estas cuatro lecturas debería ser 25. El programa se sale del arreglo.",
+        "en": "The average of these four readings should be 25. The program walks out of the array."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n\nint main(void) {\n  int samples[4] = {10, 20, 30, 40};\n  int sum = 0;\n  for (int i = 0; i <= 4; i++) {\n    sum += samples[i];\n  }\n  printf(\"%d\\n\", sum / 4);\n  return 0;\n}",
+        "goal": {
+          "output": "25"
+        },
+        "line": 6,
+        "fixes": [
+          "for (int i = 0; i < 4; i++) {",
+          "for (int i = 1; i <= 4; i++) {",
+          "for (int i = 0; i < 3; i++) {"
+        ],
+        "explanation": {
+          "es": "Cuatro elementos van de 0 a 3. i < 4 es la forma de siempre.",
+          "en": "Four elements go from 0 to 3. i < 4 is the usual way."
+        }
+      }
+    },
+    {
+      "id": "largest",
+      "kind": "code",
+      "title": {
+        "es": "La lectura más alta",
+        "en": "The highest reading"
+      },
+      "narration": {
+        "es": "Completa el bucle para que imprima 91.",
+        "en": "Complete the loop so it prints 91."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint samples[6] = {12, 45, 91, 30, 77, 8};\n\nint main(void) {\n  int highest = samples[0];\n  for (int i = 1; i < 6; i++) {\n    // keep the highest one\n  }\n  printf(\"%d\\n\", highest);\n  return 0;\n}",
+        "goal": {
+          "output": "91"
+        },
+        "hint": {
+          "es": "Si samples[i] es mayor que highest, guárdalo.",
+          "en": "If samples[i] is greater than highest, store it."
+        },
+        "solution": "#include <stdio.h>\n\nint samples[6] = {12, 45, 91, 30, 77, 8};\n\nint main(void) {\n  int highest = samples[0];\n  for (int i = 1; i < 6; i++) {\n    if (samples[i] > highest) highest = samples[i];\n  }\n  printf(\"%d\\n\", highest);\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "zero-end",
+      "kind": "concept",
+      "title": {
+        "es": "Un texto termina en 0",
+        "en": "A string ends in 0"
+      },
+      "narration": {
+        "es": "\"OK\" ocupa tres bytes: 'O', 'K' y un 0 que marca el final. Por eso el arreglo necesita un lugar más que las letras, y por eso se recorre hasta encontrar el 0.",
+        "en": "\"OK\" takes three bytes: 'O', 'K' and a 0 that marks the end. That is why the array needs one place more than the letters, and why you walk it until you find the 0."
+      }
+    },
+    {
+      "id": "length",
+      "kind": "code",
+      "title": {
+        "es": "Mide un texto",
+        "en": "Measure a string"
+      },
+      "narration": {
+        "es": "Cuenta las letras hasta llegar al 0. Debe imprimir 8.",
+        "en": "Count the letters until you reach the 0. It must print 8."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint length(const char *text) {\n  int n = 0;\n  // walk until text[n] is 0\n  return n;\n}\n\nint main(void) {\n  printf(\"%d\\n\", length(\"embedded\"));\n  return 0;\n}",
+        "goal": {
+          "output": "8"
+        },
+        "hint": {
+          "es": "Un while con text[n] != 0 que suma 1 a n.",
+          "en": "A while with text[n] != 0 that adds 1 to n."
+        },
+        "solution": "#include <stdio.h>\n\nint length(const char *text) {\n  int n = 0;\n  while (text[n] != 0) n++;\n  return n;\n}\n\nint main(void) {\n  printf(\"%d\\n\", length(\"embedded\"));\n  return 0;\n}"
+      }
+    }
+  ]
+}

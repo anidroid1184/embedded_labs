@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000121",
+  "slug": "boot-chain",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Del botón al programa",
+    "en": "From power button to program"
+  },
+  "summary": {
+    "es": "Cuatro etapas que se pasan el relevo.",
+    "en": "Four stages that hand over to each other."
+  },
+  "steps": [
+    {
+      "id": "boot",
+      "kind": "order",
+      "title": {
+        "es": "El relevo",
+        "en": "The relay"
+      },
+      "narration": {
+        "es": "Ordena el arranque de una placa con Linux.",
+        "en": "Order the startup of a Linux board."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "ROM del chip",
+            "en": "Chip ROM"
+          },
+          {
+            "es": "Cargador (U-Boot)",
+            "en": "Bootloader (U-Boot)"
+          },
+          {
+            "es": "Kernel",
+            "en": "Kernel"
+          },
+          {
+            "es": "Montar el sistema de archivos raíz",
+            "en": "Mount the root filesystem"
+          },
+          {
+            "es": "init, el primer programa",
+            "en": "init, the first program"
+          },
+          {
+            "es": "Tu aplicación",
+            "en": "Your application"
+          }
+        ],
+        "explanation": {
+          "es": "Es la versión grande de lo que viste en «Antes de main».",
+          "en": "It is the large version of what you saw in “Before main”."
+        }
+      }
+    },
+    {
+      "id": "device-tree",
+      "kind": "concept",
+      "title": {
+        "es": "El mapa del hardware",
+        "en": "The map of the hardware"
+      },
+      "narration": {
+        "es": "Un PC pregunta qué tiene conectado. Una placa no puede: hay que decírselo. El device tree es un archivo que lo describe, y permite usar el mismo kernel en placas distintas.",
+        "en": "A PC asks what is plugged in. A board cannot: it must be told. The device tree is a file that describes it, and lets the same kernel run on different boards."
+      },
+      "code": {
+        "language": "c",
+        "source": "&i2c1 {\n    status = \"okay\";\n\n    temperature@48 {\n        compatible = \"ti,tmp102\";   // picks the driver\n        reg = <0x48>;               // I2C address\n    };\n};"
+      }
+    },
+    {
+      "id": "dt-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "En el ejemplo, ¿qué hace que el kernel elija el driver correcto?",
+        "en": "In the example, what makes the kernel choose the right driver?"
+      },
+      "quiz": {
+        "choices": [
+          "reg",
+          "status",
+          "compatible",
+          "i2c1"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "El driver declara la misma cadena, y el kernel los une.",
+          "en": "The driver declares the same string, and the kernel pairs them up."
+        }
+      }
+    },
+    {
+      "id": "dead-sensor",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "El driver está en el kernel, pero el sensor no aparece. ¿Qué miras primero?",
+        "en": "The driver is in the kernel, but the sensor does not show up. What do you check first?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "El navegador",
+            "en": "The browser"
+          },
+          {
+            "es": "dmesg y el device tree",
+            "en": "dmesg and the device tree"
+          },
+          {
+            "es": "La tarjeta gráfica",
+            "en": "The graphics card"
+          },
+          {
+            "es": "El fondo de pantalla",
+            "en": "The wallpaper"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "dmesg muestra lo que dijo el kernel al buscarlo.",
+          "en": "dmesg shows what the kernel said while looking for it."
+        }
+      }
+    }
+  ]
+}

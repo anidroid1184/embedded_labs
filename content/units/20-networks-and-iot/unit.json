@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "networks-and-iot",
+  "stage": {
+    "es": "Conectados",
+    "en": "Connected"
+  },
+  "title": {
+    "es": "Redes e IoT",
+    "en": "Networks and IoT"
+  },
+  "summary": {
+    "es": "Que tu aparato cuente lo que mide, y siga funcionando cuando la red se cae.",
+    "en": "Let your device report what it measures, and keep working when the network goes down."
+  },
+  "boss": {
+    "es": "Paquete Perdido",
+    "en": "Lost Packet"
+  },
+  "links": [
+    {
+      "title": "Getting started with MQTT",
+      "url": "https://mqtt.org/getting-started/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "La página del protocolo.",
+        "en": "The home of the protocol."
+      }
+    },
+    {
+      "title": "MQTT Essentials",
+      "url": "https://www.hivemq.com/blog/mqtt-essentials-part-1-introducing-mqtt",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "Serie corta: temas, QoS y sesiones.",
+        "en": "A short series: topics, QoS and sessions."
+      }
+    },
+    {
+      "title": "Introduction to MQTT",
+      "url": "https://learn.sparkfun.com/tutorials/introduction-to-mqtt/all",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Un ejemplo con dos placas.",
+        "en": "An example with two boards."
+      }
+    },
+    {
+      "title": "BLE: GATT",
+      "url": "https://learn.adafruit.com/introduction-to-bluetooth-low-energy/gatt?view=all",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Servicios y características, sin rodeos.",
+        "en": "Services and characteristics, to the point."
+      }
+    },
+    {
+      "title": "BLE on ESP32",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32/api-guides/ble/get-started/ble-introduction.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "La introducción oficial de Espressif.",
+        "en": "The official introduction by Espressif."
+      }
+    }
+  ]
+}

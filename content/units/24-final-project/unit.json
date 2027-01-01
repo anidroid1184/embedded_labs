@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "final-project",
+  "stage": {
+    "es": "Del prototipo al producto",
+    "en": "From prototype to product"
+  },
+  "title": {
+    "es": "Proyecto final: un termostato",
+    "en": "Final project: a thermostat"
+  },
+  "summary": {
+    "es": "Todo lo anterior en un solo aparato, de la idea al producto.",
+    "en": "Everything so far in one device, from idea to product."
+  },
+  "boss": {
+    "es": "El Gran Glitch",
+    "en": "The Great Glitch"
+  },
+  "links": [
+    {
+      "title": "Embedded Engineering Roadmap",
+      "url": "https://github.com/m3y54m/embedded-engineering-roadmap",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Qué aprender después, por especialidad.",
+        "en": "What to learn next, by specialty."
+      }
+    },
+    {
+      "title": "Awesome Embedded Systems",
+      "url": "https://github.com/embedded-boston/awesome-embedded-systems",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Proyectos reales para leer y copiar ideas.",
+        "en": "Real projects to read and borrow ideas from."
+      }
+    },
+    {
+      "title": "Wokwi",
+      "url": "https://docs.wokwi.com",
+      "kind": "tool",
+      "lang": "en",
+      "note": {
+        "es": "Arma tu proyecto final y compártelo con un link.",
+        "en": "Build your final project and share it with a link."
+      }
+    }
+  ]
+}

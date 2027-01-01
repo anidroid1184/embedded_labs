@@ -4,7 +4,7 @@
   "slug": "hard-faults",
   "kind": "lesson",
   "status": "published",
-  "minutes": 5,
+  "minutes": 6,
   "title": {
     "es": "HardFault: el choque",
     "en": "HardFault: the crash"
@@ -101,6 +101,34 @@
         "explanation": {
           "es": "Salta a una dirección cualquiera, y ahí no hay código válido.",
           "en": "It jumps to a random address, where there is no valid code."
+        }
+      }
+    },
+    {
+      "id": "null-bug",
+      "kind": "debug",
+      "title": {
+        "es": "Encuentra la falla",
+        "en": "Find the bug"
+      },
+      "narration": {
+        "es": "find devuelve NULL si no encuentra el sensor, y el programa lo usa igual. En un chip real es un HardFault. Debe imprimir «missing».",
+        "en": "find returns NULL if it cannot find the sensor, and the program uses it anyway. On a real chip that is a HardFault. It must print “missing”."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n\nint ids[3] = {10, 20, 30};\n\nint *find(int id) {\n  for (int i = 0; i < 3; i++) {\n    if (ids[i] == id) return &ids[i];\n  }\n  return NULL;\n}\n\nint main(void) {\n  int *sensor = find(99);\n  if (sensor == &ids[0]) {\n    printf(\"missing\\n\");\n    return 1;\n  }\n  printf(\"%d\\n\", *sensor);\n  return 0;\n}",
+        "goal": {
+          "output": "missing"
+        },
+        "line": 14,
+        "fixes": [
+          "if (sensor == NULL) {",
+          "if (sensor != NULL) {",
+          "if (*sensor == 0) {"
+        ],
+        "explanation": {
+          "es": "Antes de seguir un puntero que puede ser NULL, se pregunta. El tercer arreglo lo seguía para preguntar: el mismo choque.",
+          "en": "Before following a pointer that may be NULL, you ask. The third repair followed it in order to ask: the same crash."
         }
       }
     }

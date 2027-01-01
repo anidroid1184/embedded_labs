@@ -87,7 +87,7 @@
 
 .runner {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 1rem;
   align-items: start;
 }
@@ -141,6 +141,31 @@
   cursor: pointer;
 }
 
+/* A simulator inside a lesson */
+.lab-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  justify-items: start;
+}
+
+.lab-step > * {
+  width: 100%;
+}
+
+.lab-step > .link-button {
+  width: auto;
+}
+
+.lab-step h3,
+.lab-step > p {
+  margin: 0;
+}
+
+.lab-step pre {
+  overflow-x: auto;
+}
+
 /* Code */
 .code-view,
 .editor__box {
@@ -152,6 +177,8 @@
   background: var(--bg);
   font-family: var(--font-mono);
   font-size: 0.9rem;
+  /* <= must look like two characters, as it is typed */
+  font-variant-ligatures: none;
   line-height: 1.7;
 }
 
@@ -204,16 +231,16 @@
   user-select: none;
 }
 
-.code-view .is-current > * {
+.code-view li.is-current > * {
   background: #0d2818;
   box-shadow: inset 4px 0 0 var(--primary);
 }
 
-.code-view .is-selected > * {
+.code-view li.is-selected > * {
   background: #0a2a33;
 }
 
-.code-view .is-error > *,
+.code-view li.is-error > *,
 .editor__numbers .is-error {
   background: #2b1114;
   color: #ff8a8a;

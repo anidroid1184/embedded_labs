@@ -1,0 +1,178 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000117",
+  "slug": "bring-up",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Encender por primera vez",
+    "en": "First power-on"
+  },
+  "summary": {
+    "es": "El orden que evita el humo.",
+    "en": "The order that avoids the smoke."
+  },
+  "steps": [
+    {
+      "id": "bring-up-order",
+      "kind": "order",
+      "title": {
+        "es": "Antes de conectar nada",
+        "en": "Before you plug anything in"
+      },
+      "narration": {
+        "es": "Llega tu placa. Ordena los pasos.",
+        "en": "Your board arrives. Order the steps."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Mirar soldaduras con lupa",
+            "en": "Look at the solder joints with a magnifier"
+          },
+          {
+            "es": "Medir que no haya corto entre 3,3 V y tierra",
+            "en": "Measure there is no short between 3.3 V and ground"
+          },
+          {
+            "es": "Dar energía con límite de corriente",
+            "en": "Power it with a current limit"
+          },
+          {
+            "es": "Medir cada voltaje",
+            "en": "Measure each voltage"
+          },
+          {
+            "es": "Conectar el depurador",
+            "en": "Connect the debugger"
+          },
+          {
+            "es": "Hacer parpadear un LED",
+            "en": "Blink an LED"
+          }
+        ],
+        "explanation": {
+          "es": "Un límite de 100 mA en la fuente convierte un desastre en un susto.",
+          "en": "A 100 mA limit on the supply turns a disaster into a scare."
+        }
+      }
+    },
+    {
+      "id": "instruments",
+      "kind": "match",
+      "title": {
+        "es": "El instrumento justo",
+        "en": "The right instrument"
+      },
+      "narration": {
+        "es": "Une cada pregunta con su instrumento.",
+        "en": "Match each question with its instrument."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "¿Hay corto?",
+              "en": "Is there a short?"
+            },
+            "right": {
+              "es": "Multímetro",
+              "en": "Multimeter"
+            }
+          },
+          {
+            "left": {
+              "es": "¿El voltaje cae al arrancar?",
+              "en": "Does the voltage dip at startup?"
+            },
+            "right": {
+              "es": "Osciloscopio",
+              "en": "Oscilloscope"
+            }
+          },
+          {
+            "left": {
+              "es": "¿Qué bytes van por I2C?",
+              "en": "Which bytes go over I2C?"
+            },
+            "right": {
+              "es": "Analizador lógico",
+              "en": "Logic analyzer"
+            }
+          },
+          {
+            "left": {
+              "es": "¿Qué pieza se calienta?",
+              "en": "Which part gets hot?"
+            },
+            "right": {
+              "es": "Cámara térmica o el dedo, con cuidado",
+              "en": "Thermal camera or a finger, carefully"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dead-board",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "La placa no responde al depurador y el voltaje está bien. ¿Qué miras después?",
+        "en": "The board does not answer the debugger and the voltage is fine. What do you check next?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "El color de la serigrafía",
+            "en": "The color of the silkscreen"
+          },
+          {
+            "es": "El reset y los pines de arranque",
+            "en": "The reset and the boot pins"
+          },
+          {
+            "es": "El código del Wi-Fi",
+            "en": "The Wi-Fi code"
+          },
+          {
+            "es": "El tornillo",
+            "en": "The screw"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Si el reset se queda en 0, el chip nunca empieza.",
+          "en": "If the reset stays at 0, the chip never starts."
+        }
+      }
+    },
+    {
+      "id": "self-test",
+      "kind": "code",
+      "title": {
+        "es": "Que la placa se pruebe sola",
+        "en": "Let the board test itself"
+      },
+      "narration": {
+        "es": "En fábrica, el firmware comprueba cada parte y guarda un bit por fallo. Con sensor = 0 y flash = 1 (bien), debe imprimir 01: solo falla el sensor.",
+        "en": "At the factory, the firmware checks each part and keeps one bit per failure. With sensor = 0 and flash = 1 (fine), it must print 01: only the sensor fails."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\n#define FAIL_SENSOR (1 << 0)\n#define FAIL_FLASH  (1 << 1)\n\nint sensor_ok = 0;\nint flash_ok = 1;\n\nuint8_t self_test(void) {\n  uint8_t failures = 0;\n  // set one bit for each part that fails\n  return failures;\n}\n\nint main(void) {\n  printf(\"%02X\\n\", self_test());\n  return 0;\n}",
+        "goal": {
+          "output": "01"
+        },
+        "hint": {
+          "es": "if (!sensor_ok) failures |= FAIL_SENSOR; y lo mismo con la Flash.",
+          "en": "if (!sensor_ok) failures |= FAIL_SENSOR; and the same for the Flash."
+        },
+        "solution": "#include <stdio.h>\n#include <stdint.h>\n\n#define FAIL_SENSOR (1 << 0)\n#define FAIL_FLASH  (1 << 1)\n\nint sensor_ok = 0;\nint flash_ok = 1;\n\nuint8_t self_test(void) {\n  uint8_t failures = 0;\n  if (!sensor_ok) failures |= FAIL_SENSOR;\n  if (!flash_ok) failures |= FAIL_FLASH;\n  return failures;\n}\n\nint main(void) {\n  printf(\"%02X\\n\", self_test());\n  return 0;\n}"
+      }
+    }
+  ]
+}

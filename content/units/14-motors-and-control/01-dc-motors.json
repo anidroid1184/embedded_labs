@@ -1,0 +1,151 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000090",
+  "slug": "dc-motors",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Motores DC y puente H",
+    "en": "DC motors and the H bridge"
+  },
+  "summary": {
+    "es": "Girar hacia los dos lados y regular la velocidad.",
+    "en": "Turn both ways and set the speed."
+  },
+  "steps": [
+    {
+      "id": "h-bridge",
+      "kind": "concept",
+      "title": {
+        "es": "Cuatro interruptores en H",
+        "en": "Four switches in an H"
+      },
+      "narration": {
+        "es": "Un motor DC cambia de sentido si inviertes su alimentación. El puente H lo hace con cuatro transistores: dos en diagonal para un lado, los otros dos para el contrario. Módulos como el DRV8833 o el L298N ya lo traen.",
+        "en": "A DC motor changes direction if you reverse its supply. The H bridge does it with four transistors: two across for one way, the other two for the opposite. Modules such as the DRV8833 or the L298N bring it ready."
+      },
+      "table": {
+        "columns": [
+          "IN1",
+          "IN2",
+          {
+            "es": "Motor",
+            "en": "Motor"
+          }
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            {
+              "es": "libre",
+              "en": "coasting"
+            }
+          ],
+          [
+            "1",
+            "0",
+            {
+              "es": "adelante",
+              "en": "forward"
+            }
+          ],
+          [
+            "0",
+            "1",
+            {
+              "es": "atrás",
+              "en": "backward"
+            }
+          ],
+          [
+            "1",
+            "1",
+            {
+              "es": "freno",
+              "en": "brake"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shoot-through",
+      "kind": "concept",
+      "title": {
+        "es": "Nunca los dos de un lado",
+        "en": "Never both on one side"
+      },
+      "narration": {
+        "es": "Si los dos transistores de un mismo lado se abren a la vez, la fuente queda en corto y el puente se quema. Los módulos añaden un «tiempo muerto» entre uno y otro para evitarlo.",
+        "en": "If both transistors on the same side open at once, the supply is shorted and the bridge burns. Modules add a “dead time” between one and the other to prevent it."
+      }
+    },
+    {
+      "id": "drive",
+      "kind": "code",
+      "title": {
+        "es": "Una función para el motor",
+        "en": "One function for the motor"
+      },
+      "narration": {
+        "es": "Completa drive: speed va de −255 a 255. Positivo es adelante (IN1 con PWM), negativo es atrás (IN2 con PWM). Al final debe ir hacia atrás a 120.",
+        "en": "Complete drive: speed goes from −255 to 255. Positive is forward (PWM on IN1), negative is backward (PWM on IN2). At the end it must go backward at 120."
+      },
+      "program": {
+        "source": "const int IN1 = 5;\nconst int IN2 = 6;\n\nvoid drive(int speed) {\n  if (speed >= 0) {\n    analogWrite(IN1, speed);\n    analogWrite(IN2, 0);\n  }\n  // backward is missing\n}\n\nvoid setup() {\n  pinMode(IN1, OUTPUT);\n  pinMode(IN2, OUTPUT);\n  drive(200);\n  delay(500);\n  drive(-120);\n}\n\nvoid loop() {\n  delay(100);\n}",
+        "board": "uno",
+        "runMs": 1000,
+        "goal": {
+          "pins": {
+            "5": 0,
+            "6": 120
+          }
+        },
+        "hint": {
+          "es": "En el else, IN1 queda en 0 e IN2 en −speed.",
+          "en": "In the else, IN1 goes to 0 and IN2 to −speed."
+        },
+        "solution": "const int IN1 = 5;\nconst int IN2 = 6;\n\nvoid drive(int speed) {\n  if (speed >= 0) {\n    analogWrite(IN1, speed);\n    analogWrite(IN2, 0);\n  } else {\n    analogWrite(IN1, 0);\n    analogWrite(IN2, -speed);\n  }\n}\n\nvoid setup() {\n  pinMode(IN1, OUTPUT);\n  pinMode(IN2, OUTPUT);\n  drive(200);\n  delay(500);\n  drive(-120);\n}\n\nvoid loop() {\n  delay(100);\n}"
+      }
+    },
+    {
+      "id": "power-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "El micro se reinicia cada vez que arranca el motor. ¿Qué revisas primero?",
+        "en": "The micro restarts every time the motor starts. What do you check first?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "El código de la UART",
+            "en": "The UART code"
+          },
+          {
+            "es": "La alimentación: el arranque hunde el voltaje",
+            "en": "The supply: starting up sinks the voltage"
+          },
+          {
+            "es": "El color de los cables",
+            "en": "The color of the wires"
+          },
+          {
+            "es": "La versión de Arduino",
+            "en": "The Arduino version"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Un motor pide varias veces su corriente normal al arrancar. Dale su propia fuente y une las tierras.",
+          "en": "A motor asks for several times its normal current when starting. Give it its own supply and join the grounds."
+        }
+      }
+    }
+  ]
+}

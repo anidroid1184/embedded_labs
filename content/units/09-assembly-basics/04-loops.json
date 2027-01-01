@@ -1,0 +1,148 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000083",
+  "slug": "loops",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Bucles",
+    "en": "Loops"
+  },
+  "summary": {
+    "es": "Un salto hacia atrás y una condición para salir.",
+    "en": "A jump backwards and a condition to get out."
+  },
+  "steps": [
+    {
+      "id": "countdown",
+      "kind": "asm_run",
+      "title": {
+        "es": "Cuenta atrás",
+        "en": "Countdown"
+      },
+      "narration": {
+        "es": "subs es sub con una s: además de restar, actualiza las banderas. Así el bucle no necesita cmp.",
+        "en": "subs is sub with an s: besides subtracting, it updates the flags. That way the loop needs no cmp."
+      },
+      "asm": {
+        "source": "main:\n    mov  r0, #0        @ laps\n    mov  r1, #4        @ counter\nagain:\n    add  r0, r0, #1\n    subs r1, r1, #1\n    bne  again         @ while r1 is not 0"
+      }
+    },
+    {
+      "id": "sum-loop",
+      "kind": "asm",
+      "title": {
+        "es": "Suma del 1 al 20",
+        "en": "Add 1 to 20"
+      },
+      "narration": {
+        "es": "Deja en r0 la suma de 1 a 20. El contador va en r1, de 20 hacia abajo.",
+        "en": "Leave the sum of 1 to 20 in r0. The counter goes in r1, from 20 down."
+      },
+      "asm": {
+        "source": "main:\n    mov  r0, #0\n    mov  r1, #20\nnext:\n    @ add r1 to r0\n    subs r1, r1, #1\n    bne  next",
+        "goal": {
+          "regs": {
+            "r0": 210,
+            "r1": 0
+          }
+        },
+        "hint": {
+          "es": "add r0, r0, r1 dentro del bucle.",
+          "en": "add r0, r0, r1 inside the loop."
+        },
+        "solution": "main:\n    mov  r0, #0\n    mov  r1, #20\nnext:\n    add  r0, r0, r1\n    subs r1, r1, #1\n    bne  next"
+      }
+    },
+    {
+      "id": "lost-s",
+      "kind": "asm",
+      "title": {
+        "es": "El bucle que no termina",
+        "en": "The loop that never ends"
+      },
+      "narration": {
+        "es": "Este programa debería dejar 32 en r0, duplicando 5 veces. No termina nunca. Falta una sola letra.",
+        "en": "This program should leave 32 in r0 by doubling 5 times. It never ends. Just one letter is missing."
+      },
+      "asm": {
+        "source": "main:\n    mov  r0, #1\n    mov  r1, #5\n    cmp  r1, #0\ndouble:\n    lsl  r0, r0, #1\n    sub  r1, r1, #1\n    bne  double",
+        "goal": {
+          "regs": {
+            "r0": 32,
+            "r1": 0
+          }
+        },
+        "hint": {
+          "es": "¿Quién actualiza las banderas que lee bne?",
+          "en": "Who updates the flags that bne reads?"
+        },
+        "solution": "main:\n    mov  r0, #1\n    mov  r1, #5\n    cmp  r1, #0\ndouble:\n    lsl  r0, r0, #1\n    subs r1, r1, #1\n    bne  double"
+      }
+    },
+    {
+      "id": "while-order",
+      "kind": "order",
+      "title": {
+        "es": "Ordena un while",
+        "en": "Put a while in order"
+      },
+      "narration": {
+        "es": "while (r0 < 10) r0++; Ordena su versión en ensamblador.",
+        "en": "while (r0 < 10) r0++; Order its assembly version."
+      },
+      "order": {
+        "lines": [
+          "loop:",
+          "cmp r0, #10",
+          "bge end",
+          "add r0, r0, #1",
+          "b loop",
+          "end:"
+        ],
+        "explanation": {
+          "es": "Primero se pregunta, luego se trabaja y al final se vuelve arriba.",
+          "en": "First you ask, then you work, and at the end you go back up."
+        }
+      }
+    },
+    {
+      "id": "cycles",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Un bucle de 3 instrucciones da 1000 vueltas. ¿Cómo lo aceleras más fácil?",
+        "en": "A loop of 3 instructions takes 1000 laps. What is the easiest way to speed it up?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Quitar trabajo de dentro del bucle",
+            "en": "Take work out of the loop"
+          },
+          {
+            "es": "Poner más etiquetas",
+            "en": "Add more labels"
+          },
+          {
+            "es": "Usar r12 en vez de r0",
+            "en": "Use r12 instead of r0"
+          },
+          {
+            "es": "Poner nop",
+            "en": "Add nop"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "Lo que sale del bucle se ahorra 1000 veces.",
+          "en": "What leaves the loop is saved 1000 times."
+        }
+      }
+    }
+  ]
+}

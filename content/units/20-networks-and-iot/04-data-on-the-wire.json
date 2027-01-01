@@ -1,0 +1,118 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000108",
+  "slug": "data-on-the-wire",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Datos por el cable",
+    "en": "Data on the wire"
+  },
+  "summary": {
+    "es": "JSON, binario y el orden de los bytes.",
+    "en": "JSON, binary and the order of the bytes."
+  },
+  "steps": [
+    {
+      "id": "json-binary",
+      "kind": "concept",
+      "title": {
+        "es": "Cómodo o pequeño",
+        "en": "Comfortable or small"
+      },
+      "narration": {
+        "es": "{\"t\":21.5,\"h\":48} son 17 bytes y cualquiera lo entiende. En binario caben en 3, pero los dos lados deben conocer el formato. Con Wi-Fi, JSON suele bastar. Con LoRa, donde cada byte cuesta, binario.",
+        "en": "{\"t\":21.5,\"h\":48} is 17 bytes and anyone understands it. In binary it fits in 3, but both sides must know the format. Over Wi-Fi, JSON is usually enough. Over LoRa, where every byte costs, binary."
+      }
+    },
+    {
+      "id": "pack-reading",
+      "kind": "code",
+      "title": {
+        "es": "Empaca una lectura",
+        "en": "Pack a reading"
+      },
+      "narration": {
+        "es": "21,5 °C se envía como 215 en dos bytes, el alto primero. Completa los bytes. Debe imprimir 00 D7 30.",
+        "en": "21.5 °C is sent as 215 in two bytes, high byte first. Complete the bytes. It must print 00 D7 30."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t packet[3];\n\nvoid pack(uint16_t tenths, uint8_t humidity) {\n  packet[0] = 0;        // high byte of tenths\n  packet[1] = 0;        // low byte of tenths\n  packet[2] = humidity;\n}\n\nint main(void) {\n  pack(215, 48);\n  printf(\"%02X %02X %02X\\n\", packet[0], packet[1], packet[2]);\n  return 0;\n}",
+        "goal": {
+          "output": "00 D7 30"
+        },
+        "hint": {
+          "es": "tenths >> 8 y tenths & 0xFF.",
+          "en": "tenths >> 8 and tenths & 0xFF."
+        },
+        "solution": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t packet[3];\n\nvoid pack(uint16_t tenths, uint8_t humidity) {\n  packet[0] = tenths >> 8;\n  packet[1] = tenths & 0xFF;\n  packet[2] = humidity;\n}\n\nint main(void) {\n  pack(215, 48);\n  printf(\"%02X %02X %02X\\n\", packet[0], packet[1], packet[2]);\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "unpack-bug",
+      "kind": "debug",
+      "title": {
+        "es": "Temperatura imposible",
+        "en": "Impossible temperature"
+      },
+      "narration": {
+        "es": "Llegan los bytes 01 2C, que son 300. El programa muestra 11265.",
+        "en": "The bytes 01 2C arrive, which are 300. The program shows 11265."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t packet[2] = {0x01, 0x2C};\n\nint main(void) {\n  uint16_t value = (packet[1] << 8) | packet[0];\n  printf(\"%u\\n\", value);\n  return 0;\n}",
+        "goal": {
+          "output": "300"
+        },
+        "line": 7,
+        "fixes": [
+          "uint16_t value = (packet[0] << 8) | packet[1];",
+          "uint16_t value = (packet[0] >> 8) | packet[1];",
+          "uint16_t value = packet[0] + packet[1];"
+        ],
+        "explanation": {
+          "es": "En la red, el byte alto va primero (big-endian). El programa los unía al revés.",
+          "en": "On the network the high byte goes first (big-endian). The program joined them the other way around."
+        }
+      }
+    },
+    {
+      "id": "why-tenths",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Por qué enviar 215 y no 21.5?",
+        "en": "Why send 215 and not 21.5?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Un entero pequeño ocupa menos y no pierde precisión",
+            "en": "A small integer takes less room and loses no precision"
+          },
+          {
+            "es": "El Wi-Fi no acepta puntos",
+            "en": "Wi-Fi does not accept dots"
+          },
+          {
+            "es": "Es más bonito",
+            "en": "It is prettier"
+          },
+          {
+            "es": "Los servidores no conocen decimales",
+            "en": "Servers do not know decimals"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "Se llama punto fijo: ambos lados acuerdan dividir entre 10.",
+          "en": "It is called fixed point: both sides agree to divide by 10."
+        }
+      }
+    }
+  ]
+}

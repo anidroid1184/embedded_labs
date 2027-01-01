@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000066",
+  "slug": "led-and-resistor",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Un LED y su resistencia",
+    "en": "An LED and its resistor"
+  },
+  "summary": {
+    "es": "Por qué un LED necesita compañía y cómo elegirla.",
+    "en": "Why an LED needs company, and how to choose it."
+  },
+  "steps": [
+    {
+      "id": "diode",
+      "kind": "concept",
+      "title": {
+        "es": "Una válvula que brilla",
+        "en": "A valve that glows"
+      },
+      "narration": {
+        "es": "Un LED deja pasar corriente en un solo sentido: del ánodo (pata larga) al cátodo (pata corta). Al encenderse se queda con un voltaje casi fijo: unos 2 V si es rojo y unos 3 V si es azul o blanco.",
+        "en": "An LED lets current through one way only: from the anode (long leg) to the cathode (short leg). When lit it keeps an almost fixed voltage: about 2 V if red, about 3 V if blue or white."
+      }
+    },
+    {
+      "id": "why-resistor",
+      "kind": "concept",
+      "title": {
+        "es": "Sin resistencia se quema",
+        "en": "Without a resistor it burns"
+      },
+      "narration": {
+        "es": "El LED no limita la corriente por sí mismo. La resistencia se queda con el voltaje que sobra y fija la corriente. R = (V fuente − V LED) / I.",
+        "en": "An LED does not limit the current by itself. The resistor takes the voltage that is left and sets the current. R = (supply V − LED V) / I."
+      },
+      "tip": {
+        "es": "Si no existe el valor exacto, usa el siguiente más alto. Un LED moderno brilla bien con 2 a 5 mA.",
+        "en": "If the exact value does not exist, use the next one up. A modern LED shines well with 2 to 5 mA."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Fuente",
+            "en": "Supply"
+          },
+          {
+            "es": "LED",
+            "en": "LED"
+          },
+          {
+            "es": "Corriente",
+            "en": "Current"
+          },
+          {
+            "es": "Resistencia",
+            "en": "Resistor"
+          }
+        ],
+        "rows": [
+          [
+            "5 V",
+            "2 V",
+            "10 mA",
+            "300 Ω → 330 Ω"
+          ],
+          [
+            "3.3 V",
+            "2 V",
+            "5 mA",
+            "260 Ω → 270 Ω"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "led-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "LED rojo de 2 V, pin de 5 V y quieres 15 mA. ¿Qué resistencia pones?",
+        "en": "A 2 V red LED, a 5 V pin, and you want 15 mA. Which resistor?"
+      },
+      "quiz": {
+        "choices": [
+          "100 Ω",
+          "200 Ω",
+          "1 kΩ",
+          "10 kΩ"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "(5 − 2) / 0,015 = 200 Ω.",
+          "en": "(5 − 2) / 0.015 = 200 Ω."
+        }
+      }
+    },
+    {
+      "id": "led-path",
+      "kind": "order",
+      "title": {
+        "es": "El camino de la corriente",
+        "en": "The path of the current"
+      },
+      "narration": {
+        "es": "El pin está en 1. Ordena por dónde pasa la corriente.",
+        "en": "The pin is at 1. Order where the current goes."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Pin del micro",
+            "en": "Micro pin"
+          },
+          {
+            "es": "Resistencia",
+            "en": "Resistor"
+          },
+          {
+            "es": "Ánodo del LED",
+            "en": "LED anode"
+          },
+          {
+            "es": "Cátodo del LED",
+            "en": "LED cathode"
+          },
+          "GND"
+        ],
+        "explanation": {
+          "es": "La resistencia también serviría después del LED: en serie pasa la misma corriente por todos.",
+          "en": "The resistor would also work after the LED: in series, the same current goes through everything."
+        }
+      }
+    },
+    {
+      "id": "pin-limits",
+      "kind": "concept",
+      "title": {
+        "es": "Lo que aguanta un pin",
+        "en": "What a pin can take"
+      },
+      "narration": {
+        "es": "Un pin del Arduino UNO trabaja bien hasta 20 mA y se daña por encima de 40 mA. El de una Pico está pensado para unos pocos miliamperios. El dato exacto está en la hoja de datos, en «Absolute Maximum Ratings». Un motor pide cientos: nunca va directo al pin.",
+        "en": "An Arduino UNO pin works well up to 20 mA and gets damaged above 40 mA. A Pico pin is meant for a few milliamps. The exact figure is in the datasheet, under “Absolute Maximum Ratings”. A motor asks for hundreds: it never goes straight to a pin."
+      }
+    }
+  ]
+}

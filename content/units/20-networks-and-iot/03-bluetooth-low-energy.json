@@ -1,0 +1,165 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000107",
+  "slug": "bluetooth-low-energy",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Bluetooth de bajo consumo",
+    "en": "Bluetooth Low Energy"
+  },
+  "summary": {
+    "es": "Hablar con un teléfono gastando casi nada.",
+    "en": "Talk to a phone while using almost nothing."
+  },
+  "steps": [
+    {
+      "id": "advertise",
+      "kind": "concept",
+      "title": {
+        "es": "Un grito corto y a dormir",
+        "en": "A short shout, then sleep"
+      },
+      "narration": {
+        "es": "Un aparato BLE se anuncia cada cierto tiempo con un paquete diminuto y duerme entre uno y otro. El teléfono escucha y se conecta si le interesa. Por eso una baliza dura años con una pila de botón.",
+        "en": "A BLE device advertises itself every so often with a tiny packet, and sleeps in between. The phone listens and connects if interested. That is why a beacon lasts years on a coin cell."
+      }
+    },
+    {
+      "id": "gatt",
+      "kind": "concept",
+      "title": {
+        "es": "Servicios y características",
+        "en": "Services and characteristics"
+      },
+      "narration": {
+        "es": "Conectados, los datos se organizan como un armario: un servicio es un cajón («batería») y una característica es lo que hay dentro («nivel: 87 %»). Cada uno tiene un número, el UUID, y algunos están normalizados.",
+        "en": "Once connected, data is arranged like a cabinet: a service is a drawer (“battery”) and a characteristic is what is inside (“level: 87%”). Each has a number, the UUID, and some are standardized."
+      },
+      "table": {
+        "columns": [
+          "UUID",
+          {
+            "es": "Nombre",
+            "en": "Name"
+          }
+        ],
+        "rows": [
+          [
+            "0x180F",
+            {
+              "es": "Servicio de batería",
+              "en": "Battery service"
+            }
+          ],
+          [
+            "0x2A19",
+            {
+              "es": "Nivel de batería",
+              "en": "Battery level"
+            }
+          ],
+          [
+            "0x180D",
+            {
+              "es": "Ritmo cardíaco",
+              "en": "Heart rate"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "notify",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "El teléfono necesita el ritmo cardíaco cada vez que cambia. ¿Qué usas?",
+        "en": "The phone needs the heart rate every time it changes. What do you use?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Leer sin parar",
+            "en": "Read nonstop"
+          },
+          {
+            "es": "Notificaciones",
+            "en": "Notifications"
+          },
+          {
+            "es": "Un cable",
+            "en": "A cable"
+          },
+          {
+            "es": "Otro anuncio",
+            "en": "Another advertisement"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "El aparato avisa cuando hay novedad y nadie gasta energía preguntando.",
+          "en": "The device speaks up when there is news, and nobody wastes energy asking."
+        }
+      }
+    },
+    {
+      "id": "choose-radio",
+      "kind": "match",
+      "title": {
+        "es": "Elige la radio",
+        "en": "Choose the radio"
+      },
+      "narration": {
+        "es": "Une cada proyecto con su tecnología.",
+        "en": "Match each project with its technology."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Cámara que envía video",
+              "en": "Camera that sends video"
+            },
+            "right": "Wi-Fi"
+          },
+          {
+            "left": {
+              "es": "Pulsera que habla con el teléfono",
+              "en": "Wristband that talks to the phone"
+            },
+            "right": "BLE"
+          },
+          {
+            "left": {
+              "es": "Sensor en un cultivo a 5 km",
+              "en": "Sensor in a field 5 km away"
+            },
+            "right": "LoRa"
+          },
+          {
+            "left": {
+              "es": "Bombillas que se pasan mensajes",
+              "en": "Bulbs that relay messages"
+            },
+            "right": "Zigbee / Thread"
+          },
+          {
+            "left": {
+              "es": "Rastreador en un camión",
+              "en": "Tracker on a truck"
+            },
+            "right": {
+              "es": "Red celular",
+              "en": "Cellular"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

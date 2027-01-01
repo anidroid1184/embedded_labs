@@ -1,0 +1,137 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000078",
+  "slug": "under-the-hood",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Debajo de digitalWrite",
+    "en": "Beneath digitalWrite"
+  },
+  "summary": {
+    "es": "Los registros del ATmega328P y cuándo vale la pena usarlos.",
+    "en": "The registers of the ATmega328P, and when they are worth using."
+  },
+  "steps": [
+    {
+      "id": "three-registers",
+      "kind": "concept",
+      "title": {
+        "es": "Tres registros por puerto",
+        "en": "Three registers per port"
+      },
+      "narration": {
+        "es": "En el UNO, los pines 8 a 13 son los bits 0 a 5 del puerto B. DDRB decide la dirección, PORTB escribe y PINB lee. pinMode y digitalWrite terminan cambiando un bit aquí.",
+        "en": "On the UNO, pins 8 to 13 are bits 0 to 5 of port B. DDRB sets the direction, PORTB writes and PINB reads. pinMode and digitalWrite end up changing a bit here."
+      },
+      "code": {
+        "language": "c",
+        "source": "// pin 13 is bit 5 of port B\nDDRB  |= (1 << 5);    // pinMode(13, OUTPUT)\nPORTB |= (1 << 5);    // digitalWrite(13, HIGH)\nPORTB &= ~(1 << 5);   // digitalWrite(13, LOW)"
+      }
+    },
+    {
+      "id": "set-portb",
+      "kind": "challenge",
+      "title": {
+        "es": "Escribe PORTB",
+        "en": "Write PORTB"
+      },
+      "narration": {
+        "es": "Enciende los pines 13, 11 y 8: los bits 5, 3 y 0 del puerto B.",
+        "en": "Turn on pins 13, 11 and 8: bits 5, 3 and 0 of port B."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 41,
+        "hint": {
+          "es": "El pin menos 8 da el número del bit.",
+          "en": "The pin minus 8 gives the bit number."
+        },
+        "leds": true
+      }
+    },
+    {
+      "id": "speed",
+      "kind": "concept",
+      "title": {
+        "es": "Más rápido, menos portable",
+        "en": "Faster, less portable"
+      },
+      "narration": {
+        "es": "digitalWrite tarda unos 3 µs en el UNO, porque busca el pin en una tabla y comprueba el PWM. Escribir el registro tarda 0,125 µs. Para un LED no importa. Para un protocolo rápido, sí. A cambio, el código solo sirve en ese micro.",
+        "en": "digitalWrite takes about 3 µs on the UNO, because it looks the pin up in a table and checks for PWM. Writing the register takes 0.125 µs. For an LED it makes no difference. For a fast protocol, it does. In return, the code only works on that micro."
+      }
+    },
+    {
+      "id": "arduino-avr",
+      "kind": "match",
+      "title": {
+        "es": "Dos formas de decir lo mismo",
+        "en": "Two ways to say the same"
+      },
+      "narration": {
+        "es": "Une cada función con el registro que toca.",
+        "en": "Match each function with the register it touches."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "pinMode(13, OUTPUT)",
+            "right": "DDRB |= 1 << 5"
+          },
+          {
+            "left": "digitalWrite(13, HIGH)",
+            "right": "PORTB |= 1 << 5"
+          },
+          {
+            "left": "digitalWrite(13, LOW)",
+            "right": "PORTB &= ~(1 << 5)"
+          },
+          {
+            "left": "digitalRead(13)",
+            "right": "(PINB >> 5) & 1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "when",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Cuándo conviene escribir registros en un proyecto Arduino?",
+        "en": "When is it worth writing registers in an Arduino project?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Siempre",
+            "en": "Always"
+          },
+          {
+            "es": "Cuando mediste que el tiempo importa",
+            "en": "When you measured that the time matters"
+          },
+          {
+            "es": "Nunca se puede",
+            "en": "It is never possible"
+          },
+          {
+            "es": "Solo con LEDs",
+            "en": "Only with LEDs"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Primero claro, luego medir y, si hace falta, rápido.",
+          "en": "Clear first, then measure and, if needed, fast."
+        }
+      }
+    }
+  ]
+}

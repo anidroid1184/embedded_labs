@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "pins-and-time",
+  "stage": {
+    "es": "C y Arduino",
+    "en": "C and Arduino"
+  },
+  "title": {
+    "es": "Pines y tiempo",
+    "en": "Pins and time"
+  },
+  "summary": {
+    "es": "Salidas, entradas, temporizadores, PWM y lectura analógica.",
+    "en": "Outputs, inputs, timers, PWM and analog reading."
+  },
+  "boss": {
+    "es": "Rebote",
+    "en": "Bounce"
+  },
+  "links": [
+    {
+      "title": "digitalRead()",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/digital-io/digitalread/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Referencia oficial, con las notas sobre pines sin conectar.",
+        "en": "Official reference, with the notes about unconnected pins."
+      }
+    },
+    {
+      "title": "Pull-up Resistors",
+      "url": "https://learn.sparkfun.com/tutorials/pull-up-resistors/all",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "El circuito detrás de un botón.",
+        "en": "The circuit behind a button."
+      }
+    },
+    {
+      "title": "Debounce with interrupts",
+      "url": "https://www.luisllamas.es/en/debouncing-arduino-interrupts",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Otra forma de quitar rebotes.",
+        "en": "Another way to remove bounces."
+      }
+    },
+    {
+      "title": "ESP32 GPIO",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Cómo lo hace un chip moderno.",
+        "en": "How a modern chip does it."
+      }
+    }
+  ]
+}

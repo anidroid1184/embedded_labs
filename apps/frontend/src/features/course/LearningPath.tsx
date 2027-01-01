@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { Fragment, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 
 import { useLocale } from '@/shared/i18n'
@@ -9,6 +9,7 @@ import { Mascot } from '@/features/game/Mascot'
 import { PixelArt } from '@/features/game/PixelArt'
 import { Signal } from '@/features/game/Signal'
 import { bossSprite } from '@/features/game/sprites'
+import { UnitLinks } from './UnitLinks'
 import { UnitRegister } from './UnitRegister'
 
 type LearningPathProps = { units: Unit[]; progress: CompletedStep[]; nextSlug?: string }
@@ -17,6 +18,8 @@ type LearningPathProps = { units: Unit[]; progress: CompletedStep[]; nextSlug?: 
 const OFFSETS = [0, 48, 96, 48]
 const NODE = 64
 const GAP = 64
+
+const stageId = (firstUnit: Unit) => `stage-${firstUnit.slug}`
 
 const offsetAt = (index: number) => OFFSETS[index % OFFSETS.length]
 
@@ -37,9 +40,9 @@ function Trace({ from, to, on }: { from: number; to: number; on: boolean }) {
   )
 }
 
-type LessonNodeProps = { state: LessonState; isNext: boolean; unit: Unit; unitIndex: number }
+type LessonNodeProps = { state: LessonState; isNext: boolean; unit: Unit }
 
-function LessonNode({ state, isNext, unit, unitIndex }: LessonNodeProps) {
+function LessonNode({ state, isNext, unit }: LessonNodeProps) {
   const { t } = useLocale()
   const { lesson, done, total, complete } = state
 
@@ -59,14 +62,16 @@ function LessonNode({ state, isNext, unit, unitIndex }: LessonNodeProps) {
   return (
     <Link to={`/lessons/${lesson.slug}`} className={className} data-testid={`node-${lesson.slug}`}>
       <span className="path-node__bit" aria-hidden="true">
-        {lesson.kind === 'test' ? <PixelArt sprite={bossSprite(unitIndex)} /> : complete ? 1 : 0}
+        {lesson.kind === 'test' ? <PixelArt sprite={bossSprite(unit.slug)} /> : complete ? 1 : 0}
         <span
           className="path-node__fill"
           style={{ '--fill': `${(done / total) * 100}%` } as CSSProperties}
         />
       </span>
       <span className="path-node__text">
-        <strong>{lesson.kind === 'test' ? t('boss.node', { name: unit.boss }) : lesson.title}</strong>
+        <strong>
+          {lesson.kind === 'test' ? t('boss.node', { name: unit.boss }) : lesson.title}
+        </strong>
         <span>
           {isNext ? <em>{t('path.state.next')}</em> : null}
           {status}
@@ -81,43 +86,68 @@ function LessonNode({ state, isNext, unit, unitIndex }: LessonNodeProps) {
 export function LearningPath({ units, progress, nextSlug }: LearningPathProps) {
   const { t } = useLocale()
   const completed = completedKeys(progress)
+  const stages = [...new Set(units.map(({ stage }) => stage))]
 
   return (
     <div className="path">
+      <nav className="path-stages" aria-label={t('path.stages')}>
+        {units
+          .filter((unit, index) => unit.stage !== units[index - 1]?.stage)
+          .map((unit, index) => (
+            <button
+              key={unit.slug}
+              type="button"
+              onClick={() => {
+                const heading = document.getElementById(stageId(unit))
+                heading?.scrollIntoView()
+                heading?.focus({ preventScroll: true })
+              }}
+            >
+              <span aria-hidden="true">{index + 1}</span> {unit.stage}
+            </button>
+          ))}
+      </nav>
       {units.map((unit, unitIndex) => {
         const states = unit.lessons.map((lesson) => lessonState(lesson, completed))
         const done = states.filter((state) => state.complete).length
         const summary = t('path.progress', { done, total: states.length })
+        const startsStage = unit.stage !== units[unitIndex - 1]?.stage
         return (
-          <section
-            key={unit.slug}
-            className={`path-unit${done === states.length ? ' is-done' : ''}`}
-            aria-labelledby={`unit-${unit.slug}`}
-          >
-            <header className="path-unit__card">
-              <p className="path-unit__number">{t('path.unit', { n: unitIndex + 1 })}</p>
-              <h3 id={`unit-${unit.slug}`}>{unit.title}</h3>
-              <p>{unit.summary}</p>
-              <UnitRegister bits={states.map((state) => state.complete)} label={summary} />
-            </header>
-            <ol className="path-unit__lessons">
-              {states.map((state, index) => (
-                <li key={state.lesson.slug}>
-                  <div style={{ marginLeft: offsetAt(index) }}>
-                    <LessonNode
-                      state={state}
-                      isNext={state.lesson.slug === nextSlug}
-                      unit={unit}
-                      unitIndex={unitIndex}
-                    />
-                  </div>
-                  {index < states.length - 1 ? (
-                    <Trace from={offsetAt(index)} to={offsetAt(index + 1)} on={state.complete} />
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-          </section>
+          <Fragment key={unit.slug}>
+            {startsStage ? (
+              <h3 className="path-stage" id={stageId(unit)} tabIndex={-1}>
+                <span>{t('path.stage', { n: stages.indexOf(unit.stage) + 1 })}</span> {unit.stage}
+              </h3>
+            ) : null}
+            <section
+              className={`path-unit${done === states.length ? ' is-done' : ''}`}
+              aria-labelledby={`unit-${unit.slug}`}
+            >
+              <header className="path-unit__card">
+                <p className="path-unit__number">{t('path.unit', { n: unitIndex + 1 })}</p>
+                <h4 id={`unit-${unit.slug}`}>{unit.title}</h4>
+                <p>{unit.summary}</p>
+                <UnitRegister bits={states.map((state) => state.complete)} label={summary} />
+                <UnitLinks links={unit.links} />
+              </header>
+              <ol className="path-unit__lessons">
+                {states.map((state, index) => (
+                  <li key={state.lesson.slug}>
+                    <div style={{ marginLeft: offsetAt(index) }}>
+                      <LessonNode
+                        state={state}
+                        isNext={state.lesson.slug === nextSlug}
+                        unit={unit}
+                      />
+                    </div>
+                    {index < states.length - 1 ? (
+                      <Trace from={offsetAt(index)} to={offsetAt(index + 1)} on={state.complete} />
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </Fragment>
         )
       })}
     </div>

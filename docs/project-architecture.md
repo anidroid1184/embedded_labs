@@ -51,10 +51,30 @@ Alembic owns the tables: after changing a model, run
 | `features/lesson` | The lesson player. Each kind of step is one component in `steps/` |
 | `features/game` | XP, levels, missions, badges, mascot. No storage of its own |
 | `features/arcade` | The one-minute games. `questions.ts` makes the questions |
+| `features/lab` | The simulators on screen, used by the `/lab` page and by the lessons |
+| `features/board` | The 3D boards. `boards.ts` has their parts and pins in millimeters, `scene.ts` draws them |
 | `features/student` | Profile, and where the data is saved |
-| `shared` | Bit engine, languages, sound, API client |
+| `shared` | Bit engine, `asm`, `minic`, languages, sound, API client |
 
 Imports use `@/`, which is `src/`.
+
+## Simulators
+
+Both run in the browser, have no dependencies and know nothing about React.
+
+| Folder | Does |
+|---|---|
+| `shared/asm` | Assembles ARM Cortex-M code and runs it. Each `step` returns a new processor, so going back is keeping the old ones |
+| `shared/minic` | Parses C and runs it line by line, with the basic Arduino functions, pins and a virtual clock |
+
+An error carries a code, a line and a detail. The words are in the interface texts (`asm.error.*`,
+`c.error.*`). `checkGoal` and `checkProgram` compare what a program left behind with what the lesson
+asked for: registers, memory, LEDs, output, variables, pins or a blink.
+
+`features/lesson/content.test.ts` runs every exercise in `content/`: the solution must pass, the
+starting code must not, and a debugging step must have exactly one repair that works.
+
+To add a board, describe it in `boards.ts` and add its rules to `BOARD_RULES` in `shared/minic/machine.ts`.
 
 ## Student data
 

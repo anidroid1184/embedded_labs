@@ -1,0 +1,181 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000082",
+  "slug": "flags-and-branches",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 8,
+  "title": {
+    "es": "Banderas y saltos",
+    "en": "Flags and branches"
+  },
+  "summary": {
+    "es": "Cómo decide un procesador que no conoce el if.",
+    "en": "How a processor that knows no if makes decisions."
+  },
+  "steps": [
+    {
+      "id": "flags",
+      "kind": "concept",
+      "title": {
+        "es": "Cuatro bits que recuerdan",
+        "en": "Four bits that remember"
+      },
+      "narration": {
+        "es": "cmp r0, r1 resta los dos y tira el resultado, pero guarda cuatro pistas: las banderas. El salto siguiente las lee para decidir.",
+        "en": "cmp r0, r1 subtracts the two and throws the result away, but keeps four clues: the flags. The next branch reads them to decide."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Bandera",
+            "en": "Flag"
+          },
+          {
+            "es": "Vale 1 cuando",
+            "en": "Is 1 when"
+          }
+        ],
+        "rows": [
+          [
+            "N",
+            {
+              "es": "el resultado es negativo",
+              "en": "the result is negative"
+            }
+          ],
+          [
+            "Z",
+            {
+              "es": "el resultado es cero",
+              "en": "the result is zero"
+            }
+          ],
+          [
+            "C",
+            {
+              "es": "no hubo préstamo en la resta",
+              "en": "the subtraction needed no borrow"
+            }
+          ],
+          [
+            "V",
+            {
+              "es": "se desbordó con signo",
+              "en": "it overflowed as signed"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "if-asm",
+      "kind": "asm_run",
+      "title": {
+        "es": "Un if por dentro",
+        "en": "An if from the inside"
+      },
+      "narration": {
+        "es": "Así queda if (r0 > r1) r2 = r0; else r2 = r1; Cambia de camino según las banderas.",
+        "en": "This is what if (r0 > r1) r2 = r0; else r2 = r1; becomes. It takes one way or the other depending on the flags."
+      },
+      "asm": {
+        "source": "main:\n    mov  r0, #8\n    mov  r1, #20\n    cmp  r0, r1\n    ble  else_part     @ jump if r0 <= r1\n    mov  r2, r0\n    b    done\nelse_part:\n    mov  r2, r1\ndone:\n    nop"
+      }
+    },
+    {
+      "id": "conditions",
+      "kind": "match",
+      "title": {
+        "es": "Apellidos del salto",
+        "en": "Surnames of the branch"
+      },
+      "narration": {
+        "es": "Une cada salto con su condición, después de cmp a, b.",
+        "en": "Match each branch with its condition, after cmp a, b."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "beq",
+            "right": "a == b"
+          },
+          {
+            "left": "bne",
+            "right": "a != b"
+          },
+          {
+            "left": "bgt",
+            "right": "a > b"
+          },
+          {
+            "left": "blt",
+            "right": "a < b"
+          },
+          {
+            "left": "bge",
+            "right": "a >= b"
+          },
+          {
+            "left": "ble",
+            "right": "a <= b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clamp",
+      "kind": "asm",
+      "title": {
+        "es": "Ponle un techo",
+        "en": "Put a ceiling on it"
+      },
+      "narration": {
+        "es": "Si r0 es mayor que 100, debe quedar en 100. Falta el salto que se salta esa línea cuando no hace falta. Aquí r0 empieza en 180 y r1 en 60, y los dos pasan por lo mismo.",
+        "en": "If r0 is greater than 100 it must end at 100. The branch that skips that line when it is not needed is missing. Here r0 starts at 180 and r1 at 60, and both go through the same."
+      },
+      "asm": {
+        "source": "main:\n    mov  r0, #180\n    mov  r1, #60\n    cmp  r0, #100\n    ble  r0_ok\n    mov  r0, #100\nr0_ok:\n    cmp  r1, #100\n    @ branch missing\n    mov  r1, #100\nr1_ok:\n    nop",
+        "goal": {
+          "regs": {
+            "r0": 100,
+            "r1": 60
+          }
+        },
+        "hint": {
+          "es": "El mismo salto de arriba, hacia r1_ok.",
+          "en": "The same branch as above, to r1_ok."
+        },
+        "solution": "main:\n    mov  r0, #180\n    mov  r1, #60\n    cmp  r0, #100\n    ble  r0_ok\n    mov  r0, #100\nr0_ok:\n    cmp  r1, #100\n    ble  r1_ok\n    mov  r1, #100\nr1_ok:\n    nop"
+      }
+    },
+    {
+      "id": "zflag",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Después de cmp r0, r0, ¿qué bandera vale 1 seguro?",
+        "en": "After cmp r0, r0, which flag is 1 for sure?"
+      },
+      "quiz": {
+        "choices": [
+          "N",
+          "Z",
+          "V",
+          {
+            "es": "Ninguna",
+            "en": "None"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Un número menos sí mismo es cero.",
+          "en": "A number minus itself is zero."
+        }
+      }
+    }
+  ]
+}

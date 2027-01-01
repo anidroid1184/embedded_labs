@@ -112,7 +112,13 @@
             "quiz",
             "challenge",
             "match",
-            "order"
+            "order",
+            "asm_run",
+            "asm",
+            "code_run",
+            "code",
+            "debug",
+            "board"
           ]
         },
         "title": {
@@ -376,6 +382,188 @@
               "$ref": "#/$defs/localized"
             }
           }
+        },
+        "asm": {
+          "type": "object",
+          "required": [
+            "source"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "input": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "goal": {
+              "$ref": "#/$defs/asmGoal"
+            },
+            "hint": {
+              "$ref": "#/$defs/localized"
+            },
+            "solution": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "program": {
+          "type": "object",
+          "required": [
+            "source"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "board": {
+              "enum": [
+                "uno",
+                "esp32",
+                "pico"
+              ]
+            },
+            "inputs": {
+              "type": "array",
+              "description": "Changes on the input pins, in milliseconds.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "at",
+                  "pin",
+                  "value"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "at": {
+                    "type": "integer"
+                  },
+                  "pin": {
+                    "type": "integer"
+                  },
+                  "value": {
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "runMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60000
+            },
+            "goal": {
+              "$ref": "#/$defs/codeGoal"
+            },
+            "hint": {
+              "$ref": "#/$defs/localized"
+            },
+            "solution": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "debug": {
+          "type": "object",
+          "required": [
+            "source",
+            "goal",
+            "line",
+            "fixes",
+            "explanation"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "board": {
+              "enum": [
+                "uno",
+                "esp32",
+                "pico"
+              ]
+            },
+            "inputs": {
+              "type": "array",
+              "description": "Changes on the input pins, in milliseconds.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "at",
+                  "pin",
+                  "value"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "at": {
+                    "type": "integer"
+                  },
+                  "pin": {
+                    "type": "integer"
+                  },
+                  "value": {
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "runMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60000
+            },
+            "goal": {
+              "$ref": "#/$defs/codeGoal"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "The faulty line, from 1."
+            },
+            "fixes": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Lines to put in its place. Exactly one must reach the goal."
+            },
+            "explanation": {
+              "$ref": "#/$defs/localized"
+            }
+          }
+        },
+        "board": {
+          "type": "object",
+          "required": [
+            "board",
+            "part"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "board": {
+              "enum": [
+                "uno",
+                "esp32",
+                "pico"
+              ]
+            },
+            "part": {
+              "type": "string",
+              "description": "Id of the part, as in the web app."
+            }
+          }
         }
       },
       "allOf": [
@@ -462,8 +650,192 @@
               "order"
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "asm_run"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "asm"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "asm"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "asm"
+            ],
+            "properties": {
+              "asm": {
+                "required": [
+                  "source",
+                  "goal",
+                  "hint",
+                  "solution"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "code_run"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "program"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "code"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "required": [
+                  "source",
+                  "goal",
+                  "hint",
+                  "solution"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "debug"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "debug"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "board"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "board"
+            ]
+          }
         }
       ]
+    },
+    "asmGoal": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "regs": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "memory": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "32-bit words, by label or address."
+        },
+        "leds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        }
+      },
+      "minProperties": 1
+    },
+    "codeGoal": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "output": {
+          "type": "string",
+          "description": "Everything the program prints."
+        },
+        "vars": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Global variables at the end."
+        },
+        "pins": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Level of each pin at the end, 0 to 255."
+        },
+        "blink": {
+          "type": "object",
+          "required": [
+            "pin",
+            "on",
+            "off"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "pin": {
+              "type": "integer"
+            },
+            "on": {
+              "type": "integer"
+            },
+            "off": {
+              "type": "integer"
+            }
+          },
+          "description": "Milliseconds on and off."
+        }
+      },
+      "minProperties": 1,
+      "description": "What the program must do. Every part present is checked."
     }
   }
 }

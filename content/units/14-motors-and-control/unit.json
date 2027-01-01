@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "motors-and-control",
+  "stage": {
+    "es": "Hablar con el mundo",
+    "en": "Talking to the world"
+  },
+  "title": {
+    "es": "Motores y control",
+    "en": "Motors and control"
+  },
+  "summary": {
+    "es": "Hacer que las cosas se muevan, y que lleguen justo a donde quieres.",
+    "en": "Make things move, and stop exactly where you want."
+  },
+  "boss": {
+    "es": "Oscilador Loco",
+    "en": "Wild Oscillator"
+  },
+  "links": [
+    {
+      "title": "H-bridge DC motor control",
+      "url": "https://www.luisllamas.es/en/h-bridge-dc-motor-direction-control/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "El circuito y el código para los dos sentidos.",
+        "en": "The circuit and the code for both directions."
+      }
+    },
+    {
+      "title": "Robótica con Arduino (CATEDU)",
+      "url": "https://libros.catedu.es/books/programa-arduino-mediante-codigo/chapter/5-robotica/export/pdf",
+      "kind": "book",
+      "lang": "es",
+      "note": {
+        "es": "Motores y servos paso a paso, en PDF.",
+        "en": "Motors and servos step by step, as a PDF."
+      }
+    },
+    {
+      "title": "Stepper Motors (NYU)",
+      "url": "https://itp.nyu.edu/physcomp/lessons/stepper-motors/",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "Tipos, conexiones y drivers.",
+        "en": "Types, wiring and drivers."
+      }
+    },
+    {
+      "title": "PID Library",
+      "url": "https://www.pjrc.com/docs/pid",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Una biblioteca PID lista para usar.",
+        "en": "A PID library ready to use."
+      }
+    },
+    {
+      "title": "Control of Stepping Motors",
+      "url": "https://homepage.divms.uiowa.edu/~jones/step",
+      "kind": "book",
+      "lang": "en",
+      "note": {
+        "es": "El texto de referencia para ir al fondo.",
+        "en": "The reference text to go deep."
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "boards-and-production",
+  "stage": {
+    "es": "Del prototipo al producto",
+    "en": "From prototype to product"
+  },
+  "title": {
+    "es": "De la protoboard a la placa",
+    "en": "From breadboard to board"
+  },
+  "summary": {
+    "es": "Diseñar tu propia placa, que encienda a la primera y que se pueda fabricar.",
+    "en": "Design your own board, have it work the first time and make it manufacturable."
+  },
+  "boss": {
+    "es": "Soldadura Fría",
+    "en": "Cold Joint"
+  },
+  "links": [
+    {
+      "title": "Introducción a KiCad",
+      "url": "https://docs.kicad.org/6.0/es/getting_started_in_kicad/getting_started_in_kicad.html",
+      "kind": "doc",
+      "lang": "es",
+      "note": {
+        "es": "El tutorial oficial, en español.",
+        "en": "The official tutorial, in Spanish."
+      }
+    },
+    {
+      "title": "Getting Started in KiCad 9",
+      "url": "https://docs.kicad.org/9.0/en/getting_started_in_kicad/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "El mismo tutorial para la versión 9.",
+        "en": "The same tutorial for version 9."
+      }
+    },
+    {
+      "title": "Decoupling capacitor placement",
+      "url": "https://resources.altium.com/p/bypass-and-decoupling-capacitor-placement-guidelines",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Dónde van y por qué.",
+        "en": "Where they go and why."
+      }
+    },
+    {
+      "title": "Decoupling capacitors guide",
+      "url": "https://jlcpcb.com/blog/decoupling-capacitors-guide",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Visto desde un fabricante de placas.",
+        "en": "Seen from a board manufacturer."
+      }
+    }
+  ]
+}

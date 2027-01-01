@@ -11,10 +11,14 @@ class Unit(SQLModel, table=True):
 
     slug: str = Field(primary_key=True)
     position: int
+    # Consecutive units with the same stage are shown together
+    stage: dict[str, str] = Field(sa_type=JSON)
     title: dict[str, str] = Field(sa_type=JSON)
     summary: dict[str, str] = Field(sa_type=JSON)
     # The bug that guards the unit test
     boss: dict[str, str] = Field(sa_type=JSON)
+    # Where to keep reading
+    links: list[dict[str, Any]] = Field(sa_type=JSON)
 
     lessons: list["Lesson"] = Relationship(
         back_populates="unit", sa_relationship_kwargs={"order_by": "Lesson.position"}

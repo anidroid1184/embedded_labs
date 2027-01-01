@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000075",
+  "slug": "meet-the-board",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Conoce la placa",
+    "en": "Meet the board"
+  },
+  "summary": {
+    "es": "Qué es cada pieza y cómo se organiza un sketch.",
+    "en": "What each part is, and how a sketch is organized."
+  },
+  "steps": [
+    {
+      "id": "what-is",
+      "kind": "concept",
+      "title": {
+        "es": "Tres cosas con un nombre",
+        "en": "Three things, one name"
+      },
+      "narration": {
+        "es": "Arduino es una placa, un entorno para programarla y una biblioteca de funciones en C++. El micro del UNO no sabe qué es digitalWrite: esa función la pone la biblioteca y por debajo cambia registros, como ya sabes hacer tú.",
+        "en": "Arduino is a board, an environment to program it and a library of C++ functions. The micro in the UNO does not know what digitalWrite is: the library brings that function, and underneath it changes registers, as you already know how to do."
+      }
+    },
+    {
+      "id": "find-mcu",
+      "kind": "board",
+      "title": {
+        "es": "Encuentra el cerebro",
+        "en": "Find the brain"
+      },
+      "narration": {
+        "es": "Gira la placa y toca el microcontrolador, el chip que ejecuta tu programa.",
+        "en": "Turn the board and tap the microcontroller, the chip that runs your program."
+      },
+      "board": {
+        "board": "uno",
+        "part": "mcu"
+      }
+    },
+    {
+      "id": "find-usb-chip",
+      "kind": "board",
+      "title": {
+        "es": "Encuentra al traductor",
+        "en": "Find the translator"
+      },
+      "narration": {
+        "es": "El micro del UNO no habla USB. Toca el chip que traduce.",
+        "en": "The micro in the UNO does not speak USB. Tap the chip that translates."
+      },
+      "board": {
+        "board": "uno",
+        "part": "usb-chip"
+      }
+    },
+    {
+      "id": "sketch",
+      "kind": "code_run",
+      "title": {
+        "es": "setup y loop",
+        "en": "setup and loop"
+      },
+      "narration": {
+        "es": "setup se ejecuta una vez al encender. loop se repite para siempre. Avanza paso a paso y míralo.",
+        "en": "setup runs once at power on. loop repeats forever. Go step by step and see."
+      },
+      "program": {
+        "source": "int laps = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n  Serial.println(\"setup\");\n}\n\nvoid loop() {\n  laps++;\n  Serial.print(\"loop \");\n  Serial.println(laps);\n  delay(400);\n}",
+        "board": "uno"
+      }
+    },
+    {
+      "id": "hidden-main",
+      "kind": "concept",
+      "title": {
+        "es": "El main que no ves",
+        "en": "The main you do not see"
+      },
+      "narration": {
+        "es": "Todo programa en C empieza en main. El de Arduino está dentro de la biblioteca y es casi así.",
+        "en": "Every C program starts at main. Arduino's is inside the library, and it is almost like this."
+      },
+      "code": {
+        "language": "c",
+        "source": "int main(void) {\n    init();          // timers, ADC\n    setup();\n    for (;;) {\n        loop();\n    }\n}"
+      }
+    },
+    {
+      "id": "led-builtin",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Por qué conviene escribir LED_BUILTIN y no 13?",
+        "en": "Why is LED_BUILTIN better than 13?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Es más rápido",
+            "en": "It is faster"
+          },
+          {
+            "es": "Otra placa puede tenerlo en otro pin",
+            "en": "Another board may have it on another pin"
+          },
+          {
+            "es": "13 es un número negativo",
+            "en": "13 is a negative number"
+          },
+          {
+            "es": "Ahorra energía",
+            "en": "It saves power"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "En la Pico está en el 25. El nombre deja que el mismo código sirva en varias placas.",
+          "en": "On the Pico it is on 25. The name lets the same code work on several boards."
+        }
+      }
+    }
+  ]
+}

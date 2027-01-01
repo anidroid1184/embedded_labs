@@ -1,0 +1,153 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000101",
+  "slug": "esp32-peripherals",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Periféricos potentes",
+    "en": "Powerful peripherals"
+  },
+  "summary": {
+    "es": "ADC de 12 bits, PWM en cualquier pin y sensores táctiles.",
+    "en": "A 12-bit ADC, PWM on any pin and touch sensors."
+  },
+  "steps": [
+    {
+      "id": "adc12",
+      "kind": "concept",
+      "title": {
+        "es": "El ADC va de 0 a 4095",
+        "en": "The ADC goes from 0 to 4095"
+      },
+      "narration": {
+        "es": "Tiene 12 bits: cuatro veces más pasos que el UNO. Pero no es muy lineal en los extremos, y los pines del ADC2 dejan de funcionar mientras usas Wi-Fi. Para medir con la radio encendida, usa el ADC1: GPIO 32 a 39.",
+        "en": "It has 12 bits: four times more steps than the UNO. But it is not very linear near the ends, and the ADC2 pins stop working while you use Wi-Fi. To measure with the radio on, use ADC1: GPIO 32 to 39."
+      }
+    },
+    {
+      "id": "port-dimmer",
+      "kind": "code",
+      "title": {
+        "es": "Trae el regulador de luz",
+        "en": "Bring over the light dimmer"
+      },
+      "narration": {
+        "es": "Este programa viene de un UNO y divide entre 4. Con el ADC de 12 bits el LED se pasa de 255. Ajústalo: con 4095 debe quedar en 255.",
+        "en": "This program comes from a UNO and divides by 4. With the 12-bit ADC the LED goes past 255. Adjust it: at 4095 it must be 255, and it must print 255."
+      },
+      "program": {
+        "source": "void setup() {\n  Serial.begin(115200);\n  pinMode(18, OUTPUT);\n  int knob = analogRead(34);\n  int level = knob / 4;\n  analogWrite(18, level);\n  Serial.println(level);\n}\n\nvoid loop() {\n  delay(100);\n}",
+        "board": "esp32",
+        "inputs": [
+          {
+            "at": 0,
+            "pin": 34,
+            "value": 4095
+          }
+        ],
+        "runMs": 300,
+        "goal": {
+          "output": "255",
+          "pins": {
+            "18": 255
+          }
+        },
+        "hint": {
+          "es": "4095 / 16 = 255.",
+          "en": "4095 / 16 = 255."
+        },
+        "solution": "void setup() {\n  Serial.begin(115200);\n  pinMode(18, OUTPUT);\n  int knob = analogRead(34);\n  int level = knob / 16;\n  analogWrite(18, level);\n  Serial.println(level);\n}\n\nvoid loop() {\n  delay(100);\n}"
+      }
+    },
+    {
+      "id": "peripherals",
+      "kind": "match",
+      "title": {
+        "es": "¿Para qué sirve cada uno?",
+        "en": "What is each one for?"
+      },
+      "narration": {
+        "es": "Une cada periférico con un uso.",
+        "en": "Match each peripheral with a use."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "LEDC",
+            "right": {
+              "es": "PWM para LEDs y motores",
+              "en": "PWM for LEDs and motors"
+            }
+          },
+          {
+            "left": "RMT",
+            "right": {
+              "es": "Pulsos exactos: LEDs WS2812, infrarrojo",
+              "en": "Exact pulses: WS2812 LEDs, infrared"
+            }
+          },
+          {
+            "left": "I2S",
+            "right": {
+              "es": "Audio digital",
+              "en": "Digital audio"
+            }
+          },
+          {
+            "left": "PCNT",
+            "right": {
+              "es": "Contar pulsos de un encoder",
+              "en": "Count encoder pulses"
+            }
+          },
+          {
+            "left": "ULP",
+            "right": {
+              "es": "Vigilar sensores con el chip dormido",
+              "en": "Watch sensors while the chip sleeps"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "adc2",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "analogRead(25) funciona, hasta que conectas el Wi-Fi. ¿Por qué?",
+        "en": "analogRead(25) works, until you connect the Wi-Fi. Why?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "El pin 25 está roto",
+            "en": "Pin 25 is broken"
+          },
+          {
+            "es": "Está en el ADC2, que la radio ocupa",
+            "en": "It is on ADC2, which the radio takes over"
+          },
+          {
+            "es": "Falta un delay",
+            "en": "A delay is missing"
+          },
+          {
+            "es": "El Wi-Fi baja el reloj",
+            "en": "Wi-Fi lowers the clock"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Muévelo a un pin del ADC1, como el 32 o el 34.",
+          "en": "Move it to an ADC1 pin, such as 32 or 34."
+        }
+      }
+    }
+  ]
+}

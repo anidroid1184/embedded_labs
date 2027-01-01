@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "drivers-and-sensors",
+  "stage": {
+    "es": "Hablar con el mundo",
+    "en": "Talking to the world"
+  },
+  "title": {
+    "es": "Drivers y sensores",
+    "en": "Drivers and sensors"
+  },
+  "summary": {
+    "es": "Escribe tu propia librería para hablar con el hardware.",
+    "en": "Write your own library to talk to the hardware."
+  },
+  "boss": {
+    "es": "Bit Fantasma",
+    "en": "Phantom Bit"
+  },
+  "links": [
+    {
+      "title": "Wire (I2C)",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/communication/wire/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "La biblioteca con la que hablan casi todos los sensores.",
+        "en": "The library almost every sensor talks through."
+      }
+    },
+    {
+      "title": "SPI",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/communication/SPI/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Referencia oficial de la biblioteca SPI.",
+        "en": "Official reference of the SPI library."
+      }
+    },
+    {
+      "title": "Embedded Artistry: Beginners",
+      "url": "https://embeddedartistry.com/beginners/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Lecturas sobre diseño de drivers.",
+        "en": "Readings on driver design."
+      }
+    },
+    {
+      "title": "Wokwi",
+      "url": "https://docs.wokwi.com",
+      "kind": "tool",
+      "lang": "en",
+      "note": {
+        "es": "Prueba sensores sin comprarlos.",
+        "en": "Try sensors without buying them."
+      }
+    }
+  ]
+}

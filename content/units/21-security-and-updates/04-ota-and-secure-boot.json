@@ -1,0 +1,146 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000113",
+  "slug": "ota-and-secure-boot",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 8,
+  "title": {
+    "es": "OTA y arranque seguro",
+    "en": "OTA and secure boot"
+  },
+  "summary": {
+    "es": "Actualizar a distancia sin convertir el aparato en un ladrillo.",
+    "en": "Update from afar without turning the device into a brick."
+  },
+  "steps": [
+    {
+      "id": "two-slots",
+      "kind": "concept",
+      "title": {
+        "es": "Dos espacios y un interruptor",
+        "en": "Two slots and a switch"
+      },
+      "narration": {
+        "es": "El firmware nuevo se escribe en el espacio que no está en uso. Solo cuando está completo y comprobado se cambia el interruptor. Si se va la luz a mitad, el viejo sigue intacto.",
+        "en": "The new firmware is written to the slot not in use. Only when it is complete and checked does the switch change. If the power goes out halfway, the old one is still intact."
+      }
+    },
+    {
+      "id": "ota-order",
+      "kind": "order",
+      "title": {
+        "es": "Una actualización segura",
+        "en": "A safe update"
+      },
+      "narration": {
+        "es": "Ordena los pasos.",
+        "en": "Order the steps."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Descargar en el espacio libre",
+            "en": "Download into the free slot"
+          },
+          {
+            "es": "Comprobar la firma",
+            "en": "Check the signature"
+          },
+          {
+            "es": "Marcarlo como «a prueba»",
+            "en": "Mark it as “on trial”"
+          },
+          {
+            "es": "Reiniciar con el nuevo",
+            "en": "Restart with the new one"
+          },
+          {
+            "es": "Comprobar que todo funciona",
+            "en": "Check that everything works"
+          },
+          {
+            "es": "Marcarlo como válido",
+            "en": "Mark it as valid"
+          }
+        ],
+        "explanation": {
+          "es": "Si se reinicia antes del último paso, el cargador vuelve solo a la versión anterior.",
+          "en": "If it restarts before the last step, the bootloader goes back to the previous version by itself."
+        }
+      }
+    },
+    {
+      "id": "rollback",
+      "kind": "code",
+      "title": {
+        "es": "Vuelve si falla",
+        "en": "Go back if it fails"
+      },
+      "narration": {
+        "es": "choose_slot recibe el espacio nuevo, el viejo y los intentos fallidos. Tras 3 intentos vuelve al viejo. Debe imprimir 1 1 1 0.",
+        "en": "choose_slot gets the new slot, the old one and the failed tries. After 3 tries it goes back to the old one. It must print 1 1 1 0."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint choose_slot(int new_slot, int old_slot, int failed_boots) {\n  return new_slot;\n}\n\nint main(void) {\n  for (int failed = 0; failed < 4; failed++) {\n    printf(\"%d \", choose_slot(1, 0, failed));\n  }\n  return 0;\n}",
+        "goal": {
+          "output": "1 1 1 0"
+        },
+        "hint": {
+          "es": "Si failed_boots llega a 3, devuelve old_slot.",
+          "en": "If failed_boots reaches 3, return old_slot."
+        },
+        "solution": "#include <stdio.h>\n\nint choose_slot(int new_slot, int old_slot, int failed_boots) {\n  return failed_boots >= 3 ? old_slot : new_slot;\n}\n\nint main(void) {\n  for (int failed = 0; failed < 4; failed++) {\n    printf(\"%d \", choose_slot(1, 0, failed));\n  }\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "chain",
+      "kind": "concept",
+      "title": {
+        "es": "Una cadena de confianza",
+        "en": "A chain of trust"
+      },
+      "narration": {
+        "es": "Arranque seguro: el código grabado de fábrica en el chip, que nadie puede cambiar, comprueba la firma del cargador. El cargador comprueba la del programa. Si alguna falla, no arranca. Ojo: activarlo suele quemar fusibles y no tiene marcha atrás. Practica en una placa que puedas perder.",
+        "en": "Secure boot: the code written into the chip at the factory, which nobody can change, checks the signature of the bootloader. The bootloader checks that of the program. If any fails, it does not start. Careful: turning it on usually burns fuses and cannot be undone. Practice on a board you can afford to lose."
+      }
+    },
+    {
+      "id": "downgrade",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Un atacante instala una versión antigua, firmada por ti, que tiene un fallo conocido. ¿Cómo lo evitas?",
+        "en": "An attacker installs an old version, signed by you, that has a known flaw. How do you prevent it?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Rechazar versiones menores que la mínima guardada",
+            "en": "Refuse versions below a stored minimum"
+          },
+          {
+            "es": "Firmar dos veces",
+            "en": "Sign twice"
+          },
+          {
+            "es": "Cambiar el nombre del archivo",
+            "en": "Rename the file"
+          },
+          {
+            "es": "No se puede",
+            "en": "It cannot be done"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "Se llama protección contra retroceso (anti-rollback).",
+          "en": "It is called anti-rollback protection."
+        }
+      }
+    }
+  ]
+}

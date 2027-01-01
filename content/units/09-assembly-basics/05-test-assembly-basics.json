@@ -1,0 +1,143 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000084",
+  "slug": "test-assembly-basics",
+  "kind": "test",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "Sin C que te ayude.",
+    "en": "With no C to help you."
+  },
+  "steps": [
+    {
+      "id": "t-max",
+      "kind": "asm",
+      "title": {
+        "es": "El mayor de tres",
+        "en": "Largest of three"
+      },
+      "narration": {
+        "es": "Deja en r3 el mayor de r0, r1 y r2. Ya está comparado con r1: falta r2.",
+        "en": "Leave the largest of r0, r1 and r2 in r3. r1 is already compared: r2 is missing."
+      },
+      "asm": {
+        "source": "main:\n    mov  r0, #14\n    mov  r1, #9\n    mov  r2, #31\n    mov  r3, r0\n    cmp  r1, r3\n    ble  skip1\n    mov  r3, r1\nskip1:\n    nop",
+        "goal": {
+          "regs": {
+            "r3": 31
+          }
+        },
+        "hint": {
+          "es": "Repite las tres líneas con r2 y otra etiqueta.",
+          "en": "Repeat the three lines with r2 and another label."
+        },
+        "solution": "main:\n    mov  r0, #14\n    mov  r1, #9\n    mov  r2, #31\n    mov  r3, r0\n    cmp  r1, r3\n    ble  skip1\n    mov  r3, r1\nskip1:\n    cmp  r2, r3\n    ble  skip2\n    mov  r3, r2\nskip2:\n    nop"
+      }
+    },
+    {
+      "id": "t-bic",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "r0 = 0xFF. ¿Qué queda tras bic r0, r0, #0x0F?",
+        "en": "r0 = 0xFF. What is left after bic r0, r0, #0x0F?"
+      },
+      "quiz": {
+        "choices": [
+          "0x0F",
+          "0xF0",
+          "0xFF",
+          "0x00"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "bic apaga los bits de la máscara.",
+          "en": "bic clears the bits of the mask."
+        }
+      }
+    },
+    {
+      "id": "t-ones",
+      "kind": "asm",
+      "title": {
+        "es": "Cuenta los unos",
+        "en": "Count the ones"
+      },
+      "narration": {
+        "es": "Cuenta en r1 cuántos bits de r0 valen 1. 0xB5 tiene 5. Falta sumar el bit más bajo en cada vuelta.",
+        "en": "Count in r1 how many bits of r0 are 1. 0xB5 has 5. Adding the lowest bit on each lap is missing."
+      },
+      "asm": {
+        "source": "main:\n    mov  r0, #0xB5\n    mov  r1, #0\nnext:\n    @ r2 = lowest bit of r0\n    @ add it to r1\n    lsrs r0, r0, #1\n    bne  next",
+        "goal": {
+          "regs": {
+            "r0": 0,
+            "r1": 5
+          }
+        },
+        "hint": {
+          "es": "and r2, r0, #1 y luego un add.",
+          "en": "and r2, r0, #1 and then an add."
+        },
+        "solution": "main:\n    mov  r0, #0xB5\n    mov  r1, #0\nnext:\n    and  r2, r0, #1\n    add  r1, r1, r2\n    lsrs r0, r0, #1\n    bne  next"
+      }
+    },
+    {
+      "id": "t-if",
+      "kind": "order",
+      "title": {
+        "es": "if (r0 == 0) r1 = 1;",
+        "en": "if (r0 == 0) r1 = 1;"
+      },
+      "narration": {
+        "es": "Ordena las líneas.",
+        "en": "Order the lines."
+      },
+      "order": {
+        "lines": [
+          "cmp r0, #0",
+          "bne skip",
+          "mov r1, #1",
+          "skip:"
+        ],
+        "explanation": {
+          "es": "Se salta el cuerpo cuando la condición NO se cumple.",
+          "en": "You skip the body when the condition is NOT met."
+        }
+      }
+    },
+    {
+      "id": "t-pc",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué registro cambia siempre que se ejecuta un salto?",
+        "en": "Which register changes every time a branch is taken?"
+      },
+      "quiz": {
+        "choices": [
+          "r0",
+          "sp",
+          "pc",
+          "r12"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Saltar es cambiar pc, la dirección de la siguiente instrucción.",
+          "en": "To branch is to change pc, the address of the next instruction."
+        }
+      }
+    }
+  ]
+}

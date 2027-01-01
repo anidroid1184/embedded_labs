@@ -1,0 +1,171 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000094",
+  "slug": "test-motors-and-control",
+  "kind": "test",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "Muévelo y deténlo donde toca.",
+    "en": "Move it and stop it where it should."
+  },
+  "steps": [
+    {
+      "id": "t-dir",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "IN1 = 1 e IN2 = 0 es adelante. ¿Cómo vas hacia atrás?",
+        "en": "IN1 = 1 and IN2 = 0 is forward. How do you go backward?"
+      },
+      "quiz": {
+        "choices": [
+          "IN1 = 1, IN2 = 1",
+          "IN1 = 0, IN2 = 1",
+          "IN1 = 0, IN2 = 0",
+          {
+            "es": "Con un LED",
+            "en": "With an LED"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Se invierte la alimentación del motor.",
+          "en": "The supply of the motor is reversed."
+        }
+      }
+    },
+    {
+      "id": "t-limit",
+      "kind": "code",
+      "title": {
+        "es": "Limita la potencia",
+        "en": "Limit the power"
+      },
+      "narration": {
+        "es": "El PWM solo acepta de 0 a 255. Completa limit para que imprima 0, 90 y 255.",
+        "en": "PWM only takes 0 to 255. Complete limit so it prints 0, 90 and 255."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint limit(int power) {\n  return power;\n}\n\nint main(void) {\n  printf(\"%d\\n\", limit(-40));\n  printf(\"%d\\n\", limit(90));\n  printf(\"%d\\n\", limit(700));\n  return 0;\n}",
+        "goal": {
+          "output": "0\n90\n255"
+        },
+        "hint": {
+          "es": "Un if para cada extremo.",
+          "en": "One if for each end."
+        },
+        "solution": "#include <stdio.h>\n\nint limit(int power) {\n  if (power < 0) return 0;\n  if (power > 255) return 255;\n  return power;\n}\n\nint main(void) {\n  printf(\"%d\\n\", limit(-40));\n  printf(\"%d\\n\", limit(90));\n  printf(\"%d\\n\", limit(700));\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "t-step",
+      "kind": "debug",
+      "title": {
+        "es": "El motor que tiembla",
+        "en": "The motor that trembles"
+      },
+      "narration": {
+        "es": "Las bobinas deben activarse en orden 0, 1, 2, 3, 0, 1. El motor tiembla y no gira.",
+        "en": "The coils must turn on in order 0, 1, 2, 3, 0, 1. The motor trembles and does not turn."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n\nint main(void) {\n  int step = 0;\n  for (int i = 0; i < 6; i++) {\n    printf(\"%d \", step);\n    step = (step + 1) % 2;\n  }\n  return 0;\n}",
+        "goal": {
+          "output": "0 1 2 3 0 1"
+        },
+        "line": 7,
+        "fixes": [
+          "step = (step + 1) % 4;",
+          "step = (step + 2) % 4;",
+          "step = step + 1;"
+        ],
+        "explanation": {
+          "es": "Son cuatro bobinas, así que da la vuelta en 4.",
+          "en": "There are four coils, so it wraps at 4."
+        }
+      }
+    },
+    {
+      "id": "t-pid",
+      "kind": "match",
+      "title": {
+        "es": "¿Qué término falta?",
+        "en": "Which term is missing?"
+      },
+      "narration": {
+        "es": "Une el síntoma con el término que ayuda.",
+        "en": "Match the symptom with the term that helps."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Responde muy lento",
+              "en": "It responds very slowly"
+            },
+            "right": "P"
+          },
+          {
+            "left": {
+              "es": "Se queda cerca, pero nunca llega",
+              "en": "It stays close but never arrives"
+            },
+            "right": "I"
+          },
+          {
+            "left": {
+              "es": "Se pasa y rebota",
+              "en": "It overshoots and bounces"
+            },
+            "right": "D"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-servo",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Un pulso de 1,5 ms a un servo estándar lo lleva…",
+        "en": "A 1.5 ms pulse takes a standard servo…"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "a un extremo",
+            "en": "to one end"
+          },
+          {
+            "es": "al centro",
+            "en": "to the center"
+          },
+          {
+            "es": "a girar sin parar",
+            "en": "to spin nonstop"
+          },
+          {
+            "es": "a apagarse",
+            "en": "to turn off"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "1 ms y 2 ms son los extremos.",
+          "en": "1 ms and 2 ms are the ends."
+        }
+      }
+    }
+  ]
+}

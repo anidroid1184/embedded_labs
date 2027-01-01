@@ -38,6 +38,8 @@ const units: Unit[] = [
     slug: 'u',
     title: '',
     summary: '',
+    stage: 'Basics',
+    links: [],
     boss: '',
     lessons: [lesson('a', ['1', '2', '3'], ['2', '3']), lesson('b', ['1'], ['1'], 'test')],
   },

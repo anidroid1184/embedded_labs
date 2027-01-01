@@ -1,0 +1,142 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000087",
+  "slug": "gpio-in-assembly",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 8,
+  "title": {
+    "es": "LEDs en ensamblador",
+    "en": "LEDs in assembly"
+  },
+  "summary": {
+    "es": "Un periférico de verdad: dirección, salida y entrada.",
+    "en": "A real peripheral: direction, output and input."
+  },
+  "steps": [
+    {
+      "id": "port-map",
+      "kind": "concept",
+      "title": {
+        "es": "El puerto del simulador",
+        "en": "The port of the simulator"
+      },
+      "narration": {
+        "es": "Nuestro procesador tiene un puerto de 8 pines en 0x40010000. Los nombres cambian en cada chip, pero la idea es la misma en todos.",
+        "en": "Our processor has an 8-pin port at 0x40010000. The names change from chip to chip, but the idea is the same in all of them."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Registro",
+            "en": "Register"
+          },
+          {
+            "es": "Dirección",
+            "en": "Address"
+          },
+          {
+            "es": "Para qué",
+            "en": "What for"
+          }
+        ],
+        "rows": [
+          [
+            "DIR",
+            "+0",
+            {
+              "es": "1 = el pin es salida",
+              "en": "1 = the pin is an output"
+            }
+          ],
+          [
+            "OUT",
+            "+4",
+            {
+              "es": "lo que sacan los pines",
+              "en": "what the pins put out"
+            }
+          ],
+          [
+            "IN",
+            "+8",
+            {
+              "es": "lo que leen los pines",
+              "en": "what the pins read"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "two-leds",
+      "kind": "asm",
+      "title": {
+        "es": "Enciende dos",
+        "en": "Turn on two"
+      },
+      "narration": {
+        "es": "Enciende los LEDs 7 y 0, y ninguno más. Ya están todos como salida.",
+        "en": "Turn on LEDs 7 and 0, and no others. They are all outputs already."
+      },
+      "asm": {
+        "source": ".equ PORT, 0x40010000\nmain:\n    ldr  r0, =PORT\n    mov  r1, #0xFF\n    str  r1, [r0, #0]  @ DIR\n    mov  r1, #0        @ which LEDs?\n    str  r1, [r0, #4]  @ OUT",
+        "goal": {
+          "leds": 129
+        },
+        "hint": {
+          "es": "El bit 7 y el bit 0: 0x80 + 0x01.",
+          "en": "Bit 7 and bit 0: 0x80 + 0x01."
+        },
+        "solution": ".equ PORT, 0x40010000\nmain:\n    ldr  r0, =PORT\n    mov  r1, #0xFF\n    str  r1, [r0, #0]\n    mov  r1, #0x81\n    str  r1, [r0, #4]"
+      }
+    },
+    {
+      "id": "rmw",
+      "kind": "asm",
+      "title": {
+        "es": "Sin tocar a los vecinos",
+        "en": "Leave the neighbors alone"
+      },
+      "narration": {
+        "es": "El LED 0 ya está encendido. Enciende también el 4 sin apagarlo: lee OUT, modifica y escribe.",
+        "en": "LED 0 is already on. Turn on LED 4 as well without turning it off: read OUT, change it and write."
+      },
+      "asm": {
+        "source": ".equ PORT, 0x40010000\nmain:\n    ldr  r0, =PORT\n    mov  r1, #0xFF\n    str  r1, [r0, #0]\n    mov  r1, #1\n    str  r1, [r0, #4]  @ LED 0 on\n    @ now LED 4\n    mov  r1, #0x10\n    str  r1, [r0, #4]",
+        "goal": {
+          "leds": 17
+        },
+        "hint": {
+          "es": "ldr r1, [r0, #4], luego orr con 0x10, luego str.",
+          "en": "ldr r1, [r0, #4], then orr with 0x10, then str."
+        },
+        "solution": ".equ PORT, 0x40010000\nmain:\n    ldr  r0, =PORT\n    mov  r1, #0xFF\n    str  r1, [r0, #0]\n    mov  r1, #1\n    str  r1, [r0, #4]\n    ldr  r1, [r0, #4]\n    orr  r1, r1, #0x10\n    str  r1, [r0, #4]"
+      }
+    },
+    {
+      "id": "button",
+      "kind": "asm",
+      "title": {
+        "es": "Un botón y un LED",
+        "en": "One button and one LED"
+      },
+      "narration": {
+        "es": "IN 1 está pulsado. Si el bit 1 de IN vale 1, debe encenderse el LED 7. El programa mira el bit equivocado.",
+        "en": "IN 1 is pressed. If bit 1 of IN is 1, LED 7 must turn on. The program looks at the wrong bit."
+      },
+      "asm": {
+        "source": ".equ PORT, 0x40010000\nmain:\n    ldr  r0, =PORT\n    mov  r1, #0xF0     @ 7 to 4 outputs\n    str  r1, [r0, #0]\n    ldr  r1, [r0, #8]  @ IN\n    tst  r1, #1        @ is the button pressed?\n    beq  end\n    mov  r2, #0x80\n    str  r2, [r0, #4]\nend:\n    nop",
+        "input": 2,
+        "goal": {
+          "leds": 128
+        },
+        "hint": {
+          "es": "tst hace un AND y solo mira si da cero. El bit 1 es la máscara 2.",
+          "en": "tst does an AND and only looks at whether it is zero. Bit 1 is mask 2."
+        },
+        "solution": ".equ PORT, 0x40010000\nmain:\n    ldr  r0, =PORT\n    mov  r1, #0xF0\n    str  r1, [r0, #0]\n    ldr  r1, [r0, #8]\n    tst  r1, #2\n    beq  end\n    mov  r2, #0x80\n    str  r2, [r0, #4]\nend:\n    nop"
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000124",
+  "slug": "test-embedded-linux",
+  "kind": "test",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "El kernel te espera.",
+    "en": "The kernel awaits you."
+  },
+  "steps": [
+    {
+      "id": "t-boot",
+      "kind": "order",
+      "title": {
+        "es": "Arranca",
+        "en": "Start up"
+      },
+      "narration": {
+        "es": "Ordena.",
+        "en": "Put in order."
+      },
+      "order": {
+        "lines": [
+          "ROM",
+          "U-Boot",
+          "Kernel",
+          "init"
+        ],
+        "explanation": {
+          "es": "Cada uno carga al siguiente.",
+          "en": "Each one loads the next."
+        }
+      }
+    },
+    {
+      "id": "t-mmu",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué permite la MMU?",
+        "en": "What does the MMU allow?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Que cada proceso tenga su propia memoria",
+            "en": "Each process to have its own memory"
+          },
+          {
+            "es": "Encender LEDs",
+            "en": "Turning on LEDs"
+          },
+          {
+            "es": "Medir temperatura",
+            "en": "Measuring temperature"
+          },
+          {
+            "es": "Cargar la batería",
+            "en": "Charging the battery"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "Por eso un programa que falla no tumba a los demás.",
+          "en": "That is why a failing program does not bring down the rest."
+        }
+      }
+    },
+    {
+      "id": "t-open",
+      "kind": "debug",
+      "title": {
+        "es": "El archivo que no está",
+        "en": "The file that is not there"
+      },
+      "narration": {
+        "es": "open devuelve −1 si falla. El programa debería decir «no sensor» y sigue como si nada.",
+        "en": "open returns −1 when it fails. The program should say “no sensor”, and it goes on as if nothing happened."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n\nint fake_open(const char *path) {\n  return -1;   // the sensor is unplugged\n}\n\nint main(void) {\n  int fd = fake_open(\"/dev/i2c-1\");\n  if (fd == 0) {\n    printf(\"no sensor\\n\");\n    return 1;\n  }\n  printf(\"reading\\n\");\n  return 0;\n}",
+        "goal": {
+          "output": "no sensor"
+        },
+        "line": 9,
+        "fixes": [
+          "if (fd < 0) {",
+          "if (fd > 0) {",
+          "if (fd == 1) {"
+        ],
+        "explanation": {
+          "es": "En Linux, 0 es un descriptor válido. El error es negativo.",
+          "en": "On Linux, 0 is a valid descriptor. The error is negative."
+        }
+      }
+    },
+    {
+      "id": "t-words",
+      "kind": "match",
+      "title": {
+        "es": "Cada pieza con su tarea",
+        "en": "Each piece with its job"
+      },
+      "narration": {
+        "es": "Une.",
+        "en": "Match them."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "U-Boot",
+            "right": {
+              "es": "Carga el kernel",
+              "en": "Loads the kernel"
+            }
+          },
+          {
+            "left": "Device tree",
+            "right": {
+              "es": "Describe la placa",
+              "en": "Describes the board"
+            }
+          },
+          {
+            "left": "Driver",
+            "right": {
+              "es": "Habla con el hardware",
+              "en": "Talks to the hardware"
+            }
+          },
+          {
+            "left": "init",
+            "right": {
+              "es": "Lanza los demás programas",
+              "en": "Launches the other programs"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-choice",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Un sensor de puerta con pila para 5 años. ¿Linux?",
+        "en": "A door sensor with a battery for 5 years. Linux?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Sí, siempre",
+            "en": "Yes, always"
+          },
+          {
+            "es": "No: un microcontrolador",
+            "en": "No: a microcontroller"
+          },
+          {
+            "es": "Solo con pantalla",
+            "en": "Only with a screen"
+          },
+          {
+            "es": "Solo con Yocto",
+            "en": "Only with Yocto"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Linux no duerme con microamperios ni despierta en milisegundos.",
+          "en": "Linux does not sleep on microamps nor wake up in milliseconds."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000074",
+  "slug": "test-c-for-microcontrollers",
+  "kind": "test",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "Tipos, punteros y arreglos contra el reloj.",
+    "en": "Types, pointers and arrays against the clock."
+  },
+  "steps": [
+    {
+      "id": "t-type",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué imprime uint8_t x = 250; x += 10; printf(\"%d\", x);?",
+        "en": "What does uint8_t x = 250; x += 10; printf(\"%d\", x); print?"
+      },
+      "quiz": {
+        "choices": [
+          "260",
+          "4",
+          "5",
+          "255"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "260 − 256 = 4.",
+          "en": "260 − 256 = 4."
+        }
+      }
+    },
+    {
+      "id": "t-fill",
+      "kind": "code",
+      "title": {
+        "es": "Llena por puntero",
+        "en": "Fill through a pointer"
+      },
+      "narration": {
+        "es": "Pon en cada posición su índice multiplicado por 10. Debe imprimir 0 10 20 30.",
+        "en": "Put in each position its index times 10. It must print 0 10 20 30."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nvoid fill(int *data, int size) {\n}\n\nint main(void) {\n  int data[4] = {0, 0, 0, 0};\n  fill(data, 4);\n  for (int i = 0; i < 4; i++) printf(\"%d \", data[i]);\n  return 0;\n}",
+        "goal": {
+          "output": "0 10 20 30"
+        },
+        "hint": {
+          "es": "Un for de 0 a size, con data[i] = i * 10.",
+          "en": "A for from 0 to size, with data[i] = i * 10."
+        },
+        "solution": "#include <stdio.h>\n\nvoid fill(int *data, int size) {\n  for (int i = 0; i < size; i++) data[i] = i * 10;\n}\n\nint main(void) {\n  int data[4] = {0, 0, 0, 0};\n  fill(data, 4);\n  for (int i = 0; i < 4; i++) printf(\"%d \", data[i]);\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "t-copy",
+      "kind": "debug",
+      "title": {
+        "es": "El cambio que no llega",
+        "en": "The change that never arrives"
+      },
+      "narration": {
+        "es": "reset_counter debería dejar counter en 0, pero sigue en 7.",
+        "en": "reset_counter should leave counter at 0, but it stays at 7."
+      },
+      "debug": {
+        "source": "int counter = 7;\n\nvoid reset_counter(int *target) {\n  target = 0;\n}\n\nint main(void) {\n  reset_counter(&counter);\n  return 0;\n}",
+        "goal": {
+          "vars": {
+            "counter": 0
+          }
+        },
+        "line": 4,
+        "fixes": [
+          "*target = 0;",
+          "target = NULL;",
+          "*target = 7;"
+        ],
+        "explanation": {
+          "es": "Sin el asterisco cambias el puntero, no la variable a la que apunta.",
+          "en": "Without the asterisk you change the pointer, not the variable it points to."
+        }
+      }
+    },
+    {
+      "id": "t-build",
+      "kind": "order",
+      "title": {
+        "es": "Construye el firmware",
+        "en": "Build the firmware"
+      },
+      "narration": {
+        "es": "Ordena lo que hace make.",
+        "en": "Order what make does."
+      },
+      "order": {
+        "lines": [
+          "main.c",
+          "main.s",
+          "main.o",
+          "firmware.elf",
+          "firmware.bin"
+        ],
+        "explanation": {
+          "es": "C, ensamblador, objeto, todo enlazado y, al final, solo los bytes que van a la Flash.",
+          "en": "C, assembly, object, everything linked and, last, just the bytes that go to Flash."
+        }
+      }
+    },
+    {
+      "id": "t-string",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Cuántos bytes ocupa char text[] = \"HOLA\";?",
+        "en": "How many bytes does char text[] = \"HOLA\"; take?"
+      },
+      "quiz": {
+        "choices": [
+          "3",
+          "4",
+          "5",
+          "8"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "Cuatro letras y el 0 del final.",
+          "en": "Four letters and the 0 at the end."
+        }
+      }
+    }
+  ]
+}

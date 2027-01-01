@@ -1,0 +1,180 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000035",
+  "slug": "state-machines",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Máquinas de estados",
+    "en": "State machines"
+  },
+  "summary": {
+    "es": "Describir un aparato como estados y eventos, en vez de una montaña de ifs.",
+    "en": "Describe a device as states and events instead of a pile of ifs."
+  },
+  "steps": [
+    {
+      "id": "one-state",
+      "kind": "concept",
+      "title": {
+        "es": "Un estado a la vez",
+        "en": "One state at a time"
+      },
+      "narration": {
+        "es": "Una puerta automática está cerrada, abriendo, abierta o cerrando. Nunca dos cosas a la vez. Si escribes en qué estado está y qué evento la hace cambiar, ya tienes el diseño del programa.",
+        "en": "An automatic door is closed, opening, open or closing. Never two at once. Write down which state it is in and which event moves it on, and you have the design of the program."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Estado",
+            "en": "State"
+          },
+          {
+            "es": "Evento",
+            "en": "Event"
+          },
+          {
+            "es": "Pasa a",
+            "en": "Goes to"
+          }
+        ],
+        "rows": [
+          [
+            "CLOSED",
+            {
+              "es": "alguien llega",
+              "en": "someone arrives"
+            },
+            "OPENING"
+          ],
+          [
+            "OPENING",
+            {
+              "es": "tope superior",
+              "en": "top limit switch"
+            },
+            "OPEN"
+          ],
+          [
+            "OPEN",
+            {
+              "es": "pasan 5 s",
+              "en": "5 s go by"
+            },
+            "CLOSING"
+          ],
+          [
+            "CLOSING",
+            {
+              "es": "tope inferior",
+              "en": "bottom limit switch"
+            },
+            "CLOSED"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "enum-switch",
+      "kind": "concept",
+      "title": {
+        "es": "En C: enum y switch",
+        "en": "In C: enum and switch"
+      },
+      "narration": {
+        "es": "El enum pone nombre a los estados y el switch decide qué hacer en cada uno. La función se llama una y otra vez desde el bucle principal, y nunca se queda esperando.",
+        "en": "The enum names the states and the switch decides what to do in each. The function is called again and again from the main loop, and never sits waiting."
+      },
+      "code": {
+        "language": "c",
+        "source": "typedef enum { CLOSED, OPENING, OPEN, CLOSING } door_t;\nstatic door_t state = CLOSED;\n\nvoid door_step(void) {\n    switch (state) {\n    case CLOSED:\n        if (person_near()) { motor_up(); state = OPENING; }\n        break;\n    case OPENING:\n        if (top_reached()) { motor_stop(); state = OPEN; }\n        break;\n    /* ... */\n    }\n}"
+      }
+    },
+    {
+      "id": "door-order",
+      "kind": "order",
+      "title": {
+        "es": "Ordena el recorrido",
+        "en": "Put the trip in order"
+      },
+      "narration": {
+        "es": "La puerta está cerrada y llega alguien. Ordena los estados hasta que vuelva a cerrarse.",
+        "en": "The door is closed and someone arrives. Order the states until it is closed again."
+      },
+      "order": {
+        "lines": [
+          "CLOSED",
+          "OPENING",
+          "OPEN",
+          "CLOSING"
+        ],
+        "explanation": {
+          "es": "Después de CLOSING vuelve a CLOSED y espera a la siguiente persona.",
+          "en": "After CLOSING it goes back to CLOSED and waits for the next person."
+        }
+      }
+    },
+    {
+      "id": "why-fsm",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué ganas con la variable state frente a varios flags como is_open e is_moving?",
+        "en": "What does the state variable give you over several flags such as is_open and is_moving?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Ocupa menos Flash siempre",
+            "en": "It always uses less Flash"
+          },
+          {
+            "es": "No pueden existir combinaciones imposibles",
+            "en": "Impossible combinations cannot exist"
+          },
+          {
+            "es": "El motor gira más rápido",
+            "en": "The motor turns faster"
+          },
+          {
+            "es": "No hace falta el bucle principal",
+            "en": "You no longer need the main loop"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Con dos flags hay cuatro combinaciones y alguna no tiene sentido. Con un estado solo hay las que tú definiste.",
+          "en": "Two flags allow four combinations and some make no sense. With one state there are only the ones you defined."
+        }
+      }
+    },
+    {
+      "id": "light-machine",
+      "kind": "code",
+      "title": {
+        "es": "Un semáforo con estados",
+        "en": "A traffic light with states"
+      },
+      "narration": {
+        "es": "Completa next: RED pasa a GREEN, GREEN a YELLOW y YELLOW a RED. Debe imprimir 0 1 2 0 1.",
+        "en": "Complete next: RED goes to GREEN, GREEN to YELLOW and YELLOW to RED. It must print 0 1 2 0 1."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nenum { RED, GREEN, YELLOW };\n\nint next(int state) {\n  switch (state) {\n    case RED: return GREEN;\n    // two states missing\n  }\n  return RED;\n}\n\nint main(void) {\n  int state = RED;\n  for (int i = 0; i < 5; i++) {\n    printf(\"%d \", state);\n    state = next(state);\n  }\n  return 0;\n}",
+        "goal": {
+          "output": "0 1 2 0 1"
+        },
+        "hint": {
+          "es": "Un case para GREEN y otro para YELLOW.",
+          "en": "One case for GREEN and another for YELLOW."
+        },
+        "solution": "#include <stdio.h>\n\nenum { RED, GREEN, YELLOW };\n\nint next(int state) {\n  switch (state) {\n    case RED: return GREEN;\n    case GREEN: return YELLOW;\n    case YELLOW: return RED;\n  }\n  return RED;\n}\n\nint main(void) {\n  int state = RED;\n  for (int i = 0; i < 5; i++) {\n    printf(\"%d \", state);\n    state = next(state);\n  }\n  return 0;\n}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000096",
+  "slug": "fakes-and-hardware",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Hardware de mentira",
+    "en": "Fake hardware"
+  },
+  "summary": {
+    "es": "Probar código que habla con un sensor, sin el sensor.",
+    "en": "Test code that talks to a sensor, without the sensor."
+  },
+  "steps": [
+    {
+      "id": "seam",
+      "kind": "concept",
+      "title": {
+        "es": "Una costura para cortar",
+        "en": "A seam to cut along"
+      },
+      "narration": {
+        "es": "Si tu lógica llama a sensor_read() y no al registro, en las pruebas puedes cambiar esa función por una falsa que devuelve lo que tú quieras: 200 grados, un error o un dato viejo. Casos que en la mesa son difíciles de provocar.",
+        "en": "If your logic calls sensor_read() and not the register, in tests you can swap that function for a fake that returns whatever you want: 200 degrees, an error or an old reading. Cases that are hard to provoke on the bench."
+      }
+    },
+    {
+      "id": "fake",
+      "kind": "code",
+      "title": {
+        "es": "Provoca la emergencia",
+        "en": "Provoke the emergency"
+      },
+      "narration": {
+        "es": "El sensor falso devuelve una lista de lecturas. Completa check_oven para que la alarma se active por encima de 90. Debe imprimir 0 0 1.",
+        "en": "The fake sensor returns a list of readings. Complete check_oven so the alarm goes on above 90. It must print 0 0 1."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint fake[3] = {25, 90, 130};\nint next_reading = 0;\nint sensor_read(void) { return fake[next_reading++]; }\n\nint alarm = 0;\n\nvoid check_oven(void) {\n  int temperature = sensor_read();\n}\n\nint main(void) {\n  for (int i = 0; i < 3; i++) {\n    check_oven();\n    printf(\"%d \", alarm);\n  }\n  return 0;\n}",
+        "goal": {
+          "output": "0 0 1"
+        },
+        "hint": {
+          "es": "alarm = temperature > 90;",
+          "en": "alarm = temperature > 90;"
+        },
+        "solution": "#include <stdio.h>\n\nint fake[3] = {25, 90, 130};\nint next_reading = 0;\nint sensor_read(void) { return fake[next_reading++]; }\n\nint alarm = 0;\n\nvoid check_oven(void) {\n  int temperature = sensor_read();\n  alarm = temperature > 90;\n}\n\nint main(void) {\n  for (int i = 0; i < 3; i++) {\n    check_oven();\n    printf(\"%d \", alarm);\n  }\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "levels-of-test",
+      "kind": "match",
+      "title": {
+        "es": "Cada prueba en su sitio",
+        "en": "Each test in its place"
+      },
+      "narration": {
+        "es": "Une cada tipo de prueba con lo que usa.",
+        "en": "Match each kind of test with what it uses."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Unitaria",
+              "en": "Unit"
+            },
+            "right": {
+              "es": "Una función, en el computador",
+              "en": "One function, on the computer"
+            }
+          },
+          {
+            "left": {
+              "es": "De integración",
+              "en": "Integration"
+            },
+            "right": {
+              "es": "Varios módulos juntos",
+              "en": "Several modules together"
+            }
+          },
+          {
+            "left": {
+              "es": "Hardware en el lazo (HIL)",
+              "en": "Hardware in the loop (HIL)"
+            },
+            "right": {
+              "es": "La placa real, con señales simuladas",
+              "en": "The real board, with simulated signals"
+            }
+          },
+          {
+            "left": {
+              "es": "De campo",
+              "en": "Field"
+            },
+            "right": {
+              "es": "El producto donde se va a usar",
+              "en": "The product where it will be used"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "fake-limit",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué NO demuestra una prueba con un sensor falso?",
+        "en": "What does a test with a fake sensor NOT prove?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Que la lógica decide bien",
+            "en": "That the logic decides well"
+          },
+          {
+            "es": "Que el sensor real responde como supones",
+            "en": "That the real sensor answers as you assume"
+          },
+          {
+            "es": "Que el caso raro está cubierto",
+            "en": "That the odd case is covered"
+          },
+          {
+            "es": "Que nadie rompió la función",
+            "en": "That nobody broke the function"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "El falso contesta lo que tú creías. Hace falta también una prueba con el de verdad.",
+          "en": "The fake answers what you believed. You also need a test with the real one."
+        }
+      }
+    }
+  ]
+}

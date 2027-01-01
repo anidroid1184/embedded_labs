@@ -1,6 +1,10 @@
 {
   "$schema": "../../schema/unit.schema.json",
   "slug": "bits-and-numbers",
+  "stage": {
+    "es": "Bases digitales",
+    "en": "Digital basics"
+  },
   "title": {
     "es": "Bits y números",
     "en": "Bits and numbers"
@@ -12,5 +16,37 @@
   "boss": {
     "es": "Desbordamiento",
     "en": "Overflow"
-  }
+  },
+  "links": [
+    {
+      "title": "Bitwise Practice (Stanford CS107)",
+      "url": "https://web.stanford.edu/class/cs107/resources/bits-practice",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "Ejercicios cortos de binario y hexadecimal para hacer a mano.",
+        "en": "Short binary and hex exercises to do by hand."
+      }
+    },
+    {
+      "title": "Analog vs. Digital",
+      "url": "https://learn.sparkfun.com/tutorials/analog-vs-digital/all",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Qué separa una señal digital de una analógica, con dibujos.",
+        "en": "What sets a digital signal apart from an analog one, with drawings."
+      }
+    },
+    {
+      "title": "Embedded Engineering Roadmap",
+      "url": "https://github.com/m3y54m/embedded-engineering-roadmap",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "El mapa completo de la profesión, para ver a dónde llega esta ruta.",
+        "en": "The full map of the profession, to see where this path leads."
+      }
+    }
+  ]
 }

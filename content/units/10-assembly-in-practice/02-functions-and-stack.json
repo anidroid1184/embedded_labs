@@ -1,0 +1,180 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000086",
+  "slug": "functions-and-stack",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 9,
+  "title": {
+    "es": "Funciones y pila",
+    "en": "Functions and the stack"
+  },
+  "summary": {
+    "es": "Cómo se llama, cómo se vuelve y quién guarda qué.",
+    "en": "How to call, how to return, and who saves what."
+  },
+  "steps": [
+    {
+      "id": "bl",
+      "kind": "concept",
+      "title": {
+        "es": "Ir y volver",
+        "en": "There and back"
+      },
+      "narration": {
+        "es": "bl salta a la función y anota en lr la dirección de la siguiente línea. bx lr vuelve ahí. Es todo lo que hay detrás de una llamada en C.",
+        "en": "bl jumps to the function and writes the address of the next line in lr. bx lr goes back there. That is all there is behind a C call."
+      }
+    },
+    {
+      "id": "convention",
+      "kind": "concept",
+      "title": {
+        "es": "El acuerdo entre todos",
+        "en": "The agreement among all"
+      },
+      "narration": {
+        "es": "Para que funciones de distintas personas se entiendan, ARM fijó reglas: el estándar AAPCS.",
+        "en": "So that functions from different people get along, ARM set some rules: the AAPCS standard."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Registros",
+            "en": "Registers"
+          },
+          {
+            "es": "Regla",
+            "en": "Rule"
+          }
+        ],
+        "rows": [
+          [
+            "r0–r3",
+            {
+              "es": "parámetros; r0 devuelve el resultado",
+              "en": "parameters; r0 returns the result"
+            }
+          ],
+          [
+            "r4–r11",
+            {
+              "es": "si los usas, déjalos como estaban",
+              "en": "if you use them, leave them as they were"
+            }
+          ],
+          [
+            "lr",
+            {
+              "es": "guárdalo si vas a llamar a otra función",
+              "en": "save it if you are going to call another function"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "double-fn",
+      "kind": "asm",
+      "title": {
+        "es": "Tu primera función",
+        "en": "Your first function"
+      },
+      "narration": {
+        "es": "Escribe double_it: recibe un número en r0 y devuelve el doble en r0. main la llama dos veces, así que 11 debe terminar en 44.",
+        "en": "Write double_it: it gets a number in r0 and returns twice that in r0. main calls it twice, so 11 must end at 44."
+      },
+      "asm": {
+        "source": "main:\n    mov  r0, #11\n    bl   double_it\n    bl   double_it\n    b    end\n\ndouble_it:\n    @ your code\n    bx   lr\nend:\n    nop",
+        "goal": {
+          "regs": {
+            "r0": 44
+          }
+        },
+        "hint": {
+          "es": "Suma r0 consigo mismo, o desplázalo un lugar.",
+          "en": "Add r0 to itself, or shift it one place."
+        },
+        "solution": "main:\n    mov  r0, #11\n    bl   double_it\n    bl   double_it\n    b    end\n\ndouble_it:\n    add  r0, r0, r0\n    bx   lr\nend:\n    nop"
+      }
+    },
+    {
+      "id": "stack-watch",
+      "kind": "asm_run",
+      "title": {
+        "es": "Mira la pila crecer",
+        "en": "Watch the stack grow"
+      },
+      "narration": {
+        "es": "La pila crece hacia abajo: push resta a sp y guarda. pop hace lo contrario. Ve paso a paso y mira sp y la memoria.",
+        "en": "The stack grows down: push subtracts from sp and stores. pop does the opposite. Go step by step and watch sp and the memory."
+      },
+      "asm": {
+        "source": "main:\n    mov  r4, #1\n    mov  r5, #2\n    push {r4, r5}\n    mov  r4, #77       @ we can use them now\n    mov  r5, #88\n    pop  {r4, r5}      @ and they come back"
+      }
+    },
+    {
+      "id": "lost-lr",
+      "kind": "asm",
+      "title": {
+        "es": "No sabe volver",
+        "en": "It cannot find its way back"
+      },
+      "narration": {
+        "es": "outer llama a inner, y al hacerlo bl borra el lr con el que debía volver a main. Guárdalo en la pila. r0 debe terminar en 9.",
+        "en": "outer calls inner, and doing so bl erases the lr it needed to return to main. Save it on the stack. r0 must end at 9."
+      },
+      "asm": {
+        "source": "main:\n    mov  r0, #3\n    bl   outer\n    add  r0, r0, #1\n    b    end\n\nouter:\n    bl   inner\n    add  r0, r0, #1\n    bx   lr\n\ninner:\n    add  r0, r0, #4\n    bx   lr\nend:\n    nop",
+        "goal": {
+          "regs": {
+            "r0": 9,
+            "sp": 536871936
+          }
+        },
+        "hint": {
+          "es": "push {lr} al entrar y pop {lr} antes de volver.",
+          "en": "push {lr} on entry and pop {lr} before returning."
+        },
+        "solution": "main:\n    mov  r0, #3\n    bl   outer\n    add  r0, r0, #1\n    b    end\n\nouter:\n    push {lr}\n    bl   inner\n    add  r0, r0, #1\n    pop  {lr}\n    bx   lr\n\ninner:\n    add  r0, r0, #4\n    bx   lr\nend:\n    nop"
+      }
+    },
+    {
+      "id": "recursion",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Una función se llama a sí misma sin parar. ¿Qué pasa en un micro?",
+        "en": "A function calls itself without stopping. What happens on a micro?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "El compilador la detiene",
+            "en": "The compiler stops it"
+          },
+          {
+            "es": "La pila baja hasta pisar tus variables",
+            "en": "The stack moves down until it overwrites your variables"
+          },
+          {
+            "es": "Nada: vuelve a main",
+            "en": "Nothing: it returns to main"
+          },
+          {
+            "es": "Se borra la Flash",
+            "en": "The Flash is erased"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Cada llamada guarda datos en la pila. Sin un sistema operativo que vigile, el choque es silencioso.",
+          "en": "Each call saves data on the stack. With no operating system watching, the crash is silent."
+        }
+      }
+    }
+  ]
+}

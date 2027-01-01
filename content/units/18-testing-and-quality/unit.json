@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "testing-and-quality",
+  "stage": {
+    "es": "Firmware profesional",
+    "en": "Professional firmware"
+  },
+  "title": {
+    "es": "Pruebas y calidad",
+    "en": "Testing and quality"
+  },
+  "summary": {
+    "es": "Encontrar los errores en tu escritorio, no en casa del cliente.",
+    "en": "Find the bugs on your desk, not at the customer's home."
+  },
+  "boss": {
+    "es": "Heisenbug",
+    "en": "Heisenbug"
+  },
+  "links": [
+    {
+      "title": "Embedded C/C++ Unit Testing Basics",
+      "url": "https://interrupt.memfault.com/blog/unit-testing-basics",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Tu primera prueba en un proyecto real.",
+        "en": "Your first test in a real project."
+      }
+    },
+    {
+      "title": "Unity",
+      "url": "https://www.throwtheswitch.org/unity",
+      "kind": "tool",
+      "lang": "en",
+      "note": {
+        "es": "El marco de pruebas más usado en C embebido.",
+        "en": "The most used test framework in embedded C."
+      }
+    },
+    {
+      "title": "Unit-testing embedded C with Ceedling",
+      "url": "https://dmitryfrank.com/articles/unit_testing_embedded_c_applications",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Un ejemplo completo, con hardware de mentira.",
+        "en": "A full example, with fake hardware."
+      }
+    },
+    {
+      "title": "What is MISRA C?",
+      "url": "https://www.mathworks.com/discovery/misra-c.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Qué es la norma y a quién le sirve.",
+        "en": "What the standard is and who it serves."
+      }
+    },
+    {
+      "title": "Test-Driven Development for Embedded C",
+      "url": "https://mitpressbookstore.mit.edu/book/9781934356623",
+      "kind": "book",
+      "lang": "en",
+      "note": {
+        "es": "El libro de James Grenning (de pago).",
+        "en": "The book by James Grenning (paid)."
+      }
+    }
+  ]
+}

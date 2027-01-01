@@ -4,7 +4,7 @@
   "slug": "operator-traps",
   "kind": "lesson",
   "status": "published",
-  "minutes": 6,
+  "minutes": 8,
   "title": {
     "es": "Trampas con los operadores",
     "en": "Operator traps"
@@ -160,6 +160,34 @@
         "explanation": {
           "es": "El bit 2 está encendido, y & devuelve su peso, 4. No devuelve 1.",
           "en": "Bit 2 is on, and & returns its weight, 4. It does not return 1."
+        }
+      }
+    },
+    {
+      "id": "precedence-bug",
+      "kind": "debug",
+      "title": {
+        "es": "Encuentra la falla",
+        "en": "Find the bug"
+      },
+      "narration": {
+        "es": "flags vale 6, así que el bit 2 está encendido. Debería imprimir «on».",
+        "en": "flags is 6, so bit 2 is on. It should print “on”."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t flags = 6;\n\nint main(void) {\n  if (flags & 4 == 4) {\n    printf(\"on\\n\");\n  } else {\n    printf(\"off\\n\");\n  }\n  return 0;\n}",
+        "goal": {
+          "output": "on"
+        },
+        "line": 7,
+        "fixes": [
+          "if ((flags & 4) == 4) {",
+          "if (flags && 4 == 5) {",
+          "if (flags & (4 == 4)) {"
+        ],
+        "explanation": {
+          "es": "== va antes que &. El compilador leía flags & (4 == 4), o sea, flags & 1.",
+          "en": "== goes before &. The compiler read flags & (4 == 4), that is, flags & 1."
         }
       }
     }

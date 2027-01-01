@@ -1,0 +1,123 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000102",
+  "slug": "two-cores",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Dos núcleos y FreeRTOS",
+    "en": "Two cores and FreeRTOS"
+  },
+  "summary": {
+    "es": "El ESP32 ya trae un sistema de tiempo real.",
+    "en": "The ESP32 already comes with a real-time system."
+  },
+  "steps": [
+    {
+      "id": "always-rtos",
+      "kind": "concept",
+      "title": {
+        "es": "loop es una tarea más",
+        "en": "loop is just another task"
+      },
+      "narration": {
+        "es": "En el ESP32, setup y loop corren dentro de una tarea de FreeRTOS en el núcleo 1. El Wi-Fi vive en el núcleo 0. Puedes crear tus propias tareas y elegir dónde van.",
+        "en": "On the ESP32, setup and loop run inside a FreeRTOS task on core 1. The Wi-Fi lives on core 0. You can create your own tasks and choose where they go."
+      },
+      "code": {
+        "language": "c",
+        "source": "void blink(void *arg) {\n  for (;;) {\n    digitalWrite(2, !digitalRead(2));\n    vTaskDelay(pdMS_TO_TICKS(500));   // lets others run\n  }\n}\n\nvoid setup() {\n  pinMode(2, OUTPUT);\n  xTaskCreatePinnedToCore(blink, \"blink\", 2048, NULL, 1, NULL, 1);\n}"
+      }
+    },
+    {
+      "id": "task-wdt",
+      "kind": "concept",
+      "title": {
+        "es": "El perro guardián se enoja",
+        "en": "The watchdog gets angry"
+      },
+      "narration": {
+        "es": "Si tu código ocupa el núcleo 0 sin soltarlo, el Wi-Fi se queda sin turno y el chip se reinicia con «Task watchdog got triggered». La cura es ceder: vTaskDelay, una cola o un semáforo. Nunca un while vacío.",
+        "en": "If your code holds core 0 without letting go, the Wi-Fi gets no turn and the chip restarts with “Task watchdog got triggered”. The cure is to yield: vTaskDelay, a queue or a semaphore. Never an empty while."
+      }
+    },
+    {
+      "id": "sensor-task",
+      "kind": "order",
+      "title": {
+        "es": "Una tarea de sensor",
+        "en": "A sensor task"
+      },
+      "narration": {
+        "es": "Ordena la vida de una tarea que mide y envía.",
+        "en": "Order the life of a task that measures and sends."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Crear la cola",
+            "en": "Create the queue"
+          },
+          {
+            "es": "Crear la tarea",
+            "en": "Create the task"
+          },
+          {
+            "es": "Leer el sensor",
+            "en": "Read the sensor"
+          },
+          {
+            "es": "Poner el dato en la cola",
+            "en": "Put the reading in the queue"
+          },
+          {
+            "es": "vTaskDelay hasta la próxima",
+            "en": "vTaskDelay until the next one"
+          }
+        ],
+        "explanation": {
+          "es": "La cola va primero: si la tarea arranca antes, escribe en una cola que no existe.",
+          "en": "The queue goes first: if the task starts earlier, it writes to a queue that does not exist."
+        }
+      }
+    },
+    {
+      "id": "stack-size",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Una tarea nueva reinicia el chip con «stack canary watchpoint». ¿Qué pasó?",
+        "en": "A new task restarts the chip with “stack canary watchpoint”. What happened?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Se desbordó la pila de la tarea",
+            "en": "The stack of the task overflowed"
+          },
+          {
+            "es": "Falta Wi-Fi",
+            "en": "Wi-Fi is missing"
+          },
+          {
+            "es": "Hay dos LEDs iguales",
+            "en": "Two LEDs are the same"
+          },
+          {
+            "es": "Se acabó la Flash",
+            "en": "Flash ran out"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "Cada tarea tiene su propia pila. Dale más, o saca de ella los arreglos grandes.",
+          "en": "Each task has its own stack. Give it more, or move large arrays out of it."
+        }
+      }
+    }
+  ]
+}

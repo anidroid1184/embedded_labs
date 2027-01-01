@@ -1,0 +1,157 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000065",
+  "slug": "voltage-current-resistance",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Voltaje, corriente y resistencia",
+    "en": "Voltage, current and resistance"
+  },
+  "summary": {
+    "es": "Las tres magnitudes de cualquier circuito y la ley que las une.",
+    "en": "The three quantities of any circuit and the law that ties them."
+  },
+  "steps": [
+    {
+      "id": "water",
+      "kind": "concept",
+      "title": {
+        "es": "Una tubería con agua",
+        "en": "A pipe with water"
+      },
+      "narration": {
+        "es": "El voltaje es la presión que empuja, la corriente es cuánta agua pasa y la resistencia es lo estrecho del tubo. Más presión, más flujo. Tubo más estrecho, menos flujo.",
+        "en": "Voltage is the pressure that pushes, current is how much water flows and resistance is how narrow the pipe is. More pressure, more flow. Narrower pipe, less flow."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Magnitud",
+            "en": "Quantity"
+          },
+          {
+            "es": "Símbolo",
+            "en": "Symbol"
+          },
+          {
+            "es": "Unidad",
+            "en": "Unit"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "es": "Voltaje",
+              "en": "Voltage"
+            },
+            "V",
+            {
+              "es": "voltio (V)",
+              "en": "volt (V)"
+            }
+          ],
+          [
+            {
+              "es": "Corriente",
+              "en": "Current"
+            },
+            "I",
+            {
+              "es": "amperio (A)",
+              "en": "ampere (A)"
+            }
+          ],
+          [
+            {
+              "es": "Resistencia",
+              "en": "Resistance"
+            },
+            "R",
+            {
+              "es": "ohmio (Ω)",
+              "en": "ohm (Ω)"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ohm",
+      "kind": "concept",
+      "title": {
+        "es": "La ley de Ohm",
+        "en": "Ohm's law"
+      },
+      "narration": {
+        "es": "V = I × R. Con dos valores sacas el tercero. Una resistencia de 1 000 Ω entre 5 V y tierra deja pasar 5 / 1000 = 0,005 A, es decir, 5 mA.",
+        "en": "V = I × R. Two values give you the third. A 1,000 Ω resistor between 5 V and ground lets through 5 / 1000 = 0.005 A, that is, 5 mA."
+      },
+      "tip": {
+        "es": "Con voltios y kilohmios, el resultado sale directamente en miliamperios.",
+        "en": "With volts and kilohms, the result comes out directly in milliamps."
+      }
+    },
+    {
+      "id": "ohm-code",
+      "kind": "code",
+      "title": {
+        "es": "Que lo calcule el micro",
+        "en": "Let the micro work it out"
+      },
+      "narration": {
+        "es": "Completa la función para que devuelva la corriente en miliamperios, a partir de milivoltios y ohmios. Debe imprimir 5 y 15.",
+        "en": "Complete the function so it returns the current in milliamps, from millivolts and ohms. It must print 5 and 15."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint current_ma(int millivolts, int ohms) {\n  return 0;   // your turn\n}\n\nint main(void) {\n  printf(\"%d\\n\", current_ma(5000, 1000));\n  printf(\"%d\\n\", current_ma(3300, 220));\n  return 0;\n}",
+        "goal": {
+          "output": "5\n15"
+        },
+        "hint": {
+          "es": "I = V / R. Milivoltios entre ohmios da miliamperios.",
+          "en": "I = V / R. Millivolts divided by ohms gives milliamps."
+        },
+        "solution": "#include <stdio.h>\n\nint current_ma(int millivolts, int ohms) {\n  return millivolts / ohms;\n}\n\nint main(void) {\n  printf(\"%d\\n\", current_ma(5000, 1000));\n  printf(\"%d\\n\", current_ma(3300, 220));\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "closed-loop",
+      "kind": "concept",
+      "title": {
+        "es": "Siempre en círculo",
+        "en": "Always a loop"
+      },
+      "narration": {
+        "es": "La corriente sale de la fuente, recorre el circuito y vuelve a tierra (GND). Si el camino se corta, no pasa nada. Y si conectas dos aparatos, sus tierras deben estar unidas: sin eso no se entienden.",
+        "en": "Current leaves the supply, goes around the circuit and returns to ground (GND). If the path is cut, nothing flows. And when you connect two devices, their grounds must be joined: without that they cannot understand each other."
+      }
+    },
+    {
+      "id": "ohm-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Una resistencia de 330 Ω tiene 3,3 V entre sus patas. ¿Cuánta corriente pasa?",
+        "en": "A 330 Ω resistor has 3.3 V across it. How much current flows?"
+      },
+      "quiz": {
+        "choices": [
+          "1 mA",
+          "10 mA",
+          "100 mA",
+          "1 A"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "3,3 / 330 = 0,01 A = 10 mA.",
+          "en": "3.3 / 330 = 0.01 A = 10 mA."
+        }
+      }
+    }
+  ]
+}

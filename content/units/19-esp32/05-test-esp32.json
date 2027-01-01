@@ -1,0 +1,179 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000104",
+  "slug": "test-esp32",
+  "kind": "test",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "Dos núcleos contra un jefe.",
+    "en": "Two cores against one boss."
+  },
+  "steps": [
+    {
+      "id": "t-module",
+      "kind": "board",
+      "title": {
+        "es": "¿Dónde está el chip?",
+        "en": "Where is the chip?"
+      },
+      "narration": {
+        "es": "Toca el módulo que guarda el ESP32 bajo su tapa metálica.",
+        "en": "Tap the module that keeps the ESP32 under its metal lid."
+      },
+      "board": {
+        "board": "esp32",
+        "part": "mcu"
+      }
+    },
+    {
+      "id": "t-wifi-adc",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué pin usas para medir una batería con el Wi-Fi activo?",
+        "en": "Which pin do you use to measure a battery with Wi-Fi on?"
+      },
+      "quiz": {
+        "choices": [
+          "GPIO 25",
+          "GPIO 34",
+          "GPIO 7",
+          "GPIO 1"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "El 34 está en el ADC1. El 25 es ADC2, el 7 es de la Flash y el 1 es la UART.",
+          "en": "34 is on ADC1. 25 is ADC2, 7 belongs to the Flash and 1 is the UART."
+        }
+      }
+    },
+    {
+      "id": "t-night",
+      "kind": "code",
+      "title": {
+        "es": "Luz de noche",
+        "en": "Night light"
+      },
+      "narration": {
+        "es": "Si la luz medida en el pin 34 baja de 1000, el LED del pin 23 debe encenderse. Ahora queda en 400.",
+        "en": "If the light measured on pin 34 drops below 1000, the LED on pin 23 must turn on. It is at 400 now."
+      },
+      "program": {
+        "source": "void setup() {\n  pinMode(23, OUTPUT);\n}\n\nvoid loop() {\n  int light = analogRead(34);\n  digitalWrite(23, LOW);\n  delay(50);\n}",
+        "board": "esp32",
+        "inputs": [
+          {
+            "at": 0,
+            "pin": 34,
+            "value": 3000
+          },
+          {
+            "at": 100,
+            "pin": 34,
+            "value": 400
+          }
+        ],
+        "runMs": 400,
+        "goal": {
+          "pins": {
+            "23": 255
+          }
+        },
+        "hint": {
+          "es": "digitalWrite acepta una comparación: light < 1000.",
+          "en": "digitalWrite takes a comparison: light < 1000."
+        },
+        "solution": "void setup() {\n  pinMode(23, OUTPUT);\n}\n\nvoid loop() {\n  int light = analogRead(34);\n  digitalWrite(23, light < 1000);\n  delay(50);\n}"
+      }
+    },
+    {
+      "id": "t-yield",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Cuál espera deja trabajar a las demás tareas?",
+        "en": "Which wait lets the other tasks work?"
+      },
+      "quiz": {
+        "choices": [
+          "while (!ready);",
+          "vTaskDelay(10);",
+          "for (int i = 0; i < 99999; i++);",
+          "noInterrupts();"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Las otras ocupan el núcleo sin soltarlo.",
+          "en": "The others hold the core without letting go."
+        }
+      }
+    },
+    {
+      "id": "t-match",
+      "kind": "match",
+      "title": {
+        "es": "Síntoma y causa",
+        "en": "Symptom and cause"
+      },
+      "narration": {
+        "es": "Une cada síntoma con su causa.",
+        "en": "Match each symptom with its cause."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Se reinicia al encender el Wi-Fi",
+              "en": "It restarts when Wi-Fi turns on"
+            },
+            "right": {
+              "es": "La fuente no da los picos de corriente",
+              "en": "The supply cannot give the current peaks"
+            }
+          },
+          {
+            "left": {
+              "es": "No acepta el programa",
+              "en": "It does not take the program"
+            },
+            "right": {
+              "es": "Hay que mantener BOOT",
+              "en": "BOOT must be held"
+            }
+          },
+          {
+            "left": {
+              "es": "La batería dura un día",
+              "en": "The battery lasts a day"
+            },
+            "right": {
+              "es": "No duerme",
+              "en": "It does not sleep"
+            }
+          },
+          {
+            "left": {
+              "es": "El GPIO 35 no enciende el LED",
+              "en": "GPIO 35 does not light the LED"
+            },
+            "right": {
+              "es": "Es solo de entrada",
+              "en": "It is input only"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

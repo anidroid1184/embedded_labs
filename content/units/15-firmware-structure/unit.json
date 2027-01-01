@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "firmware-structure",
+  "stage": {
+    "es": "Firmware profesional",
+    "en": "Professional firmware"
+  },
+  "title": {
+    "es": "Firmware ordenado",
+    "en": "Well-organized firmware"
+  },
+  "summary": {
+    "es": "Patrones para que el programa crezca sin enredarse.",
+    "en": "Patterns that let a program grow without getting tangled."
+  },
+  "boss": {
+    "es": "Nudo Espagueti",
+    "en": "Spaghetti Knot"
+  },
+  "links": [
+    {
+      "title": "State machines, in video",
+      "url": "https://www.state-machine.com/video-course",
+      "kind": "video",
+      "lang": "en",
+      "note": {
+        "es": "Las lecciones sobre máquinas de estados jerárquicas.",
+        "en": "The lessons on hierarchical state machines."
+      }
+    },
+    {
+      "title": "Embedded Systems Roadmap",
+      "url": "https://interrupt.memfault.com/blog/embedded-systems-roadmap-bridging-the-gap",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Qué separa un prototipo de un producto.",
+        "en": "What sets a prototype apart from a product."
+      }
+    },
+    {
+      "title": "Awesome Embedded",
+      "url": "https://github.com/memfault/awesome-embedded",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Lista de bibliotecas y artículos elegidos.",
+        "en": "A list of chosen libraries and articles."
+      }
+    }
+  ]
+}

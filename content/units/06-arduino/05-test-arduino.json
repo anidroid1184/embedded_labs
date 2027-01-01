@@ -1,0 +1,154 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000079",
+  "slug": "test-arduino",
+  "kind": "test",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "Demuestra que entiendes la placa y su biblioteca.",
+    "en": "Show that you understand the board and its library."
+  },
+  "steps": [
+    {
+      "id": "t-reset",
+      "kind": "board",
+      "title": {
+        "es": "Vuelve a empezar",
+        "en": "Start over"
+      },
+      "narration": {
+        "es": "Toca la pieza que reinicia el programa sin borrar nada.",
+        "en": "Tap the part that restarts the program without erasing anything."
+      },
+      "board": {
+        "board": "uno",
+        "part": "reset"
+      }
+    },
+    {
+      "id": "t-alternate",
+      "kind": "code",
+      "title": {
+        "es": "Luces alternas",
+        "en": "Alternating lights"
+      },
+      "narration": {
+        "es": "El pin 12 ya parpadea cada 300 ms. Haz que el pin 8 haga lo contrario: al terminar, el 8 debe estar encendido y el 12 apagado.",
+        "en": "Pin 12 already blinks every 300 ms. Make pin 8 do the opposite: at the end, 8 must be on and 12 off."
+      },
+      "program": {
+        "source": "void setup() {\n  pinMode(12, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(12, HIGH);\n  delay(300);\n  digitalWrite(12, LOW);\n  delay(300);\n}",
+        "board": "uno",
+        "runMs": 1000,
+        "goal": {
+          "pins": {
+            "8": 255,
+            "12": 0
+          }
+        },
+        "hint": {
+          "es": "Otro pinMode, y un digitalWrite contrario junto a cada uno.",
+          "en": "Another pinMode, and an opposite digitalWrite next to each one."
+        },
+        "solution": "void setup() {\n  pinMode(12, OUTPUT);\n  pinMode(8, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(12, HIGH);\n  digitalWrite(8, LOW);\n  delay(300);\n  digitalWrite(12, LOW);\n  digitalWrite(8, HIGH);\n  delay(300);\n}"
+      }
+    },
+    {
+      "id": "t-once",
+      "kind": "debug",
+      "title": {
+        "es": "Una sola vez",
+        "en": "Only once"
+      },
+      "narration": {
+        "es": "Debería imprimir «ready» una vez y luego contar. Imprime «ready» en cada vuelta.",
+        "en": "It should print “ready” once and then count. It prints “ready” on every lap."
+      },
+      "debug": {
+        "source": "int laps = 0;\nbool ready = false;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (ready == false) {\n    Serial.println(\"ready\");\n    ready == true;\n  }\n  laps++;\n  Serial.println(laps);\n  delay(400);\n}",
+        "board": "uno",
+        "runMs": 1100,
+        "goal": {
+          "output": "ready\n1\n2\n3"
+        },
+        "line": 11,
+        "fixes": [
+          "ready = true;",
+          "ready = false;",
+          "ready != false;"
+        ],
+        "explanation": {
+          "es": "== compara y = asigna. La línea comparaba y tiraba el resultado.",
+          "en": "== compares and = assigns. The line compared and threw the result away."
+        }
+      }
+    },
+    {
+      "id": "t-adc",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "analogRead devuelve 512 en un UNO de 5 V. ¿Cuánto voltaje hay?",
+        "en": "analogRead returns 512 on a 5 V UNO. What is the voltage?"
+      },
+      "quiz": {
+        "choices": [
+          "0.5 V",
+          "2.5 V",
+          "3.3 V",
+          "5 V"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "512 es la mitad de 1023.",
+          "en": "512 is half of 1023."
+        }
+      }
+    },
+    {
+      "id": "t-pwm",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué sale por el pin con analogWrite(9, 127)?",
+        "en": "What comes out of the pin with analogWrite(9, 127)?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "2,5 V fijos",
+            "en": "A steady 2.5 V"
+          },
+          {
+            "es": "Pulsos de 5 V, la mitad del tiempo",
+            "en": "5 V pulses, half of the time"
+          },
+          {
+            "es": "127 mV",
+            "en": "127 mV"
+          },
+          {
+            "es": "Nada",
+            "en": "Nothing"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Es PWM. El promedio es 2,5 V, pero el pin solo está en 0 o en 5 V.",
+          "en": "It is PWM. The average is 2.5 V, but the pin is only ever at 0 or 5 V."
+        }
+      }
+    }
+  ]
+}

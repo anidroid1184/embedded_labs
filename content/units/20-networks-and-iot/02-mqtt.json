@@ -1,0 +1,138 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000106",
+  "slug": "mqtt",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "MQTT",
+    "en": "MQTT"
+  },
+  "summary": {
+    "es": "El protocolo favorito de los aparatos pequeños.",
+    "en": "The favorite protocol of small devices."
+  },
+  "steps": [
+    {
+      "id": "broker",
+      "kind": "concept",
+      "title": {
+        "es": "Un tablón de anuncios",
+        "en": "A notice board"
+      },
+      "narration": {
+        "es": "Nadie habla directo con nadie. Un sensor publica en un tema (topic) y el broker lo reparte a quien esté suscrito. El sensor no sabe si lo leen cero o cien. La conexión queda abierta y cada mensaje pesa muy poco.",
+        "en": "Nobody talks to anybody directly. A sensor publishes to a topic and the broker hands it out to whoever is subscribed. The sensor does not know whether zero or a hundred are reading. The connection stays open and each message weighs very little."
+      },
+      "code": {
+        "language": "c",
+        "source": "topic:    home/kitchen/temperature\npayload:  21.5\n\nhome/+/temperature     // any room\nhome/#                 // everything in the house"
+      }
+    },
+    {
+      "id": "qos",
+      "kind": "match",
+      "title": {
+        "es": "Tres niveles de promesa",
+        "en": "Three levels of promise"
+      },
+      "narration": {
+        "es": "Une cada calidad de servicio (QoS) con lo que promete.",
+        "en": "Match each quality of service (QoS) with what it promises."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "QoS 0",
+            "right": {
+              "es": "Como mucho una vez",
+              "en": "At most once"
+            }
+          },
+          {
+            "left": "QoS 1",
+            "right": {
+              "es": "Al menos una vez: puede repetirse",
+              "en": "At least once: may repeat"
+            }
+          },
+          {
+            "left": "QoS 2",
+            "right": {
+              "es": "Exactamente una vez",
+              "en": "Exactly once"
+            }
+          },
+          {
+            "left": "Retain",
+            "right": {
+              "es": "El broker guarda el último valor",
+              "en": "The broker keeps the last value"
+            }
+          },
+          {
+            "left": "Last will",
+            "right": {
+              "es": "Mensaje que sale si te desconectas mal",
+              "en": "Message sent if you drop out badly"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wildcard",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué suscripción recibe home/garage/door pero no home/garage/door/battery?",
+        "en": "Which subscription gets home/garage/door but not home/garage/door/battery?"
+      },
+      "quiz": {
+        "choices": [
+          "home/#",
+          "home/garage/#",
+          "home/+/door",
+          "#"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "+ cubre un solo nivel, y el filtro termina en door.",
+          "en": "+ covers just one level, and the filter ends at door."
+        }
+      }
+    },
+    {
+      "id": "twice",
+      "kind": "debug",
+      "title": {
+        "es": "El riego doble",
+        "en": "The double watering"
+      },
+      "narration": {
+        "es": "Con QoS 1, el mensaje 7 llega repetido. Debería regar 3 veces, no 4.",
+        "en": "With QoS 1, message 7 arrives twice. It should water 3 times, not 4."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n\nint ids[4] = {6, 7, 7, 8};\nint last_id = 0;\nint waterings = 0;\n\nvoid on_message(int id) {\n  if (id == 0) return;\n  last_id = id;\n  waterings++;\n}\n\nint main(void) {\n  for (int i = 0; i < 4; i++) on_message(ids[i]);\n  printf(\"%d\\n\", waterings);\n  return 0;\n}",
+        "goal": {
+          "output": "3"
+        },
+        "line": 8,
+        "fixes": [
+          "if (id == last_id) return;",
+          "if (id != last_id) return;",
+          "if (id == 7) return;"
+        ],
+        "explanation": {
+          "es": "«Al menos una vez» significa que tú debes reconocer lo repetido. Mejor aún: envía «riego encendido», que repetido no hace daño.",
+          "en": "“At least once” means you must recognize repeats. Better still: send “watering on”, which does no harm when repeated."
+        }
+      }
+    }
+  ]
+}

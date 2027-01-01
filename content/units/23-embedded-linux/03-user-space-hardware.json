@@ -1,0 +1,120 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000122",
+  "slug": "user-space-hardware",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Hardware desde Linux",
+    "en": "Hardware from Linux"
+  },
+  "summary": {
+    "es": "Todo es un archivo, también tu LED.",
+    "en": "Everything is a file, your LED too."
+  },
+  "steps": [
+    {
+      "id": "user-kernel",
+      "kind": "concept",
+      "title": {
+        "es": "Dos lados de un muro",
+        "en": "Two sides of a wall"
+      },
+      "narration": {
+        "es": "Tu programa vive en el espacio de usuario y no puede tocar registros. Pide las cosas al kernel con llamadas al sistema. Si tu programa falla, muere solo él. Si falla un driver, cae toda la máquina.",
+        "en": "Your program lives in user space and cannot touch registers. It asks the kernel for things through system calls. If your program fails, only it dies. If a driver fails, the whole machine goes down."
+      }
+    },
+    {
+      "id": "files",
+      "kind": "concept",
+      "title": {
+        "es": "Abrir, leer, escribir",
+        "en": "Open, read, write"
+      },
+      "narration": {
+        "es": "Un sensor, un puerto serie o un LED aparecen como archivos en /dev o /sys. Con los mismos open, read y write lees un texto o una UART.",
+        "en": "A sensor, a serial port or an LED show up as files under /dev or /sys. With the same open, read and write you read a text file or a UART."
+      },
+      "code": {
+        "language": "c",
+        "source": "# read a temperature, in thousandths of a degree\ncat /sys/class/thermal/thermal_zone0/temp\n\n# list the GPIO lines, and turn one on\ngpioinfo\ngpioset -c gpiochip0 17=1"
+      }
+    },
+    {
+      "id": "paths",
+      "kind": "match",
+      "title": {
+        "es": "¿Dónde vive?",
+        "en": "Where does it live?"
+      },
+      "narration": {
+        "es": "Une cada ruta con lo que hay.",
+        "en": "Match each path with what is there."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "/dev/ttyUSB0",
+            "right": {
+              "es": "Un puerto serie",
+              "en": "A serial port"
+            }
+          },
+          {
+            "left": "/dev/i2c-1",
+            "right": {
+              "es": "Un bus I2C",
+              "en": "An I2C bus"
+            }
+          },
+          {
+            "left": "/dev/gpiochip0",
+            "right": {
+              "es": "Los pines",
+              "en": "The pins"
+            }
+          },
+          {
+            "left": "/sys",
+            "right": {
+              "es": "Ajustes y estado de los dispositivos",
+              "en": "Settings and state of the devices"
+            }
+          },
+          {
+            "left": "/proc",
+            "right": {
+              "es": "Información de los procesos",
+              "en": "Information about the processes"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "parse-temp",
+      "kind": "code",
+      "title": {
+        "es": "Milésimas de grado",
+        "en": "Thousandths of a degree"
+      },
+      "narration": {
+        "es": "El kernel entrega «48312», que son 48,312 °C. Completa to_number, que pasa el texto a número. Debe imprimir 48.",
+        "en": "The kernel gives “48312”, which is 48.312 °C. Complete to_number, which turns the text into a number. It must print 48."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nint32_t to_number(const char *text) {\n  int32_t value = 0;\n  for (int i = 0; text[i] != 0; i++) {\n    // add one digit: text[i] - '0'\n  }\n  return value;\n}\n\nint main(void) {\n  printf(\"%ld\\n\", to_number(\"48312\") / 1000);\n  return 0;\n}",
+        "goal": {
+          "output": "48"
+        },
+        "hint": {
+          "es": "En cada vuelta: value = value * 10 + dígito.",
+          "en": "On each lap: value = value * 10 + digit."
+        },
+        "solution": "#include <stdio.h>\n#include <stdint.h>\n\nint32_t to_number(const char *text) {\n  int32_t value = 0;\n  for (int i = 0; text[i] != 0; i++) {\n    value = value * 10 + (text[i] - '0');\n  }\n  return value;\n}\n\nint main(void) {\n  printf(\"%ld\\n\", to_number(\"48312\") / 1000);\n  return 0;\n}"
+      }
+    }
+  ]
+}

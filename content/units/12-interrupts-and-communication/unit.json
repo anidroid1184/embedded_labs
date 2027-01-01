@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "interrupts-and-communication",
+  "stage": {
+    "es": "Hablar con el mundo",
+    "en": "Talking to the world"
+  },
+  "title": {
+    "es": "Interrupciones y comunicación",
+    "en": "Interrupts and communication"
+  },
+  "summary": {
+    "es": "Reaccionar al instante y hablar con otros chips.",
+    "en": "React instantly and talk to other chips."
+  },
+  "boss": {
+    "es": "Ruido en la Línea",
+    "en": "Line Noise"
+  },
+  "links": [
+    {
+      "title": "I2C",
+      "url": "https://learn.sparkfun.com/tutorials/i2c/all",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "El protocolo con diagramas claros.",
+        "en": "The protocol, with clear diagrams."
+      }
+    },
+    {
+      "title": "SPI",
+      "url": "https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi/all.pdf",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Relojes, modos y varios dispositivos.",
+        "en": "Clocks, modes and several devices."
+      }
+    },
+    {
+      "title": "Serial Communication",
+      "url": "https://learn.sparkfun.com/tutorials/serial-communication/all.pdf",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "UART desde cero.",
+        "en": "UART from scratch."
+      }
+    },
+    {
+      "title": "attachInterrupt()",
+      "url": "https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Interrupciones en Arduino y lo que no debes hacer dentro.",
+        "en": "Interrupts on Arduino, and what not to do inside them."
+      }
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000119",
+  "slug": "test-boards-and-production",
+  "kind": "test",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "Que encienda a la primera.",
+    "en": "Let it work the first time."
+  },
+  "steps": [
+    {
+      "id": "t-cap",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Dónde va el condensador de 100 nF?",
+        "en": "Where does the 100 nF capacitor go?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Junto al conector USB",
+            "en": "Next to the USB connector"
+          },
+          {
+            "es": "Pegado al pin de alimentación del chip",
+            "en": "Right at the supply pin of the chip"
+          },
+          {
+            "es": "En la otra punta, para que no estorbe",
+            "en": "At the other end, out of the way"
+          },
+          {
+            "es": "En serie con el LED",
+            "en": "In series with the LED"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Cada milímetro de pista le resta efecto.",
+          "en": "Every millimeter of track takes away from its effect."
+        }
+      }
+    },
+    {
+      "id": "t-crystal",
+      "kind": "board",
+      "title": {
+        "es": "¿Quién lleva el ritmo?",
+        "en": "Who keeps the beat?"
+      },
+      "narration": {
+        "es": "Toca el cristal de la Pico.",
+        "en": "Tap the crystal on the Pico."
+      },
+      "board": {
+        "board": "pico",
+        "part": "crystal"
+      }
+    },
+    {
+      "id": "t-order",
+      "kind": "order",
+      "title": {
+        "es": "Del corto al parpadeo",
+        "en": "From short to blink"
+      },
+      "narration": {
+        "es": "Ordena el primer encendido.",
+        "en": "Order the first power-on."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Buscar cortos",
+            "en": "Look for shorts"
+          },
+          {
+            "es": "Dar energía con límite",
+            "en": "Power with a limit"
+          },
+          {
+            "es": "Medir voltajes",
+            "en": "Measure voltages"
+          },
+          {
+            "es": "Cargar el firmware",
+            "en": "Load the firmware"
+          }
+        ],
+        "explanation": {
+          "es": "Cada paso protege al siguiente.",
+          "en": "Each step protects the next one."
+        }
+      }
+    },
+    {
+      "id": "t-selftest",
+      "kind": "debug",
+      "title": {
+        "es": "Siempre aprobada",
+        "en": "Always approved"
+      },
+      "narration": {
+        "es": "La Flash falla (flash_ok = 0), así que debería imprimir FAIL. La fábrica las aprueba todas.",
+        "en": "The Flash fails (flash_ok = 0), so it should print FAIL. The factory approves them all."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n\nint sensor_ok = 1;\nint flash_ok = 0;\n\nint main(void) {\n  if (sensor_ok || flash_ok) {\n    printf(\"PASS\\n\");\n  } else {\n    printf(\"FAIL\\n\");\n  }\n  return 0;\n}",
+        "goal": {
+          "output": "FAIL"
+        },
+        "line": 7,
+        "fixes": [
+          "if (sensor_ok && flash_ok) {",
+          "if (sensor_ok | flash_ok) {",
+          "if (sensor_ok) {"
+        ],
+        "explanation": {
+          "es": "Para aprobar deben funcionar las dos: && y no ||.",
+          "en": "To pass, both must work: && and not ||."
+        }
+      }
+    },
+    {
+      "id": "t-plane",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Para qué se reserva una capa entera para tierra?",
+        "en": "Why keep a whole layer for ground?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Para que pese más",
+            "en": "To make it heavier"
+          },
+          {
+            "es": "Para dar a la corriente un camino de vuelta corto",
+            "en": "To give the current a short way back"
+          },
+          {
+            "es": "Para dibujar el logo",
+            "en": "To draw the logo"
+          },
+          {
+            "es": "Para usar menos cobre",
+            "en": "To use less copper"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Menos ruido, menos interferencias y menos sorpresas en la certificación.",
+          "en": "Less noise, less interference and fewer surprises at certification."
+        }
+      }
+    }
+  ]
+}

@@ -17,6 +17,11 @@ const passes = (source: string, goal: CGoal, inputs?: InputEvent[], runMs?: numb
   checkProgram({ source, goal, inputs, runMs }).ok
 
 describe('numbers', () => {
+  it('reads an enum without a typedef', () => {
+    const source = 'enum { OFF, ON }; enum mode { A = 3, B } mode = B; int main() { printf("%d%d", ON, mode); return 0; }'
+    expect(checkProgram({ source, goal: { output: '14' } }).ok).toBe(true)
+  })
+
   it('follow the precedence of C', () => {
     expect(print('2 + 3 * 4 % 5')).toBe('4')
     expect(print('1 | 2 ^ 3 & 1')).toBe('3')

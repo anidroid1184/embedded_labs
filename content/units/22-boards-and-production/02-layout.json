@@ -1,0 +1,135 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000116",
+  "slug": "layout",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Colocar y trazar",
+    "en": "Placement and routing"
+  },
+  "summary": {
+    "es": "Por qué la posición de un condensador importa más que su valor.",
+    "en": "Why the position of a capacitor matters more than its value."
+  },
+  "steps": [
+    {
+      "id": "decoupling",
+      "kind": "concept",
+      "title": {
+        "es": "Una cantimplora junto al corredor",
+        "en": "A canteen next to the runner"
+      },
+      "narration": {
+        "es": "Cada vez que el chip cambia miles de transistores pide un golpe de corriente de nanosegundos. La fuente está lejos y llega tarde. El condensador de 100 nF, pegado a cada pin de alimentación, la entrega al instante.",
+        "en": "Every time the chip switches thousands of transistors it asks for a nanosecond burst of current. The supply is far away and arrives late. The 100 nF capacitor, right next to each supply pin, delivers it at once."
+      }
+    },
+    {
+      "id": "return-path",
+      "kind": "concept",
+      "title": {
+        "es": "La corriente siempre vuelve",
+        "en": "Current always comes back"
+      },
+      "narration": {
+        "es": "A alta frecuencia, la corriente vuelve por la tierra justo debajo de la pista. Si cortas ese plano, da un rodeo y esa vuelta se convierte en antena. Por eso se reserva una capa entera para tierra.",
+        "en": "At high frequency, the current returns through the ground right under the track. Cut that plane and it takes a detour, and that loop becomes an antenna. That is why a whole layer is kept for ground."
+      }
+    },
+    {
+      "id": "rules",
+      "kind": "match",
+      "title": {
+        "es": "Reglas que salvan placas",
+        "en": "Rules that save boards"
+      },
+      "narration": {
+        "es": "Une cada pieza con su sitio.",
+        "en": "Match each part with its place."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Condensador de 100 nF",
+              "en": "100 nF capacitor"
+            },
+            "right": {
+              "es": "Pegado al pin de alimentación",
+              "en": "Right at the supply pin"
+            }
+          },
+          {
+            "left": {
+              "es": "Cristal",
+              "en": "Crystal"
+            },
+            "right": {
+              "es": "Muy cerca del chip, lejos de señales rápidas",
+              "en": "Very close to the chip, far from fast signals"
+            }
+          },
+          {
+            "left": {
+              "es": "Antena",
+              "en": "Antenna"
+            },
+            "right": {
+              "es": "En el borde y sin cobre debajo",
+              "en": "At the edge, with no copper below"
+            }
+          },
+          {
+            "left": {
+              "es": "Conectores",
+              "en": "Connectors"
+            },
+            "right": {
+              "es": "En los bordes de la placa",
+              "en": "At the edges of the board"
+            }
+          },
+          {
+            "left": {
+              "es": "Regulador que calienta",
+              "en": "Hot regulator"
+            },
+            "right": {
+              "es": "Con mucho cobre alrededor",
+              "en": "With plenty of copper around"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "track-width",
+      "kind": "code",
+      "title": {
+        "es": "¿Qué ancho de pista?",
+        "en": "How wide a track?"
+      },
+      "narration": {
+        "es": "Regla aproximada para cobre externo y 10 °C de más: 300 µm por amperio, y nunca menos de 150. Debe imprimir 150, 300 y 900.",
+        "en": "A rough rule for outer copper and 10 °C of heating: 300 µm per ampere, and never below 150. It must print 150, 300 and 900."
+      },
+      "tip": {
+        "es": "Para una placa de verdad usa la calculadora de KiCad: depende del grosor del cobre y de la capa.",
+        "en": "For a real board use the KiCad calculator: it depends on the copper thickness and the layer."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint track_um(int milliamps) {\n  return 0;\n}\n\nint main(void) {\n  printf(\"%d\\n\", track_um(20));\n  printf(\"%d\\n\", track_um(1000));\n  printf(\"%d\\n\", track_um(3000));\n  return 0;\n}",
+        "goal": {
+          "output": "150\n300\n900"
+        },
+        "hint": {
+          "es": "milliamps * 3 / 10, y max con 150.",
+          "en": "milliamps * 3 / 10, and max with 150."
+        },
+        "solution": "#include <stdio.h>\n\nint track_um(int milliamps) {\n  return max(milliamps * 3 / 10, 150);\n}\n\nint main(void) {\n  printf(\"%d\\n\", track_um(20));\n  printf(\"%d\\n\", track_um(1000));\n  printf(\"%d\\n\", track_um(3000));\n  return 0;\n}"
+      }
+    }
+  ]
+}

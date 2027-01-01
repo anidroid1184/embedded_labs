@@ -1,0 +1,155 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000073",
+  "slug": "structs-and-toolchain",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Estructuras y compilación",
+    "en": "Structures and the toolchain"
+  },
+  "summary": {
+    "es": "Agrupar datos, y el viaje del código hasta el chip.",
+    "en": "Group data, and the trip of the code to the chip."
+  },
+  "steps": [
+    {
+      "id": "struct",
+      "kind": "concept",
+      "title": {
+        "es": "Datos que van juntos",
+        "en": "Data that belongs together"
+      },
+      "narration": {
+        "es": "Un struct junta variables relacionadas bajo un nombre. Con él, una función recibe un solo puntero en lugar de cinco parámetros, y puedes tener tres sensores sin repetir código.",
+        "en": "A struct gathers related variables under one name. With it, a function takes one pointer instead of five parameters, and you can have three sensors without repeating code."
+      },
+      "code": {
+        "language": "c",
+        "source": "typedef struct {\n    uint8_t  pin;\n    uint16_t last;\n    bool     alarm;\n} sensor_t;\n\nsensor_t door = { .pin = 4 };\n\nvoid sensor_read(sensor_t *s) {\n    s->last = adc_read(s->pin);   // -> : field through a pointer\n}"
+      }
+    },
+    {
+      "id": "struct-registers",
+      "kind": "concept",
+      "title": {
+        "es": "Un periférico como struct",
+        "en": "A peripheral as a struct"
+      },
+      "narration": {
+        "es": "Los registros de un periférico están seguidos en la memoria, igual que los campos de un struct. Por eso los fabricantes entregan un archivo donde GPIOA->ODR funciona: un puntero a struct puesto en la dirección del periférico.",
+        "en": "The registers of a peripheral sit one after another in memory, just like the fields of a struct. That is why vendors ship a file where GPIOA->ODR works: a pointer to struct placed at the address of the peripheral."
+      },
+      "tip": {
+        "es": "El compilador puede dejar huecos entre campos para alinearlos. En los registros, el fabricante ya lo tuvo en cuenta.",
+        "en": "The compiler may leave gaps between fields to align them. For registers, the vendor already took that into account."
+      }
+    },
+    {
+      "id": "toolchain",
+      "kind": "order",
+      "title": {
+        "es": "Del código al chip",
+        "en": "From code to chip"
+      },
+      "narration": {
+        "es": "Ordena el viaje de tu programa.",
+        "en": "Order the trip of your program."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Preprocesador: resuelve #include y #define",
+            "en": "Preprocessor: resolves #include and #define"
+          },
+          {
+            "es": "Compilador: pasa de C a ensamblador",
+            "en": "Compiler: goes from C to assembly"
+          },
+          {
+            "es": "Ensamblador: crea archivos .o",
+            "en": "Assembler: creates .o files"
+          },
+          {
+            "es": "Enlazador: los une y asigna direcciones",
+            "en": "Linker: joins them and assigns addresses"
+          },
+          {
+            "es": "Programador: graba la Flash",
+            "en": "Programmer: writes the Flash"
+          }
+        ],
+        "explanation": {
+          "es": "Cada etapa da errores distintos. «undefined reference» viene del enlazador: falta una función, no un punto y coma.",
+          "en": "Each stage gives different errors. “undefined reference” comes from the linker: a function is missing, not a semicolon."
+        }
+      }
+    },
+    {
+      "id": "macro-bug",
+      "kind": "debug",
+      "title": {
+        "es": "La macro traicionera",
+        "en": "The treacherous macro"
+      },
+      "narration": {
+        "es": "Un margen de 3 a cada lado de 10 debería dar un ancho de 26. Sale 23.",
+        "en": "A margin of 3 on each side of 10 should give a width of 26. It prints 23."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n#define SIDE 10 + 3\n\nint main(void) {\n  int width = 2 * SIDE;\n  printf(\"%d\\n\", width);\n  return 0;\n}",
+        "goal": {
+          "output": "26"
+        },
+        "line": 2,
+        "fixes": [
+          "#define SIDE (10 + 3)",
+          "#define SIDE 3 + 10",
+          "#define SIDE 10 + (3)"
+        ],
+        "explanation": {
+          "es": "El preprocesador copia texto: quedaba 2 * 10 + 3. Una macro con cuentas siempre va entre paréntesis.",
+          "en": "The preprocessor copies text: it became 2 * 10 + 3. A macro with arithmetic always goes in parentheses."
+        }
+      }
+    },
+    {
+      "id": "linker-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Compila cada archivo, pero al final dice «undefined reference to sensor_read». ¿Qué pasa?",
+        "en": "Every file compiles, but at the end it says “undefined reference to sensor_read”. What is wrong?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Falta un punto y coma",
+            "en": "A semicolon is missing"
+          },
+          {
+            "es": "Nadie compiló el archivo que define la función",
+            "en": "Nobody compiled the file that defines the function"
+          },
+          {
+            "es": "La función es demasiado larga",
+            "en": "The function is too long"
+          },
+          {
+            "es": "El chip está desconectado",
+            "en": "The chip is unplugged"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "El compilador confió en la declaración. El enlazador buscó el cuerpo y no lo encontró.",
+          "en": "The compiler trusted the declaration. The linker looked for the body and did not find it."
+        }
+      }
+    }
+  ]
+}

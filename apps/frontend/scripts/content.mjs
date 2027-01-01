@@ -11,7 +11,9 @@ export const CONTENT_DIR = path.resolve(here, '../../../content')
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'))
 
 /** Steps with a right answer. The others are only read or watched. */
-const GRADED_KINDS = new Set(['quiz', 'challenge', 'match', 'order'])
+const GRADED_KINDS = new Set([
+  'quiz', 'challenge', 'match', 'order', 'asm', 'code', 'debug', 'board',
+])
 
 /** Rules a JSON Schema cannot express. */
 function checkSteps(lesson, report) {
@@ -35,6 +37,9 @@ function checkSteps(lesson, report) {
       fail('two pairs share a text, so there is more than one answer')
     }
     if (step.order && repeated(step.order.lines)) fail('two lines are the same')
+    if (step.kind.endsWith('_run') && (step.asm ?? step.program).goal) fail('it has a goal, so it is not a _run step')
+    if (step.debug && step.debug.line > step.debug.source.split('\n').length) fail('debug.line is past the end')
+    if (step.debug && repeated(step.debug.fixes)) fail('two fixes are the same')
     if (step.kind === 'mask' && (step.visual?.mask === undefined || step.visual.value === undefined)) {
       fail('mask steps need visual.value and visual.mask')
     }

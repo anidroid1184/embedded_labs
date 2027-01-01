@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "c-for-microcontrollers",
+  "stage": {
+    "es": "C y Arduino",
+    "en": "C and Arduino"
+  },
+  "title": {
+    "es": "C para microcontroladores",
+    "en": "C for microcontrollers"
+  },
+  "summary": {
+    "es": "El lenguaje del firmware: tipos de tamaño fijo, punteros, arreglos y estructuras.",
+    "en": "The language of firmware: fixed-size types, pointers, arrays and structures."
+  },
+  "boss": {
+    "es": "Uno de Más",
+    "en": "Off By One"
+  },
+  "links": [
+    {
+      "title": "Beej's Guide to C",
+      "url": "https://beej.us/guide/bgc",
+      "kind": "book",
+      "lang": "en",
+      "note": {
+        "es": "C explicado con humor, gratis.",
+        "en": "C explained with humor, for free."
+      }
+    },
+    {
+      "title": "Modern C",
+      "url": "https://www.manning.com/books/modern-c-third-edition",
+      "kind": "book",
+      "lang": "en",
+      "note": {
+        "es": "El siguiente paso cuando ya escribes C (de pago).",
+        "en": "The next step once you write C (paid)."
+      }
+    },
+    {
+      "title": "Modern Embedded Programming",
+      "url": "https://www.state-machine.com/video-course",
+      "kind": "video",
+      "lang": "en",
+      "note": {
+        "es": "Curso en video que va de C al ensamblador y al RTOS.",
+        "en": "Video course that goes from C to assembly and the RTOS."
+      }
+    }
+  ]
+}

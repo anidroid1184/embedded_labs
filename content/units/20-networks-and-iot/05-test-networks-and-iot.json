@@ -1,0 +1,156 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000109",
+  "slug": "test-networks-and-iot",
+  "kind": "test",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "Que ningún paquete se pierda.",
+    "en": "Let no packet get lost."
+  },
+  "steps": [
+    {
+      "id": "t-topic",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué hace un aparato para recibir órdenes por MQTT?",
+        "en": "What does a device do to get orders over MQTT?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Publica en un tema",
+            "en": "Publishes to a topic"
+          },
+          {
+            "es": "Se suscribe a un tema",
+            "en": "Subscribes to a topic"
+          },
+          {
+            "es": "Abre una página web",
+            "en": "Opens a web page"
+          },
+          {
+            "es": "Cambia su IP",
+            "en": "Changes its IP"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "El broker le entrega lo que otros publiquen ahí.",
+          "en": "The broker delivers whatever others publish there."
+        }
+      }
+    },
+    {
+      "id": "t-checksum",
+      "kind": "code",
+      "title": {
+        "es": "Comprueba el paquete",
+        "en": "Check the packet"
+      },
+      "narration": {
+        "es": "El último byte es el XOR de los anteriores. Completa is_valid. Debe imprimir 1 0.",
+        "en": "The last byte is the XOR of the ones before. Complete is_valid. It must print 1 0."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t good[4] = {0x10, 0x22, 0x05, 0x37};\nuint8_t bad[4]  = {0x10, 0x23, 0x05, 0x37};\n\nint is_valid(uint8_t *packet) {\n  return 1;\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", is_valid(good), is_valid(bad));\n  return 0;\n}",
+        "goal": {
+          "output": "1 0"
+        },
+        "hint": {
+          "es": "packet[0] ^ packet[1] ^ packet[2] debe ser igual a packet[3]. Ojo con los paréntesis.",
+          "en": "packet[0] ^ packet[1] ^ packet[2] must equal packet[3]. Mind the parentheses."
+        },
+        "solution": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t good[4] = {0x10, 0x22, 0x05, 0x37};\nuint8_t bad[4]  = {0x10, 0x23, 0x05, 0x37};\n\nint is_valid(uint8_t *packet) {\n  return (packet[0] ^ packet[1] ^ packet[2]) == packet[3];\n}\n\nint main(void) {\n  printf(\"%d %d\\n\", is_valid(good), is_valid(bad));\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "t-layers",
+      "kind": "order",
+      "title": {
+        "es": "De arriba abajo",
+        "en": "Top to bottom"
+      },
+      "narration": {
+        "es": "Ordena las capas, de tu dato hacia la antena.",
+        "en": "Order the layers, from your data to the antenna."
+      },
+      "order": {
+        "lines": [
+          "MQTT",
+          "TLS",
+          "TCP",
+          "IP",
+          "Wi-Fi"
+        ],
+        "explanation": {
+          "es": "Cada capa envuelve a la de arriba.",
+          "en": "Each layer wraps the one above."
+        }
+      }
+    },
+    {
+      "id": "t-wait",
+      "kind": "debug",
+      "title": {
+        "es": "Reintento sin freno",
+        "en": "Retry without brakes"
+      },
+      "narration": {
+        "es": "Las esperas deberían ser 1 2 4 8, y el aparato bombardea al servidor.",
+        "en": "The waits should be 1 2 4 8, and the device bombards the server."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n\nint main(void) {\n  int wait = 1;\n  for (int attempt = 0; attempt < 4; attempt++) {\n    printf(\"%d \", wait);\n    wait = wait / 2;\n  }\n  return 0;\n}",
+        "goal": {
+          "output": "1 2 4 8"
+        },
+        "line": 7,
+        "fixes": [
+          "wait = wait * 2;",
+          "wait = wait + 2;",
+          "wait = wait * wait;"
+        ],
+        "explanation": {
+          "es": "La espera se reducía a 0. Debe crecer.",
+          "en": "The wait shrank to 0. It must grow."
+        }
+      }
+    },
+    {
+      "id": "t-ble",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Un termómetro con pila de botón que se lee con el teléfono usa…",
+        "en": "A coin-cell thermometer read with a phone uses…"
+      },
+      "quiz": {
+        "choices": [
+          "Wi-Fi",
+          "BLE",
+          "Ethernet",
+          "HDMI"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Wi-Fi gastaría la pila en horas o días.",
+          "en": "Wi-Fi would use up the cell in hours or days."
+        }
+      }
+    }
+  ]
+}

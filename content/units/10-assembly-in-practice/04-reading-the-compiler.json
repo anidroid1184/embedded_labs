@@ -1,0 +1,135 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000088",
+  "slug": "reading-the-compiler",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Leer al compilador",
+    "en": "Reading the compiler"
+  },
+  "summary": {
+    "es": "Qué hace GCC con tu C, y por qué a veces sorprende.",
+    "en": "What GCC does with your C, and why it can surprise you."
+  },
+  "steps": [
+    {
+      "id": "explorer",
+      "kind": "concept",
+      "title": {
+        "es": "C a la izquierda, ARM a la derecha",
+        "en": "C on the left, ARM on the right"
+      },
+      "narration": {
+        "es": "En Compiler Explorer pegas una función de C y ves su ensamblador al instante. Elige «ARM GCC» y las opciones -mcpu=cortex-m0plus -O2. Tienes el link en la biblioteca de esta unidad.",
+        "en": "In Compiler Explorer you paste a C function and see its assembly right away. Choose “ARM GCC” and the options -mcpu=cortex-m0plus -O2. The link is in the library of this unit."
+      }
+    },
+    {
+      "id": "recognize",
+      "kind": "match",
+      "title": {
+        "es": "¿Qué era en C?",
+        "en": "What was it in C?"
+      },
+      "narration": {
+        "es": "Une cada trozo con la línea que lo produjo. x está en r0.",
+        "en": "Match each piece with the line that produced it. x is in r0."
+      },
+      "tip": {
+        "es": "Esto vale para enteros sin signo. Con signo, dividir necesita un par de instrucciones más.",
+        "en": "This holds for unsigned integers. With signed ones, division needs a couple more instructions."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": "lsl r0, r0, #3",
+            "right": "x = x * 8;"
+          },
+          {
+            "left": "and r0, r0, #7",
+            "right": "x = x % 8;"
+          },
+          {
+            "left": "lsr r0, r0, #2",
+            "right": "x = x / 4;"
+          },
+          {
+            "left": "add r0, r0, #1",
+            "right": "x++;"
+          },
+          {
+            "left": "eor r0, r0, #1",
+            "right": "x ^= 1;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "optimizer",
+      "kind": "concept",
+      "title": {
+        "es": "El optimizador borra",
+        "en": "The optimizer erases"
+      },
+      "narration": {
+        "es": "Con -O2, el compilador elimina lo que no cambia el resultado: una variable que nadie lee, una espera con un for vacío o una segunda lectura de la misma dirección. Por eso un registro o una variable que cambia en una interrupción necesita volatile.",
+        "en": "With -O2 the compiler removes what does not change the result: a variable nobody reads, a wait made of an empty for, or a second read of the same address. That is why a register, or a variable that changes in an interrupt, needs volatile."
+      },
+      "code": {
+        "language": "c",
+        "source": "bool ready;              // set by an interrupt\n\nwhile (!ready) { }       // may become: loop forever\n\nvolatile bool ready;     // now it reads memory every time"
+      }
+    },
+    {
+      "id": "vanish",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Tu bucle de espera for (int i = 0; i < 10000; i++); funciona con -O0 y con -O2 no espera nada. ¿Por qué?",
+        "en": "Your waiting loop for (int i = 0; i < 10000; i++); works with -O0, and with -O2 it does not wait at all. Why?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "El chip va más lento",
+            "en": "The chip runs slower"
+          },
+          {
+            "es": "El compilador lo eliminó: no hace nada útil",
+            "en": "The compiler removed it: it does nothing useful"
+          },
+          {
+            "es": "i se desborda",
+            "en": "i overflows"
+          },
+          {
+            "es": "Falta un include",
+            "en": "An include is missing"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Para esperar, usa un temporizador.",
+          "en": "To wait, use a timer."
+        }
+      }
+    },
+    {
+      "id": "hardfault-read",
+      "kind": "concept",
+      "title": {
+        "es": "Leer un HardFault",
+        "en": "Reading a HardFault"
+      },
+      "narration": {
+        "es": "Cuando el chip se cae, el depurador te da el valor de pc. Con arm-none-eabi-addr2line sabes qué línea de C era, y con el ensamblador de al lado, qué registro llevaba la dirección mala. Ya sabes leer las dos cosas.",
+        "en": "When the chip crashes, the debugger gives you the value of pc. arm-none-eabi-addr2line tells you which C line it was, and the assembly next to it, which register held the bad address. You can read both now."
+      }
+    }
+  ]
+}

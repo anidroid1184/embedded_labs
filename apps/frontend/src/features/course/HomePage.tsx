@@ -53,6 +53,10 @@ export function HomePage() {
             {t('path.sub', { done: lessonsDone, total: lessonsTotal })}
           </p>
         )}
+        <p className="home__path-links">
+          <Link to="/library">{t('library.open')}</Link>
+          <Link to="/lab">{t('lab.open')}</Link>
+        </p>
         <LearningPath units={units} progress={progress} nextSlug={ready ? next?.slug : undefined} />
       </section>
     </main>

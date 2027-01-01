@@ -1,0 +1,159 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000091",
+  "slug": "servos-and-steppers",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Servos y paso a paso",
+    "en": "Servos and steppers"
+  },
+  "summary": {
+    "es": "Dos motores que saben en qué posición están.",
+    "en": "Two motors that know their position."
+  },
+  "steps": [
+    {
+      "id": "servo",
+      "kind": "concept",
+      "title": {
+        "es": "El pulso es el ángulo",
+        "en": "The pulse is the angle"
+      },
+      "narration": {
+        "es": "Un servo recibe un pulso cada 20 ms. Lo que dura el pulso dice el ángulo: cerca de 1 ms es un extremo, 1,5 ms el centro y 2 ms el otro. El servo lleva dentro un control que corrige solo.",
+        "en": "A servo gets a pulse every 20 ms. How long the pulse lasts sets the angle: about 1 ms is one end, 1.5 ms the center and 2 ms the other. The servo carries a controller inside that corrects by itself."
+      }
+    },
+    {
+      "id": "angle",
+      "kind": "code",
+      "title": {
+        "es": "Del ángulo al pulso",
+        "en": "From angle to pulse"
+      },
+      "narration": {
+        "es": "Convierte 0–180 grados en 1000–2000 microsegundos. Debe imprimir 1000, 1500 y 2000.",
+        "en": "Turn 0–180 degrees into 1000–2000 microseconds. It must print 1000, 1500 and 2000."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint pulse_us(int degrees) {\n  return 1000 + degrees;   // not yet\n}\n\nint main(void) {\n  printf(\"%d\\n\", pulse_us(0));\n  printf(\"%d\\n\", pulse_us(90));\n  printf(\"%d\\n\", pulse_us(180));\n  return 0;\n}",
+        "goal": {
+          "output": "1000\n1500\n2000"
+        },
+        "hint": {
+          "es": "180 grados son 1000 µs. Multiplica antes de dividir, y cuidado con el int de 16 bits: usa 1000L.",
+          "en": "180 degrees are 1000 µs. Multiply before dividing, and watch the 16-bit int: use 1000L."
+        },
+        "solution": "#include <stdio.h>\n\nint pulse_us(int degrees) {\n  return 1000 + degrees * 1000L / 180;\n}\n\nint main(void) {\n  printf(\"%d\\n\", pulse_us(0));\n  printf(\"%d\\n\", pulse_us(90));\n  printf(\"%d\\n\", pulse_us(180));\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "stepper",
+      "kind": "concept",
+      "title": {
+        "es": "Un imán que persigue",
+        "en": "A magnet that chases"
+      },
+      "narration": {
+        "es": "Un motor paso a paso tiene bobinas que se encienden en orden. El rotor sigue a la que está activa, un paso cada vez. El típico da 200 pasos por vuelta: 1,8 grados cada uno. Cuenta los pasos y sabrás dónde está, sin sensor, mientras no se salte ninguno.",
+        "en": "A stepper motor has coils that turn on in order. The rotor follows the active one, one step at a time. The usual one takes 200 steps per turn: 1.8 degrees each. Count the steps and you know where it is, with no sensor, as long as it skips none."
+      }
+    },
+    {
+      "id": "step-sequence",
+      "kind": "code_run",
+      "title": {
+        "es": "La secuencia en la placa",
+        "en": "The sequence on the board"
+      },
+      "narration": {
+        "es": "Cada LED es una bobina. Así gira un motor paso a paso de cuatro cables. ¿Qué pasaría si recorres el arreglo al revés?",
+        "en": "Each LED is a coil. This is how a four-wire stepper turns. What would happen if you walked the array backwards?"
+      },
+      "program": {
+        "source": "const int COILS[4] = {8, 9, 10, 11};\nint step = 0;\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) pinMode(COILS[i], OUTPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i < 4; i++) {\n    digitalWrite(COILS[i], i == step);\n  }\n  step = (step + 1) % 4;\n  delay(250);\n}",
+        "board": "uno"
+      }
+    },
+    {
+      "id": "steps-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Motor de 200 pasos por vuelta. ¿Cuántos pasos para 90 grados?",
+        "en": "A motor with 200 steps per turn. How many steps for 90 degrees?"
+      },
+      "quiz": {
+        "choices": [
+          "25",
+          "50",
+          "90",
+          "100"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "90 es un cuarto de vuelta: 200 / 4.",
+          "en": "90 is a quarter of a turn: 200 / 4."
+        }
+      }
+    },
+    {
+      "id": "which-motor",
+      "kind": "match",
+      "title": {
+        "es": "Elige el motor",
+        "en": "Choose the motor"
+      },
+      "narration": {
+        "es": "Une cada trabajo con su motor.",
+        "en": "Match each job with its motor."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Rueda de un robot",
+              "en": "Robot wheel"
+            },
+            "right": {
+              "es": "DC con puente H",
+              "en": "DC with H bridge"
+            }
+          },
+          {
+            "left": {
+              "es": "Mover un brazo a un ángulo",
+              "en": "Move an arm to an angle"
+            },
+            "right": "Servo"
+          },
+          {
+            "left": {
+              "es": "Eje de una impresora 3D",
+              "en": "Axis of a 3D printer"
+            },
+            "right": {
+              "es": "Paso a paso",
+              "en": "Stepper"
+            }
+          },
+          {
+            "left": {
+              "es": "Hélice de un dron",
+              "en": "Drone propeller"
+            },
+            "right": {
+              "es": "Sin escobillas (BLDC)",
+              "en": "Brushless (BLDC)"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

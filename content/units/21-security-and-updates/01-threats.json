@@ -1,0 +1,142 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000110",
+  "slug": "threats",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Pensar como atacante",
+    "en": "Think like an attacker"
+  },
+  "summary": {
+    "es": "Qué se protege, de quién y por dónde entran.",
+    "en": "What to protect, from whom and where they get in."
+  },
+  "steps": [
+    {
+      "id": "default-passwords",
+      "kind": "concept",
+      "title": {
+        "es": "La botnet de las cámaras",
+        "en": "The botnet of cameras"
+      },
+      "narration": {
+        "es": "En 2016, Mirai tomó cientos de miles de cámaras y routers probando unas 60 contraseñas de fábrica, como admin/admin. Con ellos tumbó servicios de medio internet. El fallo no era de código: era una contraseña igual para todos.",
+        "en": "In 2016, Mirai took over hundreds of thousands of cameras and routers by trying some 60 factory passwords, such as admin/admin. With them it brought down services across half the internet. The flaw was not in the code: it was one password shared by all."
+      }
+    },
+    {
+      "id": "surface",
+      "kind": "match",
+      "title": {
+        "es": "¿Por dónde entran?",
+        "en": "Where do they get in?"
+      },
+      "narration": {
+        "es": "Une cada puerta con su cerradura.",
+        "en": "Match each door with its lock."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Contraseña de fábrica",
+              "en": "Factory password"
+            },
+            "right": {
+              "es": "Una distinta por aparato",
+              "en": "A different one per device"
+            }
+          },
+          {
+            "left": {
+              "es": "Mensajes sin cifrar",
+              "en": "Unencrypted messages"
+            },
+            "right": "TLS"
+          },
+          {
+            "left": {
+              "es": "Pines de debug abiertos",
+              "en": "Open debug pins"
+            },
+            "right": {
+              "es": "Bloquear SWD/JTAG al fabricar",
+              "en": "Lock SWD/JTAG at the factory"
+            }
+          },
+          {
+            "left": {
+              "es": "Firmware falso",
+              "en": "Fake firmware"
+            },
+            "right": {
+              "es": "Firma digital",
+              "en": "Digital signature"
+            }
+          },
+          {
+            "left": {
+              "es": "Claves en la Flash",
+              "en": "Keys in Flash"
+            },
+            "right": {
+              "es": "Cifrado de Flash",
+              "en": "Flash encryption"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "first-rules",
+      "kind": "concept",
+      "title": {
+        "es": "Lo mínimo",
+        "en": "The minimum"
+      },
+      "narration": {
+        "es": "La norma europea ETSI EN 303 645 empieza por tres reglas: nada de contraseñas universales, un canal para recibir avisos de fallos, y actualizaciones de seguridad durante un tiempo que le dices al cliente.",
+        "en": "The European standard ETSI EN 303 645 starts with three rules: no universal passwords, a channel to receive reports of flaws, and security updates for a period you tell the customer."
+      }
+    },
+    {
+      "id": "secret-in-code",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Pones la clave del servidor como texto en el firmware. ¿Quién puede leerla?",
+        "en": "You put the server key as text in the firmware. Who can read it?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Nadie, está compilada",
+            "en": "Nobody, it is compiled"
+          },
+          {
+            "es": "Quien lea la Flash o el archivo de actualización",
+            "en": "Anyone who reads the Flash or the update file"
+          },
+          {
+            "es": "Solo el fabricante del chip",
+            "en": "Only the chip maker"
+          },
+          {
+            "es": "Solo tú",
+            "en": "Only you"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Basta el comando strings. Una clave distinta por aparato limita el daño.",
+          "en": "The strings command is enough. A different key per device limits the damage."
+        }
+      }
+    }
+  ]
+}

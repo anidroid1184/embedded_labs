@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "arduino",
+  "stage": {
+    "es": "C y Arduino",
+    "en": "C and Arduino"
+  },
+  "title": {
+    "es": "Arduino por dentro",
+    "en": "Arduino, inside out"
+  },
+  "summary": {
+    "es": "La placa más popular para empezar, y lo que hace por debajo.",
+    "en": "The most popular board to start with, and what it does underneath."
+  },
+  "boss": {
+    "es": "Delay Congelado",
+    "en": "Frozen Delay"
+  },
+  "links": [
+    {
+      "title": "Curso de Arduino desde cero (freeCodeCamp)",
+      "url": "https://www.freecodecamp.org/espanol/news/curso-de-arduino-desde-cero/",
+      "kind": "video",
+      "lang": "es",
+      "note": {
+        "es": "Curso gratuito en video.",
+        "en": "Free video course."
+      }
+    },
+    {
+      "title": "Arduino UNO R3",
+      "url": "https://docs.arduino.cc/hardware/uno-rev3/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Ficha oficial, esquema y pines de la placa.",
+        "en": "Official page, schematic and pinout of the board."
+      }
+    },
+    {
+      "title": "Getting to know the UNO",
+      "url": "https://docs.arduino.cc/tutorials/uno-rev3/intro-to-board",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Primer programa en una placa real.",
+        "en": "First program on a real board."
+      }
+    },
+    {
+      "title": "Arduino course (Luis Llamas)",
+      "url": "https://www.luisllamas.es/en/starter-arduino-course",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "Decenas de artículos ordenados por tema.",
+        "en": "Dozens of articles sorted by topic."
+      }
+    },
+    {
+      "title": "Wokwi",
+      "url": "https://docs.wokwi.com",
+      "kind": "tool",
+      "lang": "en",
+      "note": {
+        "es": "Simula circuitos completos con Arduino y ESP32 en el navegador.",
+        "en": "Simulate full circuits with Arduino and ESP32 in the browser."
+      }
+    }
+  ]
+}

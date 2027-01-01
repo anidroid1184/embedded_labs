@@ -1,4 +1,131 @@
 /* Learning path */
+.path-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.path-stages button {
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg-panel);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.path-stages button:hover {
+  border-color: var(--cyan);
+}
+
+.path-stages span,
+.path-stage span {
+  color: var(--cyan);
+  font-family: var(--font-mono);
+}
+
+.path-stage {
+  margin: 3.5rem 0 0;
+  scroll-margin-top: 6rem;
+  font-size: 1.6rem;
+}
+
+.path-stage span {
+  display: block;
+  font-size: 1rem;
+}
+
+.home__path-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0.75rem 0 0;
+}
+
+.home__path-links a,
+.link-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cyan);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.unit-links {
+  margin-top: 1rem;
+}
+
+.unit-links summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--cyan);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.unit-links[open] .link-list {
+  max-height: 45vh;
+  overflow-y: auto;
+}
+
+.link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.link-list span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.path-unit__card .link-list p,
+.link-list p {
+  margin: 0;
+  color: var(--ink);
+}
+
+.library {
+  padding-block: 2rem 4rem;
+}
+
+.library h1 {
+  margin: 0;
+}
+
+.library > p {
+  max-width: 65ch;
+  color: var(--muted);
+}
+
+.library section {
+  padding: 1.25rem 0;
+  border-bottom: 2px solid var(--line);
+}
+
+.library h2 {
+  margin: 0 0 0.75rem;
+}
+
+.library .link-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem 2rem;
+}
+
+.library__stage {
+  margin: 1rem 0 0.25rem;
+  color: var(--amber);
+  font-weight: 600;
+}
 .home__path {
   scroll-margin-top: 5rem;
 }
@@ -40,7 +167,7 @@
   box-shadow: 8px 8px 0 var(--primary-deep);
 }
 
-.path-unit__card h3 {
+.path-unit__card h4 {
   margin: 0 0 0.5rem;
   font-size: 1.5rem;
   line-height: 1.2;

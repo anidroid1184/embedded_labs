@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000097",
+  "slug": "static-analysis",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Que lo revise una máquina",
+    "en": "Let a machine review it"
+  },
+  "summary": {
+    "es": "Avisos del compilador, análisis estático y MISRA C.",
+    "en": "Compiler warnings, static analysis and MISRA C."
+  },
+  "steps": [
+    {
+      "id": "warnings",
+      "kind": "concept",
+      "title": {
+        "es": "El compilador ya te avisa",
+        "en": "The compiler already warns you"
+      },
+      "narration": {
+        "es": "Con -Wall -Wextra -Werror, GCC señala variables sin usar, comparaciones raras y asignaciones dentro de un if, y no te deja seguir hasta arreglarlo. Es la mejora más barata que existe.",
+        "en": "With -Wall -Wextra -Werror, GCC points at unused variables, odd comparisons and assignments inside an if, and does not let you go on until you fix them. It is the cheapest improvement there is."
+      }
+    },
+    {
+      "id": "assign-if",
+      "kind": "debug",
+      "title": {
+        "es": "Un signo que falta",
+        "en": "A missing sign"
+      },
+      "narration": {
+        "es": "El motor solo debería arrancar cuando state vale 2. Arranca siempre.",
+        "en": "The motor should only start when state is 2. It always starts."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n\nint state = 0;\nint motor = 0;\n\nint main(void) {\n  if (state = 2) {\n    motor = 1;\n  }\n  printf(\"%d\\n\", motor);\n  return 0;\n}",
+        "goal": {
+          "output": "0"
+        },
+        "line": 7,
+        "fixes": [
+          "if (state == 2) {",
+          "if (state != 2) {",
+          "if (state = 0 || 1) {"
+        ],
+        "explanation": {
+          "es": "Un solo = asigna, y 2 cuenta como verdadero. -Wall lo habría señalado.",
+          "en": "A single = assigns, and 2 counts as true. -Wall would have pointed it out."
+        }
+      }
+    },
+    {
+      "id": "misra",
+      "kind": "concept",
+      "title": {
+        "es": "Reglas para coches y aviones",
+        "en": "Rules for cars and planes"
+      },
+      "narration": {
+        "es": "MISRA C es una lista de reglas que prohíbe las partes peligrosas de C: conversiones silenciosas, recursión, memoria dinámica o un switch sin default. La industria del automóvil la exige. Herramientas como Cppcheck o clang-tidy comprueban parte de ella.",
+        "en": "MISRA C is a list of rules that forbids the dangerous parts of C: silent conversions, recursion, dynamic memory or a switch with no default. The car industry requires it. Tools such as Cppcheck or clang-tidy check part of it."
+      }
+    },
+    {
+      "id": "misra-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Por qué MISRA evita malloc después del arranque?",
+        "en": "Why does MISRA avoid malloc after startup?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Es lento de escribir",
+            "en": "It is slow to type"
+          },
+          {
+            "es": "La memoria se fragmenta y un día falla",
+            "en": "Memory gets fragmented and one day it fails"
+          },
+          {
+            "es": "No existe en C",
+            "en": "It does not exist in C"
+          },
+          {
+            "es": "Gasta Flash",
+            "en": "It uses up Flash"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "En un equipo que corre años sin reiniciar, mejor reservar todo al empezar.",
+          "en": "On a device that runs for years without a restart, it is better to reserve everything at the start."
+        }
+      }
+    },
+    {
+      "id": "ci",
+      "kind": "concept",
+      "title": {
+        "es": "Cada cambio, todas las pruebas",
+        "en": "Every change, all the tests"
+      },
+      "narration": {
+        "es": "En integración continua, un servidor compila y prueba cada cambio que subes. Si algo se rompe, lo sabes en minutos y sabes qué cambio fue. Este mismo proyecto funciona así: míralo en la pestaña Actions de su repositorio.",
+        "en": "In continuous integration, a server builds and tests every change you push. If something breaks, you know in minutes, and you know which change did it. This very project works like that: see the Actions tab of its repository."
+      }
+    }
+  ]
+}

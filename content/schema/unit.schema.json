@@ -4,9 +4,11 @@
   "type": "object",
   "required": [
     "slug",
+    "stage",
     "title",
     "summary",
-    "boss"
+    "boss",
+    "links"
   ],
   "additionalProperties": false,
   "properties": {
@@ -26,6 +28,55 @@
     "boss": {
       "$ref": "#/$defs/localized",
       "description": "Name of the bug that guards the unit test."
+    },
+    "stage": {
+      "$ref": "#/$defs/localized",
+      "description": "Consecutive units with the same stage are shown together."
+    },
+    "links": {
+      "type": "array",
+      "minItems": 3,
+      "description": "Where to keep reading.",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "url",
+          "kind",
+          "lang",
+          "note"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "kind": {
+            "enum": [
+              "doc",
+              "book",
+              "video",
+              "tool",
+              "course"
+            ]
+          },
+          "lang": {
+            "enum": [
+              "es",
+              "en"
+            ],
+            "description": "Language of the page."
+          },
+          "note": {
+            "$ref": "#/$defs/localized"
+          }
+        }
+      }
     }
   },
   "$defs": {

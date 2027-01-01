@@ -4,7 +4,7 @@
   "slug": "base-conversion",
   "kind": "lesson",
   "status": "published",
-  "minutes": 6,
+  "minutes": 9,
   "title": {
     "es": "Convertir entre bases",
     "en": "Converting between bases"
@@ -214,6 +214,29 @@
           "es": "3×16 + 12 = 60. La C vale 12.",
           "en": "3×16 + 12 = 60. C is worth 12."
         }
+      }
+    },
+    {
+      "id": "print-binary",
+      "kind": "code",
+      "title": {
+        "es": "Ahora con código",
+        "en": "Now with code"
+      },
+      "narration": {
+        "es": "Imprime los 8 bits de 0xB2, del más alto al más bajo. Debe salir 10110010.",
+        "en": "Print the 8 bits of 0xB2, from highest to lowest. It must print 10110010."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t value = 0xB2;\n\nint main(void) {\n  for (int i = 7; i >= 0; i--) {\n    printf(\"%d\", 0);   // bit i of value\n  }\n  return 0;\n}",
+        "goal": {
+          "output": "10110010"
+        },
+        "hint": {
+          "es": "Desplaza value i lugares a la derecha y quédate con el bit más bajo: & 1.",
+          "en": "Shift value i places to the right and keep the lowest bit: & 1."
+        },
+        "solution": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t value = 0xB2;\n\nint main(void) {\n  for (int i = 7; i >= 0; i--) {\n    printf(\"%d\", (value >> i) & 1);\n  }\n  return 0;\n}"
       }
     }
   ]

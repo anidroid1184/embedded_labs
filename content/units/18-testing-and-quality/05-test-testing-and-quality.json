@@ -1,0 +1,181 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000099",
+  "slug": "test-testing-and-quality",
+  "kind": "test",
+  "status": "published",
+  "minutes": 5,
+  "title": {
+    "es": "Jefe de la unidad",
+    "en": "Unit boss"
+  },
+  "summary": {
+    "es": "Atrapa los errores antes que ellos a ti.",
+    "en": "Catch the bugs before they catch you."
+  },
+  "steps": [
+    {
+      "id": "t-first",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Arreglas un error. ¿Qué escribes para que no vuelva?",
+        "en": "You fix a bug. What do you write so it does not come back?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Un comentario triste",
+            "en": "A sad comment"
+          },
+          {
+            "es": "Una prueba que falla sin el arreglo",
+            "en": "A test that fails without the fix"
+          },
+          {
+            "es": "Un delay",
+            "en": "A delay"
+          },
+          {
+            "es": "Nada",
+            "en": "Nothing"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Se llama prueba de regresión.",
+          "en": "It is called a regression test."
+        }
+      }
+    },
+    {
+      "id": "t-clamp",
+      "kind": "code",
+      "title": {
+        "es": "Que pasen los bordes",
+        "en": "Make the edges pass"
+      },
+      "narration": {
+        "es": "Completa clamp, de 0 a 100, para que las cuatro pruebas digan PASS.",
+        "en": "Complete clamp, from 0 to 100, so the four tests say PASS."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n\nint clamp(int value) {\n  if (value > 100) return 100;\n  return value;\n}\n\nvoid expect_equal(int expected, int actual) {\n  printf(expected == actual ? \"PASS\\n\" : \"FAIL\\n\");\n}\n\nint main(void) {\n  expect_equal(0, clamp(-1));\n  expect_equal(0, clamp(0));\n  expect_equal(100, clamp(100));\n  expect_equal(100, clamp(101));\n  return 0;\n}",
+        "goal": {
+          "output": "PASS\nPASS\nPASS\nPASS"
+        },
+        "hint": {
+          "es": "Falta el borde de abajo.",
+          "en": "The lower edge is missing."
+        },
+        "solution": "#include <stdio.h>\n\nint clamp(int value) {\n  if (value < 0) return 0;\n  if (value > 100) return 100;\n  return value;\n}\n\nvoid expect_equal(int expected, int actual) {\n  printf(expected == actual ? \"PASS\\n\" : \"FAIL\\n\");\n}\n\nint main(void) {\n  expect_equal(0, clamp(-1));\n  expect_equal(0, clamp(0));\n  expect_equal(100, clamp(100));\n  expect_equal(100, clamp(101));\n  return 0;\n}"
+      }
+    },
+    {
+      "id": "t-switch",
+      "kind": "debug",
+      "title": {
+        "es": "El caso que se cuela",
+        "en": "The case that slips through"
+      },
+      "narration": {
+        "es": "Con mode = 1 debería imprimir «slow». Imprime «fast».",
+        "en": "With mode = 1 it should print “slow”. It prints “fast”."
+      },
+      "debug": {
+        "source": "#include <stdio.h>\n\nint mode = 1;\nconst char *speed = \"off\";\n\nint main(void) {\n  switch (mode) {\n    case 1:\n      speed = \"slow\";\n    case 2:\n      speed = \"fast\";\n      break;\n  }\n  printf(\"%s\\n\", speed);\n  return 0;\n}",
+        "goal": {
+          "output": "slow"
+        },
+        "line": 9,
+        "fixes": [
+          "speed = \"slow\"; break;",
+          "speed = \"fast\"; break;",
+          "speed == \"slow\";"
+        ],
+        "explanation": {
+          "es": "Sin break, el switch sigue en el caso siguiente. MISRA y -Wextra lo señalan.",
+          "en": "Without break, the switch carries on into the next case. MISRA and -Wextra point it out."
+        }
+      }
+    },
+    {
+      "id": "t-tools",
+      "kind": "match",
+      "title": {
+        "es": "La herramienta justa",
+        "en": "The right tool"
+      },
+      "narration": {
+        "es": "Une cada necesidad con su herramienta.",
+        "en": "Match each need with its tool."
+      },
+      "match": {
+        "pairs": [
+          {
+            "left": {
+              "es": "Probar una función",
+              "en": "Test a function"
+            },
+            "right": "Unity"
+          },
+          {
+            "left": {
+              "es": "Buscar errores sin ejecutar",
+              "en": "Look for bugs without running"
+            },
+            "right": "Cppcheck"
+          },
+          {
+            "left": {
+              "es": "Compilar cada cambio",
+              "en": "Build every change"
+            },
+            "right": {
+              "es": "Integración continua",
+              "en": "Continuous integration"
+            }
+          },
+          {
+            "left": {
+              "es": "Ver una señal en el cable",
+              "en": "See a signal on the wire"
+            },
+            "right": {
+              "es": "Analizador lógico",
+              "en": "Logic analyzer"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "t-version",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Agregas una función nueva y todo lo anterior sigue igual. De 1.6.3 pasas a…",
+        "en": "You add a new feature and everything else stays the same. From 1.6.3 you go to…"
+      },
+      "quiz": {
+        "choices": [
+          "1.6.4",
+          "1.7.0",
+          "2.0.0",
+          "1.6.3"
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Cambia el segundo número y el tercero vuelve a 0.",
+          "en": "The second number changes and the third goes back to 0."
+        }
+      }
+    }
+  ]
+}

@@ -24,6 +24,9 @@ async def test_course_lists_units_and_lessons_in_order(client):
     assert "step-check" in units[1]["lessons"][0]["gradedIds"]
     assert "step-and" not in units[1]["lessons"][0]["gradedIds"]
     assert units[0]["boss"]
+    assert units[0]["stage"] == "Bases digitales"
+    assert units[0]["links"][0]["url"].startswith("https://")
+    assert isinstance(units[0]["links"][0]["note"], str)
 
 
 @pytest.mark.parametrize(

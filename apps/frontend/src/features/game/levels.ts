@@ -8,6 +8,7 @@ const LEVELS = [
   { name: 'Kilobyte', from: 2048 },
   { name: 'Megabyte', from: 4096 },
   { name: 'Gigabyte', from: 8192 },
+  { name: 'Terabyte', from: 16384 },
 ]
 
 export function levelFor(xp: number) {

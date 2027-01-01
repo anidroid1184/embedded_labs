@@ -490,7 +490,9 @@ export function parse(source: string): CProgram {
     }
     if (!isType()) fail()
     const start = at
+    const known = new Map(constants)
     const { type } = baseType()
+    if (text === 'enum' && take(';')) continue // only names constants
     const returns = pointers(type)
     if (peek().kind === 'name' && isNext('(', 1)) {
       const functionName = name()
@@ -509,7 +511,10 @@ export function parse(source: string): CProgram {
       functions.set(functionName, { name: functionName, returns, params, body: block(), line })
       continue
     }
+    // It was a variable: read the line again from the beginning
     at = start
+    constants.clear()
+    known.forEach((value, constant) => constants.set(constant, value))
     globals.push(...declarations())
   }
   if (!functions.has('main') && !functions.has('loop')) throw new CError('main', 1)

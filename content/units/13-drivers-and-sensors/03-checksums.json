@@ -1,0 +1,145 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000042",
+  "slug": "checksums",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Sumas de verificación y CRC",
+    "en": "Checksums and CRC"
+  },
+  "summary": {
+    "es": "Detectar que un bit cambió en el camino.",
+    "en": "Detect that a bit changed along the way."
+  },
+  "steps": [
+    {
+      "id": "noise",
+      "kind": "concept",
+      "title": {
+        "es": "Los cables mienten",
+        "en": "Wires lie"
+      },
+      "narration": {
+        "es": "Un motor cercano puede cambiar un bit en pleno viaje. Quien envía agrega un byte calculado a partir de los datos. Quien recibe repite la cuenta y compara.",
+        "en": "A nearby motor can flip a bit in mid-flight. The sender adds a byte calculated from the data. The receiver repeats the sum and compares."
+      }
+    },
+    {
+      "id": "xor-checksum",
+      "kind": "bit_op",
+      "title": {
+        "es": "La más sencilla: XOR",
+        "en": "The simplest: XOR"
+      },
+      "narration": {
+        "es": "Aplica XOR a todos los bytes. Para 0x3C y 0x5A el control es 0x66. Si haces XOR de los tres, el resultado debe ser 0.",
+        "en": "XOR all the bytes. For 0x3C and 0x5A the check is 0x66. XOR the three together and the result must be 0."
+      },
+      "visual": {
+        "bitWidth": 8,
+        "operator": "XOR",
+        "a": 60,
+        "b": 90
+      }
+    },
+    {
+      "id": "find-check",
+      "kind": "challenge",
+      "title": {
+        "es": "Calcula el control",
+        "en": "Work out the check"
+      },
+      "narration": {
+        "es": "Vas a enviar 0xF0 y 0x3C. Escribe el byte de control XOR.",
+        "en": "You are sending 0xF0 and 0x3C. Write the XOR check byte."
+      },
+      "challenge": {
+        "bitWidth": 8,
+        "start": 0,
+        "target": 204,
+        "hint": {
+          "es": "Pon 1 donde los dos bytes sean distintos.",
+          "en": "Put a 1 where the two bytes differ."
+        }
+      }
+    },
+    {
+      "id": "crc",
+      "kind": "concept",
+      "title": {
+        "es": "Por qué existe el CRC",
+        "en": "Why CRC exists"
+      },
+      "narration": {
+        "es": "Si dos bytes se cambian de orden, el XOR no se entera. El CRC mezcla cada bit con su posición usando desplazamientos y XOR, y detecta muchos más errores. Muchos chips lo calculan por hardware.",
+        "en": "If two bytes swap places, XOR does not notice. CRC mixes each bit with its position using shifts and XOR, and catches many more errors. Many chips compute it in hardware."
+      },
+      "code": {
+        "language": "c",
+        "source": "uint8_t crc8(const uint8_t *p, size_t n) {\n    uint8_t crc = 0;\n    while (n--) {\n        crc ^= *p++;\n        for (int i = 0; i < 8; i++)\n            crc = (crc & 0x80) ? (crc << 1) ^ 0x07 : crc << 1;\n    }\n    return crc;\n}"
+      }
+    },
+    {
+      "id": "crc-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Recibes un mensaje y el control no coincide. ¿Qué haces?",
+        "en": "You receive a message and the check does not match. What do you do?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Usarlo de todas formas",
+            "en": "Use it anyway"
+          },
+          {
+            "es": "Descartarlo y pedirlo otra vez",
+            "en": "Drop it and ask for it again"
+          },
+          {
+            "es": "Corregir el último bit",
+            "en": "Fix the last bit"
+          },
+          {
+            "es": "Reiniciar el micro",
+            "en": "Reset the micro"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "El control dice que hay un error, no dónde está.",
+          "en": "The check says there is an error, not where it is."
+        }
+      }
+    },
+    {
+      "id": "xor-sum",
+      "kind": "code",
+      "title": {
+        "es": "Calcula el tuyo",
+        "en": "Work out your own"
+      },
+      "narration": {
+        "es": "Haz el XOR de los cuatro bytes. Debe imprimir 08.",
+        "en": "XOR the four bytes. It must print 08."
+      },
+      "program": {
+        "source": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t data[4] = {0x01, 0x02, 0x04, 0x0F};\n\nint main(void) {\n  uint8_t sum = 0;\n  for (int i = 0; i < 4; i++) {\n    sum = data[i];\n  }\n  printf(\"%02X\\n\", sum);\n  return 0;\n}",
+        "goal": {
+          "output": "08"
+        },
+        "hint": {
+          "es": "sum ^= data[i]; acumula en vez de reemplazar.",
+          "en": "sum ^= data[i]; builds up instead of replacing."
+        },
+        "solution": "#include <stdio.h>\n#include <stdint.h>\n\nuint8_t data[4] = {0x01, 0x02, 0x04, 0x0F};\n\nint main(void) {\n  uint8_t sum = 0;\n  for (int i = 0; i < 4; i++) {\n    sum ^= data[i];\n  }\n  printf(\"%02X\\n\", sum);\n  return 0;\n}"
+      }
+    }
+  ]
+}

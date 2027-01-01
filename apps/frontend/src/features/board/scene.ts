@@ -24,14 +24,17 @@ import { ON_BOARD_LED, type Board, type BoardPart } from './boards'
 const THICKNESS = 1.6
 const SELECTED = new Color('#00e5ff')
 const BLACK = new Color('#000000')
-const LED_COLORS = ['#ff3333', '#00ff41', '#ffb000', '#00e5ff']
+const LED_COLORS = ['#ff3333', '#ffb000', '#00ff41', '#00e5ff']
+
+/** A GPIO and its level, from 0 to 255. */
+export type PinLevel = [gpio: number, level: number]
 /** Pixels of the printed drawing per millimeter. */
 const PRINT = 24
 
 export type BoardScene = {
   select: (id: string | null) => void
-  /** Levels from 0 to 255 by GPIO. Each one gets an LED on its pin. */
-  light: (levels: Record<number, number>) => void
+  /** Each pin gets an LED, with a color by its place in the list. */
+  light: (levels: PinLevel[]) => void
   turn: (dx: number, dy: number) => void
   zoom: (factor: number) => void
   view: (name: 'top' | 'side') => void
@@ -175,7 +178,7 @@ export function createScene(canvas: HTMLCanvasElement, board: Board): BoardScene
   })
 
   // --- LEDs
-  const bulbs = new Map<number, { glass: Mesh<SphereGeometry, MeshStandardMaterial>; glow: PointLight; color: Color }>()
+  const bulbs = new Map<number, { glass: MeshStandardMaterial; glow: PointLight; color: Color }>()
 
   function bulbFor(gpio: number) {
     const saved = bulbs.get(gpio)
@@ -188,10 +191,12 @@ export function createScene(canvas: HTMLCanvasElement, board: Board): BoardScene
     const color = new Color(LED_COLORS[bulbs.size % LED_COLORS.length])
     const wire = add(group, new CylinderGeometry(0.25, 0.25, 6, 8), { color: '#cfd5db', metalness: 0.8, roughness: 0.3 })
     wire.position.y = 3
-    const base = add(group, new CylinderGeometry(2, 2, 3.4, 24), { color, transparent: true, opacity: 0.8 })
-    base.position.y = 7
-    const glass = add(group, new SphereGeometry(2, 24, 16), { color, transparent: true, opacity: 0.88 }) as Mesh<SphereGeometry, MeshStandardMaterial>
-    glass.position.y = 8.7
+    const glass = new MeshStandardMaterial({ transparent: true, opacity: 0.88 })
+    const body = new Mesh(new CylinderGeometry(2, 2, 3.4, 24), glass)
+    body.position.y = 7
+    const dome = new Mesh(new SphereGeometry(2, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), glass)
+    dome.position.y = 8.7
+    group.add(body, dome)
     const glow = new PointLight(color, 0, 60, 1.4)
     glow.position.y = 10
     group.add(glow)
@@ -250,18 +255,18 @@ export function createScene(canvas: HTMLCanvasElement, board: Board): BoardScene
       update()
     },
     light(levels) {
-      for (const [gpio, level] of Object.entries(levels)) {
+      for (const [gpio, level] of levels) {
         const strength = level / 255
-        const own = ON_BOARD_LED[board.id] === Number(gpio) ? meshes.get('led') : undefined
+        const own = ON_BOARD_LED[board.id] === gpio ? meshes.get('led') : undefined
         if (own) {
           own.material.emissive.copy(own.material.color)
           own.material.emissiveIntensity = strength * 3
         }
-        const bulb = bulbFor(Number(gpio))
+        const bulb = bulbFor(gpio)
         if (!bulb) continue
-        bulb.glass.material.color.copy(bulb.color).multiplyScalar(0.25 + strength * 0.75)
-        bulb.glass.material.emissive.copy(bulb.color)
-        bulb.glass.material.emissiveIntensity = strength * 2.2
+        bulb.glass.color.copy(bulb.color).multiplyScalar(0.18 + strength * 0.82)
+        bulb.glass.emissive.copy(bulb.color)
+        bulb.glass.emissiveIntensity = strength * 2.2
         bulb.glow.intensity = strength * 260
       }
       update()

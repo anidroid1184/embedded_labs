@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "esp32",
+  "stage": {
+    "es": "Conectados",
+    "en": "Connected"
+  },
+  "title": {
+    "es": "ESP32",
+    "en": "ESP32"
+  },
+  "summary": {
+    "es": "Dos núcleos, Wi-Fi y Bluetooth por el precio de un café.",
+    "en": "Two cores, Wi-Fi and Bluetooth for the price of a coffee."
+  },
+  "boss": {
+    "es": "Brownout",
+    "en": "Brownout"
+  },
+  "links": [
+    {
+      "title": "ESP32-DevKitC",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Guía oficial de la placa que ves en 3D.",
+        "en": "Official guide to the board you see in 3D."
+      }
+    },
+    {
+      "title": "ESP32 with Arduino (Luis Llamas)",
+      "url": "https://www.luisllamas.es/en/programming-guide-for-esp32-in-arduino-environment",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "Curso completo de ESP32 con el entorno de Arduino.",
+        "en": "A full ESP32 course with the Arduino environment."
+      }
+    },
+    {
+      "title": "Kit de ESP32 (SunFounder)",
+      "url": "https://docs.sunfounder.com/projects/esp32-starter-kit/es/latest/arduino_video_course/arduino_video_course.html",
+      "kind": "video",
+      "lang": "es",
+      "note": {
+        "es": "Lecciones en video con circuitos sencillos.",
+        "en": "Video lessons with simple circuits."
+      }
+    },
+    {
+      "title": "250+ ESP32 Projects",
+      "url": "https://randomnerdtutorials.com/projects-esp32/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Proyectos para cuando quieras construir algo.",
+        "en": "Projects for when you want to build something."
+      }
+    },
+    {
+      "title": "ESP32 in Wokwi",
+      "url": "https://docs.espressif.com/projects/arduino-esp32/en/latest/third_party/wokwi.html",
+      "kind": "tool",
+      "lang": "en",
+      "note": {
+        "es": "Simular un ESP32 sin tenerlo.",
+        "en": "Simulate an ESP32 without having one."
+      }
+    }
+  ]
+}

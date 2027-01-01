@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "real-time",
+  "stage": {
+    "es": "Firmware profesional",
+    "en": "Professional firmware"
+  },
+  "title": {
+    "es": "Sistemas en tiempo real",
+    "en": "Real-time systems"
+  },
+  "summary": {
+    "es": "Varias tareas que compiten, y cómo hacer que cooperen.",
+    "en": "Several tasks that compete, and how to make them cooperate."
+  },
+  "boss": {
+    "es": "Condición de Carrera",
+    "en": "Race Condition"
+  },
+  "links": [
+    {
+      "title": "FreeRTOS Kernel Book",
+      "url": "https://github.com/FreeRTOS/FreeRTOS-Kernel-Book/blob/main/toc.md",
+      "kind": "book",
+      "lang": "en",
+      "note": {
+        "es": "El libro oficial, gratuito.",
+        "en": "The official book, for free."
+      }
+    },
+    {
+      "title": "FreeRTOS kernel fundamentals",
+      "url": "https://docs.aws.amazon.com/freertos/latest/userguide/dev-guide-freertos-kernel.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Resumen corto de tareas, colas y semáforos.",
+        "en": "A short summary of tasks, queues and semaphores."
+      }
+    },
+    {
+      "title": "The Architecture of FreeRTOS",
+      "url": "https://aosabook.org/en/v2/freertos.html",
+      "kind": "book",
+      "lang": "en",
+      "note": {
+        "es": "Cómo está hecho por dentro.",
+        "en": "How it is built inside."
+      }
+    },
+    {
+      "title": "ISR golden rules in FreeRTOS",
+      "url": "https://www.luisllamas.es/en/freertos-interrupts-isr-golden-rules",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Qué puedes llamar desde una interrupción.",
+        "en": "What you can call from an interrupt."
+      }
+    }
+  ]
+}

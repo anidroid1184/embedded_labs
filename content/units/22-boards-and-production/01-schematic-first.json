@@ -1,0 +1,191 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000115",
+  "slug": "schematic-first",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Primero el esquema",
+    "en": "The schematic first"
+  },
+  "summary": {
+    "es": "El circuito mínimo que necesita cualquier microcontrolador.",
+    "en": "The minimum circuit any microcontroller needs."
+  },
+  "steps": [
+    {
+      "id": "flow",
+      "kind": "order",
+      "title": {
+        "es": "De la idea a la placa",
+        "en": "From idea to board"
+      },
+      "narration": {
+        "es": "Ordena el trabajo en KiCad.",
+        "en": "Order the work in KiCad."
+      },
+      "order": {
+        "lines": [
+          {
+            "es": "Dibujar el esquema",
+            "en": "Draw the schematic"
+          },
+          {
+            "es": "Asignar una huella a cada pieza",
+            "en": "Assign a footprint to each part"
+          },
+          {
+            "es": "Colocar las piezas",
+            "en": "Place the parts"
+          },
+          {
+            "es": "Trazar las pistas",
+            "en": "Route the tracks"
+          },
+          {
+            "es": "Pasar las reglas (DRC)",
+            "en": "Run the rules (DRC)"
+          },
+          {
+            "es": "Exportar los Gerber",
+            "en": "Export the Gerbers"
+          }
+        ],
+        "explanation": {
+          "es": "Un error en el esquema cuesta un minuto. El mismo error en la placa cuesta semanas.",
+          "en": "A mistake in the schematic costs a minute. The same mistake on the board costs weeks."
+        }
+      }
+    },
+    {
+      "id": "minimum",
+      "kind": "concept",
+      "title": {
+        "es": "Lo que nunca falta",
+        "en": "What is always there"
+      },
+      "narration": {
+        "es": "Mira las placas 3D del laboratorio: todas tienen estas cinco cosas alrededor del chip.",
+        "en": "Look at the 3D boards in the lab: they all have these five things around the chip."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Bloque",
+            "en": "Block"
+          },
+          {
+            "es": "Para qué",
+            "en": "What for"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "es": "Regulador",
+              "en": "Regulator"
+            },
+            {
+              "es": "un voltaje estable",
+              "en": "a stable voltage"
+            }
+          ],
+          [
+            {
+              "es": "Condensadores de 100 nF",
+              "en": "100 nF capacitors"
+            },
+            {
+              "es": "energía al lado del chip",
+              "en": "energy next to the chip"
+            }
+          ],
+          [
+            {
+              "es": "Reset con pull-up",
+              "en": "Reset with pull-up"
+            },
+            {
+              "es": "que no se reinicie solo",
+              "en": "so it does not restart by itself"
+            }
+          ],
+          [
+            {
+              "es": "Cristal",
+              "en": "Crystal"
+            },
+            {
+              "es": "un reloj exacto",
+              "en": "an exact clock"
+            }
+          ],
+          [
+            {
+              "es": "Conector de programación",
+              "en": "Programming connector"
+            },
+            {
+              "es": "SWD o UART",
+              "en": "SWD or UART"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pico-swd",
+      "kind": "board",
+      "title": {
+        "es": "¿Por dónde se depura?",
+        "en": "Where do you debug?"
+      },
+      "narration": {
+        "es": "En la Pico, encuentra el conector que usa un depurador. En tu placa, ponlo siempre: cuesta centavos y salva días.",
+        "en": "On the Pico, find the connector a debugger uses. On your board, always add one: it costs cents and saves days."
+      },
+      "board": {
+        "board": "pico",
+        "part": "swd"
+      }
+    },
+    {
+      "id": "test-points",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué es un punto de prueba?",
+        "en": "What is a test point?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Un círculo de cobre donde apoyar la punta del osciloscopio",
+            "en": "A copper circle to rest the oscilloscope probe on"
+          },
+          {
+            "es": "Un LED",
+            "en": "An LED"
+          },
+          {
+            "es": "Un tornillo",
+            "en": "A screw"
+          },
+          {
+            "es": "Una nota en el esquema",
+            "en": "A note on the schematic"
+          }
+        ],
+        "answer": 0,
+        "explanation": {
+          "es": "Ponlos en la alimentación, el reset y los buses. En fábrica también los usan.",
+          "en": "Put them on the supply, the reset and the buses. The factory uses them too."
+        }
+      }
+    }
+  ]
+}

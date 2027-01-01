@@ -1,0 +1,139 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000123",
+  "slug": "build-systems",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 6,
+  "title": {
+    "es": "Construir tu propio Linux",
+    "en": "Build your own Linux"
+  },
+  "summary": {
+    "es": "Buildroot, Yocto y cómo actualizar sin sustos.",
+    "en": "Buildroot, Yocto and how to update without scares."
+  },
+  "steps": [
+    {
+      "id": "why-build",
+      "kind": "concept",
+      "title": {
+        "es": "Solo lo que necesitas",
+        "en": "Only what you need"
+      },
+      "narration": {
+        "es": "Una distribución de escritorio ocupa gigabytes. Con Buildroot o Yocto describes tu sistema en archivos y obtienes una imagen de pocos megabytes, igual cada vez que la construyes.",
+        "en": "A desktop distribution takes gigabytes. With Buildroot or Yocto you describe your system in files and get an image of a few megabytes, the same every time you build it."
+      },
+      "table": {
+        "columns": [
+          "",
+          "Buildroot",
+          "Yocto"
+        ],
+        "rows": [
+          [
+            {
+              "es": "Para empezar",
+              "en": "To start"
+            },
+            {
+              "es": "una tarde",
+              "en": "an afternoon"
+            },
+            {
+              "es": "semanas",
+              "en": "weeks"
+            }
+          ],
+          [
+            {
+              "es": "Ideal para",
+              "en": "Best for"
+            },
+            {
+              "es": "un producto pequeño",
+              "en": "one small product"
+            },
+            {
+              "es": "familias de productos",
+              "en": "product families"
+            }
+          ],
+          [
+            {
+              "es": "Configuración",
+              "en": "Configuration"
+            },
+            "menuconfig",
+            {
+              "es": "capas y recetas",
+              "en": "layers and recipes"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cross",
+      "kind": "concept",
+      "title": {
+        "es": "Compilar para otro",
+        "en": "Compiling for another"
+      },
+      "narration": {
+        "es": "Tu computador es x86 y la placa es ARM. Un compilador cruzado corre en uno y produce programas para el otro. Se reconoce por el prefijo: arm-linux-gnueabihf-gcc.",
+        "en": "Your computer is x86 and the board is ARM. A cross compiler runs on one and produces programs for the other. You recognize it by its prefix: arm-linux-gnueabihf-gcc."
+      }
+    },
+    {
+      "id": "exec-format",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "Copias tu programa a la placa y dice «Exec format error». ¿Por qué?",
+        "en": "You copy your program to the board and it says “Exec format error”. Why?"
+      },
+      "quiz": {
+        "choices": [
+          {
+            "es": "Falta memoria",
+            "en": "Not enough memory"
+          },
+          {
+            "es": "Lo compilaste para x86",
+            "en": "You compiled it for x86"
+          },
+          {
+            "es": "El archivo tiene otro nombre",
+            "en": "The file has another name"
+          },
+          {
+            "es": "Falta un punto y coma",
+            "en": "A semicolon is missing"
+          }
+        ],
+        "answer": 1,
+        "explanation": {
+          "es": "Usa el compilador cruzado. El comando file te dice para qué procesador es un programa.",
+          "en": "Use the cross compiler. The file command tells you which processor a program is for."
+        }
+      }
+    },
+    {
+      "id": "read-only",
+      "kind": "concept",
+      "title": {
+        "es": "Raíz de solo lectura",
+        "en": "Read-only root"
+      },
+      "narration": {
+        "es": "A un aparato le quitan la energía sin avisar. Monta el sistema en solo lectura, guarda los datos en otra partición y actualiza con dos copias, como en la unidad de seguridad. Así un apagón nunca lo deja sin arrancar.",
+        "en": "A device gets unplugged without warning. Mount the system read-only, keep the data on another partition and update with two copies, as in the security unit. That way a power cut never leaves it unable to start."
+      }
+    }
+  ]
+}

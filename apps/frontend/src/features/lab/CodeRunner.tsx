@@ -2,6 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 
 import { useLocale } from '@/shared/i18n'
 import { BoardView } from '@/features/board/BoardView'
+import type { PinLevel } from '@/features/board/scene'
 import { BOARD_RULES, CError, checkProgram, type BoardId, type CGoal, type InputEvent } from '@/shared/minic'
 import { CodeEditor } from './CodeEditor'
 import { CodeView } from './CodeView'
@@ -34,13 +35,13 @@ export function CodeRunner(props: CodeRunnerProps) {
   const { status, pins } = machine
   const error = machine.error ?? checkError
 
-  // A new object only when a level changes, so the 3D view redraws only then
+  // A new list only when a level changes, so the 3D view redraws only then
   const levelsKey = pins
     .filter(({ mode }) => mode === 'output')
     .map(({ gpio, level }) => `${gpio}:${level}`)
     .join()
   const levels = useMemo(
-    () => Object.fromEntries(levelsKey ? levelsKey.split(',').map((pair) => pair.split(':').map(Number)) : []),
+    () => (levelsKey ? levelsKey.split(',').map((pair) => pair.split(':').map(Number) as PinLevel) : []),
     [levelsKey],
   )
 

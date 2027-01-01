@@ -3,17 +3,17 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { useLocale } from '@/shared/i18n'
 import { BOARDS } from './boards'
 import type { BoardId } from '@/shared/minic'
-import type { BoardScene } from './scene'
+import type { BoardScene, PinLevel } from './scene'
 
 type BoardViewProps = {
   board: BoardId
-  /** Output level of each GPIO, 0 to 255. */
-  levels?: Record<number, number>
+  /** The output pins, in the order the program set them up. */
+  levels?: PinLevel[]
   selected?: string | null
   onPick?: (id: string) => void
 }
 
-const NO_LEVELS = {}
+const NO_LEVELS: PinLevel[] = []
 /** A finger that moves less than this is a tap, not a turn. */
 const TAP = 8
 

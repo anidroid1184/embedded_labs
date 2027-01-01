@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "power-and-clocks",
+  "stage": {
+    "es": "Firmware profesional",
+    "en": "Professional firmware"
+  },
+  "title": {
+    "es": "Energía y relojes",
+    "en": "Power and clocks"
+  },
+  "summary": {
+    "es": "Hacer más con menos corriente.",
+    "en": "Do more with less current."
+  },
+  "boss": {
+    "es": "Vampiro de Batería",
+    "en": "Battery Vampire"
+  },
+  "links": [
+    {
+      "title": "Introduction to low power with STM32",
+      "url": "https://wiki.st.com/stm32mcu/wiki/Introduction_to_Low_power_with_STM32",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Los modos de bajo consumo, del fabricante.",
+        "en": "The low-power modes, from the vendor."
+      }
+    },
+    {
+      "title": "STM32 Low Power Modes",
+      "url": "https://deepbluembedded.com/stm32-low-power-modes-ultimate-guide/",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Guía larga con mediciones.",
+        "en": "A long guide with measurements."
+      }
+    },
+    {
+      "title": "Sleep Modes (ESP-IDF)",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/system/sleep_modes.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Cómo duerme un chip con radio.",
+        "en": "How a chip with a radio sleeps."
+      }
+    }
+  ]
+}

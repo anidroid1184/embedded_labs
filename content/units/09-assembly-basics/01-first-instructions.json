@@ -1,0 +1,149 @@
+{
+  "$schema": "../../schema/lesson.schema.json",
+  "id": "00000000-0000-4000-8000-000000000080",
+  "slug": "first-instructions",
+  "kind": "lesson",
+  "status": "published",
+  "minutes": 7,
+  "title": {
+    "es": "Tus primeras instrucciones",
+    "en": "Your first instructions"
+  },
+  "summary": {
+    "es": "Qué es un registro del procesador y cómo se mueve un número.",
+    "en": "What a processor register is and how to move a number."
+  },
+  "steps": [
+    {
+      "id": "why-asm",
+      "kind": "concept",
+      "title": {
+        "es": "¿Para qué, si existe C?",
+        "en": "Why, if C exists?"
+      },
+      "narration": {
+        "es": "Casi nunca escribirás un programa entero en ensamblador. Pero lo leerás: al depurar un HardFault, al ver qué hizo el compilador o al entender el arranque del chip. Aquí usamos ARM, el de la Pico y los STM32.",
+        "en": "You will almost never write a whole program in assembly. But you will read it: when debugging a HardFault, when checking what the compiler did, or when understanding how the chip starts. Here we use ARM, as in the Pico and the STM32."
+      }
+    },
+    {
+      "id": "sixteen",
+      "kind": "concept",
+      "title": {
+        "es": "Dieciséis cajones",
+        "en": "Sixteen drawers"
+      },
+      "narration": {
+        "es": "El procesador solo hace cuentas con lo que tiene en sus 16 registros, de 32 bits cada uno. r0 a r12 son para trabajar. Los otros tres tienen oficio fijo.",
+        "en": "The processor only computes with what is in its 16 registers, 32 bits each. r0 to r12 are for work. The other three have a fixed job."
+      },
+      "table": {
+        "columns": [
+          {
+            "es": "Registro",
+            "en": "Register"
+          },
+          {
+            "es": "Oficio",
+            "en": "Job"
+          }
+        ],
+        "rows": [
+          [
+            "r0–r12",
+            {
+              "es": "datos",
+              "en": "data"
+            }
+          ],
+          [
+            "sp (r13)",
+            {
+              "es": "cima de la pila",
+              "en": "top of the stack"
+            }
+          ],
+          [
+            "lr (r14)",
+            {
+              "es": "a dónde volver",
+              "en": "where to return"
+            }
+          ],
+          [
+            "pc (r15)",
+            {
+              "es": "qué instrucción sigue",
+              "en": "which instruction is next"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "watch-add",
+      "kind": "asm_run",
+      "title": {
+        "es": "Míralo avanzar",
+        "en": "Watch it move"
+      },
+      "narration": {
+        "es": "Una instrucción hace una sola cosa. El destino va primero. Pulsa «Un paso» y mira los registros: los que cambian se ponen en verde.",
+        "en": "An instruction does just one thing. The destination goes first. Press “One step” and watch the registers: the ones that change turn green."
+      },
+      "asm": {
+        "source": "main:\n    mov  r0, #5        @ r0 = 5\n    mov  r1, #3        @ r1 = 3\n    add  r2, r0, r1    @ r2 = r0 + r1\n    sub  r3, r0, #1    @ r3 = r0 - 1"
+      }
+    },
+    {
+      "id": "your-sum",
+      "kind": "asm",
+      "title": {
+        "es": "Escribe la tuya",
+        "en": "Write your own"
+      },
+      "narration": {
+        "es": "Deja en r2 el resultado de 12 + 30.",
+        "en": "Leave the result of 12 + 30 in r2."
+      },
+      "asm": {
+        "source": "main:\n    mov  r0, #12\n    @ two lines missing",
+        "goal": {
+          "regs": {
+            "r2": 42
+          }
+        },
+        "hint": {
+          "es": "Un mov para el 30 y un add con destino r2.",
+          "en": "One mov for the 30 and one add with destination r2."
+        },
+        "solution": "main:\n    mov  r0, #12\n    mov  r1, #30\n    add  r2, r0, r1"
+      }
+    },
+    {
+      "id": "dest-quiz",
+      "kind": "quiz",
+      "title": {
+        "es": "Compruébalo",
+        "en": "Check yourself"
+      },
+      "narration": {
+        "es": "¿Qué hace sub r4, r1, r2?",
+        "en": "What does sub r4, r1, r2 do?"
+      },
+      "quiz": {
+        "choices": [
+          "r1 = r4 − r2",
+          "r2 = r1 − r4",
+          "r4 = r1 − r2",
+          "r4 = r2 − r1"
+        ],
+        "answer": 2,
+        "explanation": {
+          "es": "El destino va primero y el orden de la resta se respeta.",
+          "en": "The destination comes first, and the order of the subtraction is kept."
+        }
+      }
+    }
+  ]
+}

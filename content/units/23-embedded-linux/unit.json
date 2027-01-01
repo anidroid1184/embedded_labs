@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/unit.schema.json",
+  "slug": "embedded-linux",
+  "stage": {
+    "es": "Del prototipo al producto",
+    "en": "From prototype to product"
+  },
+  "title": {
+    "es": "Linux embebido",
+    "en": "Embedded Linux"
+  },
+  "summary": {
+    "es": "Cuando un microcontrolador se queda corto: routers, cámaras y televisores.",
+    "en": "When a microcontroller falls short: routers, cameras and televisions."
+  },
+  "boss": {
+    "es": "Kernel Panic",
+    "en": "Kernel Panic"
+  },
+  "links": [
+    {
+      "title": "Embedded Linux (Bootlin)",
+      "url": "https://bootlin.com/doc/training/embedded-linux/embedded-linux-slides.pdf",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "Las diapositivas del curso más conocido, gratis.",
+        "en": "The slides of the best-known course, for free."
+      }
+    },
+    {
+      "title": "Linux kernel and drivers (Bootlin)",
+      "url": "https://bootlin.com/doc/training/linux-kernel/linux-kernel-slides.pdf",
+      "kind": "course",
+      "lang": "en",
+      "note": {
+        "es": "El siguiente paso: escribir drivers.",
+        "en": "The next step: writing drivers."
+      }
+    },
+    {
+      "title": "Yocto Project: Overview",
+      "url": "https://docs.yoctoproject.org/overview-manual/intro.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Los conceptos de Yocto antes de usarlo.",
+        "en": "The concepts of Yocto before using it."
+      }
+    },
+    {
+      "title": "Using GPIO Lines in Linux",
+      "url": "https://docs.kernel.org/driver-api/gpio/using-gpio.html",
+      "kind": "doc",
+      "lang": "en",
+      "note": {
+        "es": "Cómo usar pines desde un programa.",
+        "en": "How to use pins from a program."
+      }
+    }
+  ]
+}
