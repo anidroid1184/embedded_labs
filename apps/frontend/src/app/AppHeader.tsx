@@ -22,6 +22,7 @@ export function AppHeader() {
           <NavLink to="/" end>
             {t('nav.path')}
           </NavLink>
+          <NavLink to="/lab">{t('nav.lab')}</NavLink>
           <NavLink to="/arcade">{t('nav.arcade')}</NavLink>
           <NavLink to="/profile" className="app-header__profile" data-testid="nav-profile">
             <Avatar profile={profile} />

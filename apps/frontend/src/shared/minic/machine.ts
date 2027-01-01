@@ -12,11 +12,12 @@ import {
 
 export type BoardId = 'uno' | 'esp32' | 'pico'
 
-type BoardRules = { intBits: 16 | 32; led: number; analogMax: number; digital: number; analog: Record<string, number> }
+type BoardRules = { intBits: 16 | 32; led?: number; analogMax: number; digital: number; analog: Record<string, number> }
 
 export const BOARD_RULES: Record<BoardId, BoardRules> = {
   uno: { intBits: 16, led: 13, analogMax: 1023, digital: 19, analog: { A0: 14, A1: 15, A2: 16, A3: 17, A4: 18, A5: 19 } },
-  esp32: { intBits: 32, led: 2, analogMax: 4095, digital: 39, analog: {} },
+  // The official DevKitC has no LED of its own
+  esp32: { intBits: 32, analogMax: 4095, digital: 39, analog: {} },
   pico: { intBits: 32, led: 25, analogMax: 1023, digital: 28, analog: { A0: 26, A1: 27, A2: 28 } },
 }
 
@@ -24,7 +25,7 @@ export const BOARD_RULES: Record<BoardId, BoardRules> = {
 export type InputEvent = { at: number; pin: number; value: number }
 
 export type Pin = {
-  mode: 'none' | 'input' | 'pullup' | 'output'
+  mode: 'none' | 'input' | 'pullup' | 'output' | 'analog'
   /** 0 to 255. A digital 1 is 255. */
   level: number
   /** When it changed, in milliseconds, and to what. */
@@ -85,7 +86,8 @@ export class Machine {
     this.schedule = [...schedule].sort((a, b) => a.at - b.at)
     this.builtins = {
       HIGH: 1, LOW: 0, INPUT: 0, OUTPUT: 1, INPUT_PULLUP: 2, true: 1, false: 0, NULL: 0,
-      LED_BUILTIN: this.rules.led, DEC: 10, HEX: 16, BIN: 2, ...this.rules.analog,
+      DEC: 10, HEX: 16, BIN: 2, ...this.rules.analog,
+      ...(this.rules.led === undefined ? {} : { LED_BUILTIN: this.rules.led }),
     }
     this.process = this.main()
   }
@@ -547,7 +549,7 @@ export class Machine {
         needs(1)
         // analogRead(0) is analogRead(A0)
         const pin = this.rules.analog[`A${number(0)}`] ?? number(0)
-        this.pin({ type: INT, v: pin }, line)
+        this.pin({ type: INT, v: pin }, line).mode = 'analog'
         return { type: INT, v: Math.max(0, Math.min(this.rules.analogMax, this.input(pin) ?? 0)) }
       }
       case 'delay':

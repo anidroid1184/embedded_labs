@@ -7,4 +7,5 @@
 @import './profile.css';
 @import './game.css';
 /* Last: it adjusts everything above */
+@import './lab.css';
 @import './responsive.css';

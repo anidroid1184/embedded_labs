@@ -3,6 +3,10 @@
     grid-template-columns: 1fr;
   }
 
+  .runner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .player {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -81,6 +85,10 @@
 
   .app-header__profile span:last-child {
     max-width: 6rem;
+  }
+
+  .explorer .board-view canvas {
+    height: 20rem;
   }
 
   .page-shell {

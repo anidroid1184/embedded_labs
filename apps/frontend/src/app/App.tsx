@@ -4,6 +4,7 @@ import { AppHeader } from './AppHeader'
 import { ArcadePage } from '@/features/arcade/ArcadePage'
 import { HomePage } from '@/features/course/HomePage'
 import { RewardToasts } from '@/features/game/RewardToasts'
+import { LabPage } from '@/features/lab/LabPage'
 import { LessonPage } from '@/features/lesson/LessonPage'
 import { ProfilePage } from '@/features/student/ProfilePage'
 
@@ -17,6 +18,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/lessons/:slug" element={<LessonPage />} />
+        <Route path="/lab" element={<LabPage />} />
         <Route path="/arcade" element={<ArcadePage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
