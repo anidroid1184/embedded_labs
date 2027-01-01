@@ -214,7 +214,7 @@ The kinds of steps and everything a lesson can hold are in [content/README.md](c
 - **Never commit `.env`** (gitignored). Only `.env.example` is tracked, with local placeholders (`changeme`).
 - Copy `cp .env.example .env` before `docker compose up`.
 - Compose **requires** `POSTGRES_*` from `.env` (no silent default passwords in YAML).
-- CI runs **Gitleaks** on every push/PR (`.github/workflows/secret-scan.yml`).
+- CI runs **Gitleaks** on every push/PR (`.github/workflows/quality.yml`).
 - GitHub Pages deploy is static-only: no DB URL or API secrets in the frontend build.
 
 If you ever push a real secret by mistake: rotate it immediately and scrub git history.
@@ -235,5 +235,7 @@ Not planned yet: a Docker sandbox for kernel code, and WASM.
 MIT — use it, fork it, learn with it.
 
 ## Contributing
+
+Every change goes through a pull request with automatic checks: commit messages, versions, secrets, vulnerable packages and code analysis. [CONTRIBUTING.md](CONTRIBUTING.md) explains the rules and [SECURITY.md](SECURITY.md) how to report a vulnerability.
 
 Issues and PRs welcome. This is a side project in progress: prioritize clarity, tests, and playable lessons.

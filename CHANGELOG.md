@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Each version links to the code as it was at that point.
 
+## [Unreleased]
+
+### Security
+
+- Automatic checks on every change: commit messages, versions, secrets, packages with known vulnerabilities and code analysis.
+- Newer packages in the site and the API, which fix all their known vulnerabilities, including several in React Router.
+
 ## [0.6.0] - 2027-01-01
 
 ### Added
@@ -75,6 +82,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - Gitleaks on every push, and credentials required from `.env`.
 
+[Unreleased]: https://github.com/anidroid1184/embedded_labs/compare/4cc504e3d9e6...HEAD
 [0.6.0]: https://github.com/anidroid1184/embedded_labs/tree/4cc504e3d9e6cad932dc34a705b8aa471a640486
 [0.5.0]: https://github.com/anidroid1184/embedded_labs/tree/0c4e9acf8d5c158afeb30e532c87129c81ec652c
 [0.4.0]: https://github.com/anidroid1184/embedded_labs/tree/f33b9a13d75cf5ef061ae8c7137edc44d666cad4
